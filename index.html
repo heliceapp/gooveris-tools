@@ -856,7 +856,7 @@ if (/[?&]embed=1/.test(location.search)) {
     </div>
     <div class="lz-body" id="lz-body">
       <div class="apps" id="apps">
-        <article class="app" data-name="tecla" data-date="2026-12-19" data-cats="dia" data-search="tecla lanzador cristal categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
+        <article class="app" data-name="tecla" data-date="2026-12-19" data-cats="dia" data-search="tecla lanzador cristal categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
           <a class="app-open" href="#tecla"><span class="appicon" data-mock="icon-tecla"></span><div class="app-txt"><h2 class="app-name">Tecla</h2><span class="app-kind">Lanzador y productividad</span></div></a>
           <a class="app-dl" href="Tecla.zip" download aria-label="Descargar Tecla" title="Descargar Tecla"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="app-more" hidden><span class="ver">v0.2</span><p class="app-desc">Todo el Mac a una tecla: apps, archivos, calculadora, divisas, eventos, videollamadas, IA, música, portapapeles y capturas, en español.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
@@ -1067,7 +1067,7 @@ if (/[?&]embed=1/.test(location.search)) {
     <div class="grid-all">
       <div class="cell"><h3>Listas</h3><p>Pega una lista de reproducción y sale un MP3 por vídeo, numerados en el orden de la lista. Los privados o borrados salen sin marcar.</p><span class="cmd">playlist?list=</span></div>
       <div class="cell"><h3>Listas de Spotify</h3><p>Tus listas y «Canciones que te gustan», a CSV y JSON o en MP3: cada canción se busca en YouTube con su duración, con la carátula y las etiquetas del disco. Al repetir, solo baja las nuevas.</p><span class="cmd">⌘L</span></div>
-      <div class="cell"><h3>Pódcast</h3><p>El enlace del programa en Spotify o Apple Podcasts, o su feed: eliges episodios y se bajan del feed tal cual; lo que falte, de YouTube. Lo que ya tienes sale sin marcar.</p><span class="cmd">RSS</span></div>
+      <div class="cell"><h3>Pódcast</h3><p>Los que sigues en Spotify, o el enlace del programa (también de Apple Podcasts) o su feed: eliges episodios y se bajan del feed tal cual; lo que falte, de YouTube. Lo que ya tienes sale sin marcar.</p><span class="cmd">RSS</span></div>
       <div class="cell"><h3>Varias a la vez</h3><p>Cada ventana, su descarga: abre otra con ⌘N y baja una lista mientras revisas la siguiente.</p><span class="cmd">⌘N</span></div>
       <div class="cell"><h3>Calidad a elegir</h3><p>Voz (64 kbps mono, unos 28 MB por hora) para charlas y pódcasts; Música (~190 kbps) o Máxima (320 kbps).</p><span class="cmd">MP3</span></div>
       <div class="cell"><h3>Carátula y etiquetas</h3><p>La miniatura del vídeo, en cuadrado, como carátula; título, álbum, artista, año y número de pista en cada MP3.</p><span class="cmd">ID3</span></div>
@@ -1576,6 +1576,7 @@ if (/[?&]embed=1/.test(location.search)) {
               <li><b>Anota</b> con flechas, rectángulos, números, texto y difuminado.</li>
               <li><b>Fondo</b> de color o de escritorio, con margen, esquinas y sombra.</li>
               <li><b>⌘C</b> la copia, <b>⌘S</b> la guarda, o arrástrala a otra app.</li>
+              <li><b>Graba</b> un trozo de la pantalla y sácalo en vídeo o en GIF.</li>
             </ul>
             <div class="inline-shot"><span class="mock" data-mock="editor" role="img" aria-label="Editor de capturas de Tecla con anotaciones"></span></div>
           </article>
@@ -2053,8 +2054,16 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-19", app: "tecla", type: "mejora", t: "De la portada a la cola",
+      x: "Un clic en la portada del reproductor, abajo en el lanzador, te lleva a Música → En cola." },
+    { d: "2026-12-19", app: "tecla", type: "arreglo", t: "Imágenes muy altas en el editor de capturas",
+      x: "Al editar la imagen de una página web entera, se ve a lo ancho y con desplazamiento, y al copiarla o guardarla ya no sale en blanco." },
+    { d: "2026-12-19", app: "tecla", type: "novedad", t: "Graba un trozo de la pantalla, en vídeo o GIF",
+      x: "«Grabar zona de la pantalla» funciona como las capturas: dibujas la zona, ↵ graba y el mismo atajo para. Al terminar recortas lo que sobra, eliges vídeo o GIF viendo lo que pesa, y lo copias, lo guardas o lo arrastras a otra app. Puede llevar el sonido del Mac." },
+    { d: "2026-12-19", app: "surco", type: "novedad", t: "Surco: los pódcast que sigues en Spotify",
+      x: "La ventana de tus listas de Spotify (⌘L) tiene ahora una pestaña Pódcast con los programas que sigues y «Tus episodios». Elige uno o varios, marca los episodios que quieras y bájalos en MP3, sin ir copiando enlaces. Además, los programas con episodios retirados ya se leen enteros." },
     { d: "2026-12-19", app: "tecla", type: "novedad", t: "La portada de lo que suena, en grande",
-      x: "En Música → En cola, la portada ocupa ahora el sitio que merece, sobre las dos anteriores, que asoman por debajo: un clic en una y vuelves a esa canción. Los controles y las barras de sonido van a su lado, siempre a la vista. En Ajustes → Música eliges cómo asoman (desordenadas como discos, escalonadas, por arriba o ninguna), si se animan al cambiar de canción y si las siguientes salen en lista o destacadas con su portada." },
+      x: "En Música → En cola, la portada ocupa ahora el sitio que merece, sobre las dos anteriores, que asoman por debajo: un clic en una y vuelves a esa canción. Los controles y las barras de sonido van a su lado, siempre a la vista. Debajo, las siguientes en lista." },
     { d: "2026-12-19", app: "rubrica", type: "novedad", t: "Rúbrica firma facturas y cualquier archivo",
       x: "Ya no son solo PDFs: firma las facturas electrónicas (Facturae) por dentro, como las pide FACe, y cualquier otro archivo con la firma aparte, en un .csig. Suelta varios y los firma todos juntos, también desde el menú Servicios del Finder. Y verifica los que te lleguen firmados así, con Rúbrica o con Autofirma." },
     { d: "2026-12-19", app: "rubrica", type: "arreglo", t: "Sellos de tiempo de la ACCV y FreeTSA",
