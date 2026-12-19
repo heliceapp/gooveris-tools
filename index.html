@@ -1562,11 +1562,12 @@ if (/[?&]embed=1/.test(location.search)) {
             <h3>Tu música, sin abrir otra app.</h3>
             <p>Tecla lee las carpetas de música del Mac y las reproduce ella misma: busca por canción, artista o álbum y suena al momento.</p>
             <ul>
-              <li><b>En cola, Favoritos, Álbumes, Artistas, Listas y Recientes</b>, con tus portadas en grande.</li>
+              <li><b>Lo que suena, en grande</b>: la portada tiñe la ventana y las siguientes canciones salen como portadas.</li>
+              <li><b>Favoritos, Recientes, Álbumes, Artistas y Listas</b>, siempre a un clic en la barra lateral.</li>
               <li><b>Listas inteligentes</b> que se hacen solas: lo más escuchado, olvidadas, por descubrir, por década…</li>
               <li><b>Spotify y Música</b>: si Tecla no suena, la misma barra controla lo que suena en ellas.</li>
             </ul>
-            <div class="inline-shot"><span class="mock" data-mock="musica" role="img" aria-label="Tecla en Música: la barra lateral, los álbumes en portadas y el reproductor"></span></div>
+            <div class="inline-shot"><span class="mock" data-mock="musica" role="img" aria-label="Tecla en Música, En cola: la portada de lo que suena en grande con sus controles, las cinco canciones siguientes como portadas y el resto en lista"></span></div>
           </article>
           <article class="tk-step" data-shot="6">
             <h3>Capturas listas para enseñar.</h3>
@@ -2052,12 +2053,16 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-19", app: "tecla", type: "novedad", t: "La portada de lo que suena, en grande",
+      x: "En Música → En cola, la portada ocupa ahora el sitio que merece y tiñe toda la ventana con sus colores. Los controles y las barras de sonido van a su lado, siempre a la vista, las cinco canciones siguientes salen como portadas y el resto, en lista. Con las flechas pasas de una a otra y con ↵ suena la elegida." },
     { d: "2026-12-19", app: "rubrica", type: "novedad", t: "Rúbrica firma facturas y cualquier archivo",
       x: "Ya no son solo PDFs: firma las facturas electrónicas (Facturae) por dentro, como las pide FACe, y cualquier otro archivo con la firma aparte, en un .csig. Suelta varios y los firma todos juntos, también desde el menú Servicios del Finder. Y verifica los que te lleguen firmados así, con Rúbrica o con Autofirma." },
     { d: "2026-12-19", app: "rubrica", type: "arreglo", t: "Sellos de tiempo de la ACCV y FreeTSA",
       x: "Los documentos con un sello de tiempo de estas autoridades salían como no válidos aunque la firma estuviera bien. Ahora se comprueba el sello aparte, y que de verdad sea de esa firma." },
     { d: "2026-12-19", app: "despegue", type: "mejora", t: "Iconos nuevos en ocho apps",
       x: "Acta, Andamio, Balda, Despegue, Plumero, Rúbrica, Sobre y Surco estrenan icono, a juego con los de Tecla y Foco. Y la portada de la web es ahora un buscador como el de Tecla." },
+    { d: "2026-12-19", app: "foco", type: "mejora", t: "Elige el nombre de las grabaciones",
+      x: "En Ajustes → Grabaciones se cambia el prefijo y cómo se escriben la fecha y la hora: hay varios formatos hechos, sin fecha o el que escribas tú, con un ejemplo al momento." },
     { d: "2026-12-19", app: "foco", type: "novedad", t: "Plató ahora se llama Foco",
       x: "Cambia el nombre, no la app: escenas, ajustes, permisos y grabaciones siguen igual. La carpeta por defecto pasa a ser ~/Movies/Foco." },
     { d: "2026-12-19", app: "despegue", type: "mejora", t: "Las apps que cambian de nombre",
@@ -2647,8 +2652,68 @@ if (/[?&]embed=1/.test(location.search)) {
   function pickItem(spec) {
     var n = 0, found = null, want = spec.selected || 0;
     (spec.sections || []).forEach(function (sec) { (sec.icons || sec.rows || []).forEach(function (r) { if (n++ === want) found = r; }); });
-    if (spec.covers) found = { t: spec.covers[want][0], k: spec.covers[want][4] === "all" ? "" : "Álbum" };
+    if (spec.queue) found = { t: spec.queue.now.t, k: spec.queue.now.a };
     return found;
+  }
+
+  // Una portada ilustrada (o, sin dibujo, la que Tecla genera con el nombre del disco).
+  function cover(c, x, y, size, rx, id, defs) {
+    var k = size / 100, a = "";
+    defs[id] = '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (c.art ? 0 : 1) + '" y2="1"><stop offset="0" stop-color="' + c.c1 + '"/><stop offset="1" stop-color="' + c.c2 + '"/></linearGradient>';
+    defs[id + "c"] = '<clipPath id="' + id + 'c"><rect width="100" height="100" rx="' + (rx / k) + '"/></clipPath>';
+    if (c.art === "city") a = '<circle cx="64" cy="44" r="19" fill="#fff3c9"/><path d="M0 72 H8 V50 H20 V64 H27 V38 H39 V58 H46 V66 H56 V46 H63 V34 H66 V46 H73 V62 H82 V54 H92 V68 H100 V100 H0Z" fill="#8a3d1c"/><path d="M0 82 C22 70 42 88 64 79 S92 76 100 80 V100 H0Z" fill="#55210f"/>';
+    if (c.art === "sea") a = '<circle cx="30" cy="30" r="12" fill="#fff" opacity=".92"/>' + [50, 63, 76, 89].map(function (d, i) { return '<path d="M-6 ' + d + ' q9 -9 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 V104 H-6Z" fill="#023e6b" opacity="' + (0.22 + i * 0.12) + '"/>'; }).join("");
+    if (c.art === "rings") a = [46, 35, 24, 13].map(function (d, i) { return '<circle cx="50" cy="100" r="' + d * 1.7 + '" fill="' + (i % 2 ? c.c1 : "#fff6dd") + '"/>'; }).join("");
+    if (c.art === "peaks") a = '<circle cx="72" cy="26" r="9" fill="#fff" opacity=".85"/><path d="M-4 82 L30 36 L52 66 L66 48 L104 88 V104 H-4Z" fill="#0f3550"/><path d="M30 36 L40.500 50 L32 47 L26 54 L20 49.500Z" fill="#fff" opacity=".9"/>';
+    if (c.art === "dots") a = [0, 1, 2, 3].map(function (i) { return [0, 1, 2, 3].map(function (j) { return '<circle cx="' + (17 + i * 22) + '" cy="' + (17 + j * 22) + '" r="' + (3 + ((i + j) % 4) * 2.2) + '" fill="#fff" opacity=".9"/>'; }).join(""); }).join("");
+    if (c.art === "night") a = '<circle cx="66" cy="32" r="15" fill="#ffe8b0"/><circle cx="59" cy="28" r="14" fill="' + c.c1 + '"/><path d="M0 100 V74 H18 V58 H34 V80 H48 V50 H64 V70 H80 V62 H100 V100Z" fill="#0d0f1c"/>';
+    if (!c.art && size > 60) a = '<text x="9" y="17" font-size="7" font-weight="600" letter-spacing="1" fill="rgba(255,255,255,.75)">' + esc(clip(c.a.toUpperCase(), 78, 8)) + '</text><text x="9" y="90" font-size="13" font-weight="700" fill="#fff">' + esc(clip(c.d, 84, 13)) + '</text>';
+    defs.cvsh = '<filter id="cvsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-opacity=".28"/></filter>';
+    return '<rect x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" rx="' + rx + '" fill="' + c.c2 + '"' + (size > 60 ? ' filter="url(#cvsh)"' : '') + '/>' +
+      '<g transform="translate(' + x + ',' + y + ') scale(' + k + ')" clip-path="url(#' + id + 'c)"><rect width="100" height="100" fill="url(#' + id + ')"/>' + a + '</g>' +
+      '<rect x="' + (x + 0.25) + '" y="' + (y + 0.25) + '" width="' + (size - 0.5) + '" height="' + (size - 0.5) + '" rx="' + rx + '" fill="none" stroke="' + coverRim() + '" stroke-width=".5"/>';
+  }
+  function coverRim() { return LIGHT ? "rgba(0,0,0,.14)" : "rgba(255,255,255,.14)"; }
+
+  // Música → En cola: lo que suena en grande con sus controles, las cinco siguientes en portadas y el resto en lista.
+  function queueView(q, P, gx, gw, y, defs) {
+    var n = q.now, ink = LIGHT ? n.ink : n.inkDark, s = "", hh = 196, size = 176, right = gx + gw - 18;
+    s += '<rect x="' + gx + '" y="' + y + '" width="' + gw + '" height="' + hh + '" rx="18" fill="#fff" fill-opacity="' + (LIGHT ? 0.45 : 0.09) + '"/>';
+    s += cover(n, gx + 10, y + 10, size, 14, "cv0", defs);
+    var x = gx + size + 30, mid = y + 136;
+    s += '<text x="' + right + '" y="' + (y + 25) + '" font-size="12" text-anchor="middle" fill="' + P.sub + '">✕</text>';
+    s += '<text x="' + x + '" y="' + (y + 55) + '" font-size="24" font-weight="700" fill="' + P.ink + '">' + esc(n.t) + '</text>';
+    s += '<text x="' + x + '" y="' + (y + 77) + '" font-size="14.5" font-weight="500" fill="' + P.ink + '">' + esc(n.a) + '</text>';
+    s += '<text x="' + x + '" y="' + (y + 95) + '" font-size="13" fill="' + P.sub + '">' + esc(n.d) + '</text>';
+    s += '<text x="' + x + '" y="' + (y + 116) + '" font-size="10.5" fill="' + P.sub + '">1:24</text><text x="' + right + '" y="' + (y + 116) + '" font-size="10.5" text-anchor="end" fill="' + P.sub + '">−2:18</text>';
+    var px = x + 30, pw = right - 34 - px;
+    s += '<rect x="' + px + '" y="' + (y + 110.5) + '" width="' + pw + '" height="3" rx="1.5" fill="' + P.sel + '"/><rect x="' + px + '" y="' + (y + 110.5) + '" width="' + (pw * 0.38) + '" height="3" rx="1.5" fill="' + ink + '"/>';
+    var cy = mid + 12, tri = function (a, d) { return '<path d="M' + a + ' ' + (cy - 6) + ' V' + (cy + 6) + ' L' + (a + d * 9) + ' ' + cy + 'Z"/>'; };
+    s += '<path d="M' + (x + 7) + ' ' + (cy + 6) + ' l-6 -6 a3.5 3.5 0 0 1 6 -4.200 a3.5 3.5 0 0 1 6 4.200 z" fill="' + ink + '"/>' + shuffle(x + 39, cy, P.sub, 0.85);
+    s += '<g fill="' + P.sub + '">' + tri(x + 72, -1) + tri(x + 81, -1) + tri(x + 141, 1) + tri(x + 150, 1) + '</g>';
+    s += '<circle cx="' + (x + 111) + '" cy="' + cy + '" r="19" fill="' + ink + '"/><g fill="' + (LIGHT ? "#fff" : "#1d1d1f") + '"><rect x="' + (x + 105) + '" y="' + (cy - 7) + '" width="4.5" height="14" rx="1.2"/><rect x="' + (x + 112.5) + '" y="' + (cy - 7) + '" width="4.5" height="14" rx="1.2"/></g>';
+    s += '<path d="M' + (x + 176) + ' ' + (cy + 0.5) + ' v-1 a3.500 3.500 0 0 1 3.500 -3.500 h9.500 m-2.800 -2.800 l2.800 2.800 l-2.800 2.800 M' + (x + 191) + ' ' + (cy - 0.5) + ' v1 a3.500 3.500 0 0 1 -3.500 3.500 h-9.500 m2.800 -2.800 l-2.800 2.800 l2.800 2.800" fill="none" stroke="' + P.sub + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    [26, 31, 28, 22, 25, 18, 21, 15, 19, 23, 16, 12, 15, 10, 13, 8, 10, 6].forEach(function (h, i) {
+      s += '<rect x="' + (right - 90 + i * 5) + '" y="' + (cy + 15 - h) + '" width="3" height="' + h + '" rx="1.5" fill="' + ink + '"/>';
+    });
+    y += hh + 22;
+    s += '<text x="' + (gx + 10) + '" y="' + y + '" font-size="10.5" font-weight="600" letter-spacing=".8" fill="' + P.sub + '">' + esc(q.title.toUpperCase()) + '</text>';
+    y += 10;
+    var cw = gw / 5, cs = Math.round(cw - 18);
+    q.next.slice(0, 5).forEach(function (c, i) {
+      var cx = gx + i * cw + 9;
+      s += cover(c, cx, y + 4, cs, 10, "cv" + (i + 1), defs);
+      s += '<text x="' + cx + '" y="' + (y + cs + 22) + '" font-size="12" font-weight="600" fill="' + P.ink + '">' + esc(clip(c.t, cs + 4, 12)) + '</text>';
+      s += '<text x="' + cx + '" y="' + (y + cs + 37) + '" font-size="11" fill="' + P.sub + '">' + esc(clip(c.a, cs + 4, 11)) + '</text>';
+    });
+    y += cs + 46;
+    q.next.slice(5).forEach(function (c, i) {
+      s += cover(c, gx + 10, y + 7, 24, 5, "cv" + (i + 6), defs);
+      s += '<text x="' + (gx + 45) + '" y="' + (y + 24) + '" font-size="14" font-weight="500" fill="' + P.ink + '">' + esc(c.t) + '<tspan dx="10" font-size="13" font-weight="400" fill="' + P.sub + '">' + esc(c.a + " · " + c.d) + '</tspan></text>';
+      s += '<text x="' + (gx + gw - 12) + '" y="' + (y + 24) + '" font-size="12" text-anchor="end" fill="' + P.sub + '">' + c.k + '</text>';
+      y += 38;
+    });
+    return s;
   }
 
   function launcher(spec) {
@@ -2657,6 +2722,12 @@ if (/[?&]embed=1/.test(location.search)) {
     if (spec.glass) P.panelO = LIGHT ? 0.7 : 0.62;
     var item = pickItem(spec);
     s += '<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="24" fill="' + P.panel + '" fill-opacity="' + P.panelO + '" stroke="' + P.rim + '"/>';
+    // Música, En cola: la portada de lo que suena tiñe la ventana, más fuerte arriba.
+    if (spec.queue) {
+      defs.qt1 = '<radialGradient id="qt1" cx=".12" cy=".05" r=".95"><stop offset="0" stop-color="' + spec.queue.now.c1 + '" stop-opacity="' + (LIGHT ? 0.5 : 0.34) + '"/><stop offset="1" stop-color="' + spec.queue.now.c1 + '" stop-opacity=".05"/></radialGradient>';
+      defs.qt2 = '<radialGradient id="qt2" cx=".95" cy=".3" r=".8"><stop offset="0" stop-color="' + spec.queue.now.c2 + '" stop-opacity="' + (LIGHT ? 0.34 : 0.3) + '"/><stop offset="1" stop-color="' + spec.queue.now.c2 + '" stop-opacity="0"/></radialGradient>';
+      ["qt1", "qt2"].forEach(function (g) { s += '<rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="23.5" fill="url(#' + g + ')"/>'; });
+    }
     // Cabecera: el icono del resultado que abrirá ↵ (o la lupa), el texto y los botones.
     if (spec.query && item) s += ticon(item, 22, 22, 30, defs);
     else s += hsym("search", 37, 38, P.ter);
@@ -2672,18 +2743,18 @@ if (/[?&]embed=1/.test(location.search)) {
     s += '<defs><linearGradient id="chipfade" gradientUnits="userSpaceOnUse" x1="' + (W - 120) + '" y1="0" x2="' + (W - 26) + '" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
          '<mask id="chipmask"><rect x="0" y="76" width="' + W + '" height="44" fill="url(#chipfade)"/></mask></defs><g mask="url(#chipmask)">';
     var cx = 22;
-    CHIPS.forEach(function (c) {
+    (spec.chips || CHIPS).forEach(function (c) {
       var cw = w(c, 13.5) + 20, on = c === chip;
       s += '<rect x="' + cx + '" y="84" width="' + cw + '" height="27" rx="9" fill="' + (on ? P.chipOn : P.chip) + '"/>' +
            '<text x="' + (cx + cw / 2) + '" y="102" font-size="13.5" font-weight="500" text-anchor="middle" fill="' + (on ? P.chipOnInk : P.sub) + '">' + c + '</text>';
       cx += cw + 8;
     });
     s += '</g>';
-    var y = 124, idx = 0, bottom = H - 40 - (spec.player ? 86 : 0), want = spec.selected || 0;
-    // Música: barra lateral (icono y nombre debajo, centrada en vertical) y las portadas a la derecha.
+    var y = 124, idx = 0, bottom = H - 40, want = spec.selected || 0;
+    // Música: barra lateral (icono y nombre debajo) y la cola a la derecha.
     var gx = 16, gw = W - 32;
     if (spec.tabs) {
-      var sbw = 84, top = y + 10, avail = bottom - top - 8, th = Math.min(64, Math.floor(avail / spec.tabs.length)), ty = top + Math.max(0, (avail - spec.tabs.length * th) / 2);
+      var sbw = 84, top = y + 10, avail = bottom - 86 - top - 8, th = Math.min(64, Math.floor(avail / spec.tabs.length)), ty = top + Math.max(0, (avail - spec.tabs.length * th) / 2);
       spec.tabs.forEach(function (t, i) {
         var on = i === spec.tab, c = on ? P.ink : P.sub;
         if (on) s += '<rect x="10" y="' + ty + '" width="' + sbw + '" height="' + (th - 4) + '" rx="12" fill="' + P.sel + '"/>';
@@ -2693,34 +2764,7 @@ if (/[?&]embed=1/.test(location.search)) {
       });
       gx = 10 + sbw + 6; gw = W - gx - 10; y += 6;
     }
-    // Portadas: esquinas redondeadas, un borde fino y sombra suave; sin carátula, una generada con el nombre.
-    if (spec.covers) {
-      var ccw = gw / 6, size = Math.round(ccw - 26), ch = size + 52;
-      defs.cvclip = '<clipPath id="cvclip"><rect x="0" y="' + y + '" width="' + W + '" height="' + (bottom - y) + '"/></clipPath>';
-      s += '<g clip-path="url(#cvclip)">';
-      defs.cvsh = '<filter id="cvsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-opacity=".22"/></filter>';
-      spec.covers.forEach(function (c, i) {
-        var col = i % 6, row = Math.floor(i / 6), x0 = gx + col * ccw, y0 = y + row * (ch + 6);
-        if (y0 > bottom) return;
-        if (i === want) s += '<rect x="' + (x0 + 2) + '" y="' + y0 + '" width="' + (ccw - 4) + '" height="' + ch + '" rx="14" fill="' + P.sel + '"/>';
-        var cx0 = x0 + 13, cy0 = y0 + 10, id = "cv" + i;
-        if (c[4] === "all") {
-          s += '<rect x="' + cx0 + '" y="' + cy0 + '" width="' + size + '" height="' + size + '" rx="9" fill="' + (LIGHT ? "#e4e4e8" : "#3a3b41") + '" filter="url(#cvsh)"/>';
-          s += ticon({ c: "#ff2d55", g: "" }, cx0 + size / 2 - 22, cy0 + size / 2 - 22, 44, defs) + shuffle(cx0 + size / 2, cy0 + size / 2, "#fff", 1.25);
-        } else {
-          defs[id] = '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient>';
-          s += '<rect x="' + cx0 + '" y="' + cy0 + '" width="' + size + '" height="' + size + '" rx="9" fill="url(#' + id + ')" filter="url(#cvsh)"/>';
-          if (c[4] === "gen") {
-            s += '<text x="' + (cx0 + 9) + '" y="' + (cy0 + 17) + '" font-size="7.5" font-weight="600" letter-spacing="1.2" fill="rgba(255,255,255,.7)">' + esc(clip(c[1].toUpperCase(), size - 14, 9)) + '</text>';
-            s += '<text x="' + (cx0 + 9) + '" y="' + (cy0 + size - 11) + '" font-size="11" font-weight="700" fill="#fff">' + esc(clip(c[0], size - 14, 11)) + '</text>';
-          }
-        }
-        s += '<rect x="' + (cx0 + 0.25) + '" y="' + (cy0 + 0.25) + '" width="' + (size - 0.5) + '" height="' + (size - 0.5) + '" rx="9" fill="none" stroke="' + (LIGHT ? "rgba(0,0,0,.12)" : "rgba(255,255,255,.12)") + '" stroke-width=".5"/>';
-        s += '<text x="' + cx0 + '" y="' + (cy0 + size + 19) + '" font-size="12.5" font-weight="600" fill="' + P.ink + '">' + esc(clip(c[0], size + 8, 12.5)) + '</text>';
-        s += '<text x="' + cx0 + '" y="' + (cy0 + size + 35) + '" font-size="11.5" fill="' + P.sub + '">' + esc(clip(c[1], size + 8, 11.5)) + '</text>';
-      });
-      s += '</g>';
-    }
+    if (spec.queue) s += queueView(spec.queue, P, gx, gw, y, defs);
     (spec.sections || []).forEach(function (sec, si) {
       if (y + 30 > bottom) return;
       if (si > 0 && !spec.sections[si - 1].icons) y += 8;
@@ -2753,25 +2797,6 @@ if (/[?&]embed=1/.test(location.search)) {
       });
       y += 4;
     });
-    // La barra de lo que suena, como una tarjeta sobre el panel.
-    if (spec.player) {
-      var p = spec.player, py = H - 40 - 10 - 66;
-      s += '<rect x="12.5" y="' + (py + 0.5) + '" width="' + (W - 25) + '" height="66" rx="16" fill="' + P.card + '" stroke="' + P.line + '"/>';
-      defs.plcov = '<linearGradient id="plcov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p.c1 + '"/><stop offset="1" stop-color="' + p.c2 + '"/></linearGradient>';
-      s += '<rect x="26" y="' + (py + 8) + '" width="50" height="50" rx="8" fill="url(#plcov)"/>';
-      s += '<text x="88" y="' + (py + 25) + '" font-size="13.5" font-weight="600" fill="' + P.ink + '">' + esc(p.t) + '</text>';
-      s += '<text x="88" y="' + (py + 41) + '" font-size="11.5" fill="' + P.sub + '">' + esc(p.s) + '</text>';
-      var pw = W - 88 - 262;
-      s += '<rect x="88" y="' + (py + 49) + '" width="' + pw + '" height="3" rx="1.5" fill="' + P.line + '"/><rect x="88" y="' + (py + 49) + '" width="' + (pw * 0.62) + '" height="3" rx="1.5" fill="' + P.sub + '"/>';
-      var cy0 = py + 33, bx0 = W - 236;
-      s += '<path d="M' + bx0 + ' ' + (cy0 + 5) + ' l-5.2 -5.2 a3 3 0 0 1 5.2 -3.6 a3 3 0 0 1 5.2 3.6 z" fill="#ff2d55"/>';
-      s += shuffle(bx0 + 32, cy0, P.sub, 0.8);
-      s += '<text x="' + (bx0 + 66) + '" y="' + (cy0 + 4.5) + '" font-size="12" text-anchor="middle" fill="' + P.ink + '">◀◀</text>';
-      s += '<rect x="' + (bx0 + 96) + '" y="' + (cy0 - 9) + '" width="5" height="18" rx="1.3" fill="' + P.ink + '"/><rect x="' + (bx0 + 105) + '" y="' + (cy0 - 9) + '" width="5" height="18" rx="1.3" fill="' + P.ink + '"/>';
-      s += '<text x="' + (bx0 + 136) + '" y="' + (cy0 + 4.5) + '" font-size="12" text-anchor="middle" fill="' + P.ink + '">▶▶</text>';
-      s += '<text x="' + (bx0 + 170) + '" y="' + (cy0 + 5) + '" font-size="14" text-anchor="middle" fill="' + P.sub + '">↻</text>';
-      s += '<text x="' + (bx0 + 200) + '" y="' + (cy0 + 4.5) + '" font-size="12" text-anchor="middle" fill="' + P.sub + '">✕</text>';
-    }
     // Pie: una línea tenue, lo elegido a la izquierda y las teclas a la derecha.
     s += '<line x1="0" y1="' + (H - 40.5) + '" x2="' + W + '" y2="' + (H - 40.5) + '" stroke="' + P.line + '"/>';
     var fy = H - 16;
@@ -2853,19 +2878,20 @@ if (/[?&]embed=1/.test(location.search)) {
       { c: "#0b5cff", g: "Z", t: "Zoom", s: "Tu sala personal", k: "Videollamada" },
       { c: "#7350f2", g: "W", t: "Whereby", s: "Tu sala personal", k: "Videollamada" },
       { c: "#5059c9", g: "T", t: "Microsoft Teams", s: "Tu sala personal", k: "Videollamada" }] }] },
-    musica: { category: "Música", action: "Reproducir en aleatorio", selected: 0, h: 660,
-      tabs: [["En cola", "queue"], ["Favoritos", "heart"], ["Álbumes", "albums"], ["Artistas", "mic"], ["Listas", "lists"], ["Recientes", "clock"]], tab: 2,
-      player: { t: "Ciudad Desierta", s: "La Caja de Pandora · A nuestra vida otro sentido", c1: "#f6c445", c2: "#d9822b" },
-      covers: [
-        ["Toda la música", "4.812 canciones", "", "", "all"],
-        ["A nuestra vida otro sentido", "La Caja de Pandora", "#f6c445", "#d9822b"], ["Alivio de luto", "Joaquín Sabina", "#4a4a58", "#a33b2b"],
-        ["Brothers in Arms", "Dire Straits", "#5fa8d3", "#1b4965"], ["Greatest Hits", "Queen", "#e9c46a", "#264653"],
-        ["Ni jaulas ni peceras", "La Cabra Mecánica", "#e76f51", "#6d2e46"], ["Esencial", "Kiko Veneno", "#3f8f5a", "#1f4d36", "gen"],
-        ["Próxima estación: Esperanza", "Manu Chao", "#f94144", "#f9c74f"], ["Mal de amores", "Juan Magán", "#c77dff", "#3c096c"],
-        ["Cocker", "Joe Cocker", "#adb5bd", "#343a40"], ["Pedro Guerra", "Pedro Guerra", "#ffb703", "#fb8500"],
-        ["Misfits", "Misfits", "#3a3a3a", "#e63946"], ["Éxitos del verano", "Varios artistas", "#8a3b5c", "#4a1f33", "gen"],
-        ["Física y química", "Joaquín Sabina", "#e9d8a6", "#bb3e03"], ["Clandestino", "Manu Chao", "#6c757d", "#212529"], ["Mediterráneo", "Joan Manuel Serrat", "#48cae4", "#0077b6"],
-        ["19 días y 500 noches", "Joaquín Sabina", "#2b2d42", "#ef233c"], ["Abbey Road", "The Beatles", "#a7c957", "#386641"]] },
+    // En cola: la portada de lo que suena tiñe la ventana. Portadas dibujadas, no las de los discos.
+    musica: { category: "Música", action: "Pausar", h: 660,
+      chips: ["Todo", "Música", "Apps", "Comandos", "Carpetas", "Marcadores", "Enlaces", "Ajustes", "Portapapeles", "Emojis"],
+      tabs: [["En cola", "queue"], ["Favoritos", "heart"], ["Recientes", "clock"], ["Álbumes", "albums"], ["Artistas", "mic"], ["Listas", "lists"]], tab: 0,
+      queue: { title: "A continuación · 4.812 canciones",
+        now: { t: "Ciudad Desierta", a: "La Caja de Pandora", d: "A nuestra vida otro sentido", c1: "#f8cf5a", c2: "#e0752d", art: "city", ink: "#8a4312", inkDark: "#f3c795" },
+        next: [
+          { t: "Mediterráneo", a: "Joan Manuel Serrat", d: "Mediterráneo", c1: "#7fdcec", c2: "#0077b6", art: "sea" },
+          { t: "Me gustas tú", a: "Manu Chao", d: "Próxima estación: Esperanza", c1: "#f0503c", c2: "#f9b34f", art: "rings" },
+          { t: "Walk of Life", a: "Dire Straits", d: "Brothers in Arms", c1: "#a9d6ee", c2: "#3f83ad", art: "peaks" },
+          { t: "Echo de menos", a: "Kiko Veneno", d: "Esencial", c1: "#3f8f5a", c2: "#1f4d36" },
+          { t: "Contamíname", a: "Pedro Guerra", d: "Golosinas", c1: "#8f6cf0", c2: "#4a2fb0", art: "dots" },
+          { t: "19 días y 500 noches", a: "Joaquín Sabina", d: "19 días y 500 noches", c1: "#2b2d52", c2: "#b0344a", art: "night", k: "4:33" },
+          { t: "Here Comes the Sun", a: "The Beatles", d: "Abbey Road", c1: "#f2a73b", c2: "#fbe3a1", art: "rings", k: "3:05" }] } },
     divisas: { h: 330, query: "100 usd en eur", action: "Copiar", sections: [
       { title: "Conversión", rows: [{ c: "#34c759", g: "€", t: "89,57 €", s: "100 USD · 1 USD = 0,8957 EUR (BCE)", k: "Copiar con ↵" }] },
       { title: "Buscar en la web", rows: [{ c: "#0a84ff", g: "⌕", gs: 12, t: "Buscar «100 usd en eur»", s: "DuckDuckGo", k: "Web" }] }] },

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T14:57:54+00:00",
+ "generated": "2026-12-19T15:47:08+00:00",
  "apps": [
   {
    "id": "tecla",
@@ -9,8 +9,8 @@
    "version": "0.2",
    "date": "2026-12-19",
    "zip": "Tecla.zip",
-   "zipSize": 11906601,
-   "zipSha256": "3f6384fce18d9d864309bc7faa335de09734838e97872aeb0cf42d29ec47c8b2",
+   "zipSize": 12086923,
+   "zipSha256": "b665c56891bbf87c5ba3935c5a69b22a6cd5e023333b903a35d067afa23c5107",
    "icon": "icons/tecla.png",
    "accent": "#9d84f7",
    "accentLight": "#6a45e6",
@@ -21,8 +21,8 @@
    "exe": "Tecla",
    "build": "1",
    "minOS": "15.0",
-   "exeSha256": "2287e54e782ce1f3bf6ce136a65274c4a045d50fbe4f92b1bd6cb10bb6d6686c",
-   "built": 1797679515
+   "exeSha256": "4d77ecab7a0d4656b8056a1beebf1875d500a20a464c1300bd27af8dcb29bdd0",
+   "built": 1797694908
   },
   {
    "id": "foco",
@@ -32,8 +32,8 @@
    "version": "1.0",
    "date": "2026-12-19",
    "zip": "Foco.zip",
-   "zipSize": 16465026,
-   "zipSha256": "e90b5e74fd7ed43987e9bbc24e297232e82f9aeaba68cada4498fe5636dd93e7",
+   "zipSize": 16492987,
+   "zipSha256": "ed2b3bd2a2cb5b95472ed112761b41e23f58f7926bb791244956fd8ae25b29fa",
    "icon": "icons/foco.png",
    "accent": "#ff5a52",
    "accentLight": "#e5443c",
@@ -44,8 +44,8 @@
    "exe": "Foco",
    "build": "1",
    "minOS": "15.0",
-   "exeSha256": "38b07a762ac67ff5199eb832623eb20c0c1d6b10fcb3f7ce9fd196de9fa26d35",
-   "built": 1797681407
+   "exeSha256": "de4948b252c49aaf5f91f640064e8551adc399e41adb79463649a06167bee21b",
+   "built": 1797693435
   },
   {
    "id": "acta",
