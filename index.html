@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: una sola página con varias vistas (#inicio, #andamio, #rubrica, #acta, #sobre, #tecla, #foco, #balda, #novedades); cada producto alterna texto y
+/* Layout: una sola página con varias vistas (#inicio, #andamio, #rubrica, #acta, #sobre, #tecla, #foco, #balda, #fondo, #novedades); cada producto alterna texto y
    maquetas en SVG a lo ancho. Un solo look oscuro. */
 :root {
   --bg: #0a0b0e;
@@ -43,6 +43,8 @@
   --surco-2: #a5b4fc;
   --andamio: #ff8a1f;
   --andamio-2: #ffb547;
+  --fondo: #35b4ff;
+  --fondo-2: #ffc84a;
   --gooveris: #8cc63f;
   --font: "Geist", ui-sans-serif, -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -59,7 +61,7 @@
     --tecla: #6a45e6; --tecla-2: #0e9a7e; --foco: #e5443c; --foco-2: #f08c1a;
     --balda: #6d45dc; --balda-2: #4f5fe0;
     --sobre: #2f6bff; --sobre-2: #1c9ad6; --acta: #d9336f; --acta-2: #e8662e;
-    --rubrica: #0e8a7d; --rubrica-2: #1c7fd6; --plumero: #9b1fc7; --plumero-2: #d6337f; --despegue: #5f9a22; --despegue-2: #86a812; --surco: #4f46e5; --surco-2: #6d5ce8; --andamio: #d9660a; --andamio-2: #c27c00;
+    --rubrica: #0e8a7d; --rubrica-2: #1c7fd6; --plumero: #9b1fc7; --plumero-2: #d6337f; --despegue: #5f9a22; --despegue-2: #86a812; --surco: #4f46e5; --surco-2: #6d5ce8; --andamio: #d9660a; --andamio-2: #c27c00; --fondo: #0a7cc2; --fondo-2: #c98500;
     --gooveris: #6fa62a; --shadow: rgba(20,24,34,.35);
     color-scheme: light;
   }
@@ -71,7 +73,7 @@
     --tecla: #6a45e6; --tecla-2: #0e9a7e; --foco: #e5443c; --foco-2: #f08c1a;
     --balda: #6d45dc; --balda-2: #4f5fe0;
     --sobre: #2f6bff; --sobre-2: #1c9ad6; --acta: #d9336f; --acta-2: #e8662e;
-    --rubrica: #0e8a7d; --rubrica-2: #1c7fd6; --plumero: #9b1fc7; --plumero-2: #d6337f; --despegue: #5f9a22; --despegue-2: #86a812; --surco: #4f46e5; --surco-2: #6d5ce8; --andamio: #d9660a; --andamio-2: #c27c00;
+    --rubrica: #0e8a7d; --rubrica-2: #1c7fd6; --plumero: #9b1fc7; --plumero-2: #d6337f; --despegue: #5f9a22; --despegue-2: #86a812; --surco: #4f46e5; --surco-2: #6d5ce8; --andamio: #d9660a; --andamio-2: #c27c00; --fondo: #0a7cc2; --fondo-2: #c98500;
     --gooveris: #6fa62a; --shadow: rgba(20,24,34,.35);
     color-scheme: light;
 }
@@ -179,6 +181,7 @@ p { margin: 0; }
 /* «a una tecla.»: el naranja de la tecla del icono. */
 .grad-tecla-key { background: linear-gradient(100deg, #f6b14a 10%, #f29a2b 55%, #e07b1f 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-balda { background: linear-gradient(100deg, color-mix(in srgb, var(--fg) 88%, var(--balda)) 10%, var(--balda) 55%, var(--balda-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-fondo { background: linear-gradient(100deg, color-mix(in srgb, var(--fg) 88%, var(--fondo)) 10%, var(--fondo) 55%, var(--fondo-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-despegue { background: linear-gradient(100deg, color-mix(in srgb, var(--fg) 88%, var(--despegue)) 10%, var(--despegue) 55%, var(--despegue-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-plumero { background: linear-gradient(100deg, color-mix(in srgb, var(--fg) 88%, var(--plumero)) 10%, var(--plumero) 55%, var(--plumero-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-rubrica { background: linear-gradient(100deg, color-mix(in srgb, var(--fg) 88%, var(--rubrica)) 10%, var(--rubrica) 55%, var(--rubrica-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -266,7 +269,21 @@ a:hover .arrow.down { transform: translateY(2px); }
 .lz-chips::-webkit-scrollbar, .lz-body::-webkit-scrollbar { display: none; }
 .lz .lz-chips button { flex: none; padding: 5px 12px; border-radius: 9px; background: var(--lz-chip); font-size: 14px; }
 .lz .lz-chips button[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 600; }
-.lz-body { height: 372px; overflow-y: auto; padding: 4px 14px 10px; scrollbar-width: none; }
+/* Caben dos filas justas; la tercera aparece al desplazarse, y al llegar abajo las dos que se ven quedan igual de cuadradas.
+   El borde por el que sigue el contenido se funde, como en macOS. */
+@property --lz-up { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --lz-down { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.lz-scroll { position: relative; }
+.lz-body { height: 372px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 20px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--lz-up), #000 calc(100% - var(--lz-down)), transparent); mask-image: linear-gradient(transparent, #000 var(--lz-up), #000 calc(100% - var(--lz-down)), transparent);
+  transition: --lz-up .2s, --lz-down .2s; }
+.lz-body.up { --lz-up: 22px; }
+.lz-body.down { --lz-down: 22px; }
+/* La barra de macOS: flota encima, sale al desplazarse o al acercar el puntero, engorda bajo él y se va sola. */
+.lz-sb { position: absolute; z-index: 2; top: 4px; bottom: 4px; right: 1px; width: 15px; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.lz-sb.on { opacity: 1; pointer-events: auto; transition-duration: .12s; }
+.lz-sb i { position: absolute; top: 0; right: 3px; width: 7px; border-radius: 99px; background: light-dark(rgba(0,0,0,.42), rgba(255,255,255,.46)); transition: width .15s, background-color .15s; }
+.lz-sb:hover i, .lz-sb.drag i { width: 10px; background: light-dark(rgba(0,0,0,.58), rgba(255,255,255,.64)); }
 .apps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 6px; }
 .app { position: relative; border-radius: 18px; min-width: 0; }
 .app:hover, .lz-row:hover { background: var(--lz-hov); }
@@ -297,12 +314,12 @@ a:hover .arrow.down { transform: translateY(2px); }
 @media (min-width: 701px) and (max-height: 780px) {
   .lz-view { padding-block: 20px; }
   .lz-bar { height: 66px; }
-  .lz-body { height: 336px; }
+  .lz-body { height: 336px; padding-bottom: 24px; }
   .app-open { padding-block: 12px 10px; }
   .app-open .appicon { width: 74px; height: 74px; }
 }
 /* Móvil: sin ventana flotante. La búsqueda se queda fija arriba y las apps van en lista, como los resultados de Tecla:
-   caben las diez y se lee para qué sirve cada una. Un toque abre la ficha (no se descarga: son apps de Mac). */
+   caben casi todas y se lee para qué sirve cada una. Un toque abre la ficha (no se descarga: son apps de Mac). */
 @media (max-width: 700px) {
   body:has(#view-inicio:not([hidden])) .nav { position: static; border-bottom: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body:has(#view-inicio:not([hidden])) .nav-links { display: none; }
@@ -317,7 +334,8 @@ a:hover .arrow.down { transform: translateY(2px); }
   .lz-chips { padding: 10px 16px; scroll-padding-inline: 16px; }
   .lz .lz-chips button { padding: 7px 13px; border-radius: 11px; background: light-dark(#e7e9ef, #1d1f25); font-size: 14.5px; }
   .lz .lz-chips button[aria-pressed="true"] { background: var(--fg); }
-  .lz-body { height: auto; overflow: visible; padding: 2px 8px 24px; }
+  .lz-body { height: auto; overflow: visible; padding: 2px 8px 24px; -webkit-mask-image: none; mask-image: none; }
+  .lz-sb { display: none; }
   .apps { grid-template-columns: 1fr; gap: 0; }
   .app-open { flex-direction: row; gap: 14px; text-align: left; min-height: 66px; padding: 6px 10px; }
   .app-open .appicon { width: 56px; height: 56px; margin: 0; }
@@ -815,7 +833,7 @@ if (/[?&]embed=1/.test(location.search)) {
           <svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="apps-pop" id="apps-pop" hidden>
-          <a class="pop-all" href="#inicio" data-route="inicio"><span>Todas las apps</span><span class="pop-count">10 · macOS →</span></a>
+          <a class="pop-all" href="#inicio" data-route="inicio"><span>Todas las apps</span><span class="pop-count">11 · macOS →</span></a>
           <div class="pop-grid">
           <a href="#tecla" data-route="tecla"><span class="appicon" data-mock="icon-tecla"></span><span class="pop-txt"><b>Tecla</b><small>Lanzador y productividad</small></span></a>
           <a href="#foco" data-route="foco"><span class="appicon" data-mock="icon-foco"></span><span class="pop-txt"><b>Foco</b><small>Grabación de pantalla y directo</small></span></a>
@@ -827,6 +845,7 @@ if (/[?&]embed=1/.test(location.search)) {
           <a href="#balda" data-route="balda"><span class="appicon" data-mock="icon-balda"></span><span class="pop-txt"><b>Balda</b><small>Estantería en el notch</small></span></a>
           <a href="#andamio" data-route="andamio"><span class="appicon" data-mock="icon-andamio"></span><span class="pop-txt"><b>Andamio</b><small>Entorno local de desarrollo</small></span></a>
           <a href="#despegue" data-route="despegue"><span class="appicon" data-mock="icon-despegue"></span><span class="pop-txt"><b>Despegue</b><small>Instalar y actualizar las apps</small></span></a>
+          <a href="#fondo" data-route="fondo"><span class="appicon" data-mock="icon-fondo"></span><span class="pop-txt"><b>Fondo</b><small>Fondos de pantalla</small></span></a>
           </div>
         </div>
       </div>
@@ -854,6 +873,7 @@ if (/[?&]embed=1/.test(location.search)) {
       </div>
       <div class="lz-chips" id="lz-chips" role="group" aria-label="Categorías"><button type="button" tabindex="-1" data-cat="todo" aria-pressed="true">Todo</button><button type="button" tabindex="-1" data-cat="dia" aria-pressed="false">Día a día</button><button type="button" tabindex="-1" data-cat="reu" aria-pressed="false">Reuniones</button><button type="button" tabindex="-1" data-cat="av" aria-pressed="false">Audio y vídeo</button><button type="button" tabindex="-1" data-cat="doc" aria-pressed="false">Documentos</button><button type="button" tabindex="-1" data-cat="mac" aria-pressed="false">Cuidar el Mac</button><button type="button" tabindex="-1" data-cat="dev" aria-pressed="false">Desarrollo</button><button type="button" tabindex="-1" data-cat="novedades" aria-pressed="false">Novedades</button></div>
     </div>
+    <div class="lz-scroll">
     <div class="lz-body" id="lz-body">
       <div class="apps" id="apps">
         <article class="app" data-name="tecla" data-date="2026-12-19" data-cats="dia" data-search="tecla lanzador cristal categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
@@ -861,7 +881,7 @@ if (/[?&]embed=1/.test(location.search)) {
           <a class="app-dl" href="Tecla.zip" download aria-label="Descargar Tecla" title="Descargar Tecla"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="app-more" hidden><span class="ver">v0.2</span><p class="app-desc">Todo el Mac a una tecla: apps, archivos, calculadora, divisas, eventos, videollamadas, IA, música, portapapeles y capturas, en español.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
         </article>
-        <article class="app" data-name="foco" data-date="2026-12-19" data-cats="reu av" data-search="foco plato rcam grabar grabacion camara pantalla directo youtube streaming escenas fondos resumen subtitulos" style="--accent: var(--foco)">
+        <article class="app" data-name="foco" data-date="2026-12-19" data-cats="reu av" data-search="foco plato rcam grabar grabacion camara pantalla directo youtube streaming escenas resumen subtitulos" style="--accent: var(--foco)">
           <a class="app-open" href="#foco"><span class="appicon" data-mock="icon-foco"></span><div class="app-txt"><h2 class="app-name">Foco</h2><span class="app-kind">Grabación de pantalla y directo</span></div></a>
           <a class="app-dl" href="Foco.zip" download aria-label="Descargar Foco" title="Descargar Foco"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="app-more" hidden><span class="ver">v1.0</span><p class="app-desc">Pantalla y cámara con fondos, escenas, voz sin ruido y zoom al puntero. Directo en YouTube y resúmenes con capturas de cada vídeo.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
@@ -906,9 +926,16 @@ if (/[?&]embed=1/.test(location.search)) {
           <a class="app-dl" href="Despegue.zip" download aria-label="Descargar Despegue" title="Descargar Despegue"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="app-more" hidden><span class="ver">v0.1</span><p class="app-desc">Todas las herramientas en una ventana: ve cuáles tienes desactualizadas y actualízalas o instálalas con un clic, o con el comando despegue.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
         </article>
+        <article class="app" data-name="fondo" data-date="2026-12-19" data-cats="mac" data-search="fondo fondos pantalla wallpaper wallpapers escritorio monitor ultrawide panoramico 21:9 4k imagenes fotos modo claro oscuro automatico naturaleza paisajes espacio wallhaven wikimedia bing hubble webb" style="--accent: var(--fondo)">
+          <a class="app-open" href="#fondo"><span class="appicon" data-mock="icon-fondo"></span><div class="app-txt"><h2 class="app-name">Fondo</h2><span class="app-kind">Fondos de pantalla</span></div></a>
+          <a class="app-dl" href="Fondo.zip" download aria-label="Descargar Fondo" title="Descargar Fondo"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="app-more" hidden><span class="ver">v0.6</span><p class="app-desc">Fondos que llenan tu monitor sin ampliarse, de varias fuentes: pruébalos en el escritorio, pon uno para el modo claro y otro para el oscuro, o deja que cambien solos.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
+        </article>
       </div>
       <div class="lz-news" id="changelog-recent" hidden></div>
       <div class="lz-none" id="empty" hidden><p></p><button type="button">Ver todas las apps</button></div>
+    </div>
+    <div class="lz-sb" id="lz-sb" aria-hidden="true"><i></i></div>
     </div>
     <p class="lz-about" id="lz-about"></p>
     <div class="lz-foot"><span id="lz-count" role="status"></span><a id="lz-open" href="#tecla">Abrir <kbd>↵</kbd></a><button type="button" id="lz-acts" aria-expanded="false" aria-controls="lz-menu">Acciones <span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></button></div>
@@ -1964,6 +1991,102 @@ if (/[?&]embed=1/.test(location.search)) {
   </div>
 </main>
 
+<!-- ============ FONDO ============ -->
+<main class="view" id="view-fondo" hidden style="--accent: var(--fondo)">
+  <section class="wrap p-hero reveal">
+    <span class="app-icon" data-mock="icon-fondo"></span>
+    <span class="eyebrow">Fondo · fondos de pantalla para macOS</span>
+    <h1 class="display"><span class="grad-fondo">Tu pantalla,</span><br>de borde a borde.</h1>
+    <p class="lead">Fondo busca imágenes en varias fuentes a la vez y solo te enseña las que llenan tu monitor sin ampliarse, también si es ultrapanorámico. Las pruebas en el escritorio, las encuadras y las pones. <strong>Sin cuentas ni claves</strong>.</p>
+    <div class="actions"><a class="btn btn-primary" href="Fondo.zip" download>Descargar Fondo <span class="arrow down">↓</span></a><a class="btn btn-ghost" href="#fondo-instalar">Cómo instalarla</a></div>
+    <div class="hero-hint"><span class="keys"><kbd>⌘</kbd><kbd>R</kbd></span> otra tanda · <span class="keys"><kbd>Espacio</kbd></span> probar en el escritorio · <span class="keys"><kbd>⌘</kbd><kbd>↵</kbd></span> descargar y fijar</div>
+    <div class="hero-shot glow" style="--glow-a:var(--fondo);--glow-b:var(--fondo-2)"><div class="shot"><span class="mock" data-mock="fondo" role="img" aria-label="Ventana de Fondo: a la izquierda los temas y, en la portada, una tanda de paisajes de 21:9 con filtros de monitor, color y tono"></span></div></div>
+  </section>
+
+  <div class="wrap">
+    <section class="feature" style="margin-top:40px">
+      <div class="text">
+        <span class="eyebrow">Claro y oscuro</span>
+        <h2 class="h2">Uno de día y otro de noche.</h2>
+        <p class="copy">Elige un fondo para el modo claro y otro para el oscuro. El cambio lo hace macOS, así que funciona aunque Fondo esté cerrada.</p>
+        <ul>
+          <li><span><b>O el mismo para los dos</b>: lo eliges al fijarlo.</span></li>
+          <li><span><b>Filtros «Claros» y «Oscuros»</b>, y por color, para encontrar la pareja.</span></li>
+          <li><span><b>Varios monitores</b>: cambia solo el elegido o todos.</span></li>
+        </ul>
+      </div>
+      <div class="media"><span class="mock" data-mock="fondo-modos" role="img" aria-label="Un monitor ultrapanorámico partido en dos: el mismo paisaje de día con una ventana clara y de noche con una ventana oscura"></span></div>
+    </section>
+
+    <section class="feature flip">
+      <div class="text">
+        <span class="eyebrow">Encuadrar y probar</span>
+        <h2 class="h2">Míralo puesto antes de ponerlo.</h2>
+        <p class="copy">La ficha enseña justo la parte que se verá en tu monitor. Arrastra la imagen para encuadrarla y pruébala en el escritorio de verdad, con tus iconos delante, sin cambiar el fondo.</p>
+        <ul>
+          <li><span><b>Fijar sin descargar</b>: se pone y no deja nada en tu carpeta.</span></li>
+          <li><span><b>Parecidas</b>: tu Mac reconoce lo que sale en la imagen y busca otras como ella.</span></li>
+          <li><span><b>Original o recortada</b>: en Ajustes eliges qué se guarda.</span></li>
+        </ul>
+      </div>
+      <div class="media glow" style="--glow-a:var(--fondo-2);--glow-b:var(--fondo)"><div class="shot"><span class="mock" data-mock="fondo-recorte" role="img" aria-label="Ficha de una imagen de un atardecer en el mar con el marco de 21:9 que se verá y los botones Fijar, Probar y descargar"></span></div></div>
+    </section>
+
+    <section class="feature">
+      <div class="text">
+        <span class="eyebrow">Cambio automático</span>
+        <h2 class="h2">Que cambie con el día.</h2>
+        <p class="copy">Cada semana, cada día, cada pocas horas o por tramos, con el tema y el tono que elijas para cada uno. También con Fondo cerrada.</p>
+        <ul>
+          <li><span><b>De donde quieras</b>: un tema, tus favoritos o lo que tengas descargado.</span></li>
+          <li><span><b>Uno para cada modo</b> en cada cambio, si lo prefieres.</span></li>
+          <li><span><b>Apagado de serie</b>: solo cambia si tú lo enciendes.</span></li>
+        </ul>
+      </div>
+      <div class="media glow" style="--glow-a:var(--fondo);--glow-b:#8c6cf5"><div class="shot"><span class="mock" data-mock="fondo-tramos" role="img" aria-label="El mismo paisaje en cuatro tramos: mañana, mediodía, tarde y noche"></span></div></div>
+    </section>
+
+    <section class="section-head">
+      <span class="eyebrow">Y además</span>
+      <h2 class="h2">Encontrar uno bueno, sin dar vueltas.</h2>
+    </section>
+    <div class="grid-all">
+      <div class="cell"><h3>Una tanda distinta cada vez</h3><p>La portada mezcla todas las fuentes y no repite las últimas 900 que ya has visto.</p><span class="cmd">⌘R</span></div>
+      <div class="cell"><h3>29 temas</h3><p>Montañas, bosque, espacio, castillos, Japón, pintura clásica, minimalista, synthwave…</p><span class="cmd">barra lateral</span></div>
+      <div class="cell"><h3>Busca en español</h3><p>Escribe lago, nieve o Japón y lo pregunta a cada fuente en su idioma.</p><span class="cmd">lago</span></div>
+      <div class="cell"><h3>Cuatro fuentes</h3><p>Wallhaven, Wikimedia Commons, las fotos de Bing y las de ESO, Hubble y Webb. Apaga las que no quieras.</p><span class="cmd">barra lateral → Fuentes</span></div>
+      <div class="cell"><h3>Casi sin recorte</h3><p>Deja solo las imágenes que ya tienen la proporción de tu monitor.</p><span class="cmd">Sin recorte</span></div>
+      <div class="cell"><h3>Tu carpeta</h3><p>«Descargados» es la carpeta que elijas, con lo que muevas o borres a mano. Nunca guarda dos veces la misma imagen.</p><span class="cmd">Imágenes › Fondo</span></div>
+      <div class="cell"><h3>Con su autor</h3><p>Cada ficha lleva la fuente, el autor y la licencia cuando se conocen, y el enlace al original.</p><span class="cmd">Ver el original</span></div>
+      <div class="cell"><h3>Esa no, gracias</h3><p>Quita para siempre una imagen que no te gusta.</p><span class="cmd">clic derecho</span></div>
+    </div>
+
+    <div class="split" style="padding-top:20px">
+      <div class="panel">
+        <h3 class="h3">Atajos esenciales</h3>
+        <table>
+          <tr><td><span class="keys"><kbd>⌘</kbd><kbd>R</kbd></span></td><td>Otra tanda en la portada</td></tr>
+          <tr><td><span class="keys"><kbd>Espacio</kbd></span></td><td>Probar en el escritorio</td></tr>
+          <tr><td><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></td><td>Imagen anterior y siguiente</td></tr>
+          <tr><td><span class="keys"><kbd>⌘</kbd><kbd>↵</kbd></span></td><td>Descargar y fijar</td></tr>
+          <tr><td><span class="keys"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>↵</kbd></span></td><td>Fijar sin descargar</td></tr>
+          <tr><td><span class="keys"><kbd>⌘</kbd><kbd>S</kbd></span></td><td>Descargar</td></tr>
+          <tr><td><span class="keys"><kbd>⎋</kbd></span></td><td>Volver</td></tr>
+        </table>
+      </div>
+      <div class="panel" id="fondo-instalar-panel">
+        <h3 class="h3">Primeros pasos</h3>
+        <ol class="steps">
+          <li><span><b>Instala</b>: <a class="dl" href="Fondo.zip" download>descarga <code>Fondo.zip</code></a>, descomprímelo y arrastra Fondo a Aplicaciones. Universal, para Apple Silicon e Intel, con macOS 15 o posterior.</span></li>
+          <li><span><b>La primera vez</b>, si macOS la bloquea: Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente».</span></li>
+          <li><span><b>Elige el monitor</b> en la primera pastilla de los filtros; ya solo salen fondos que lo llenan.</span></li>
+          <li><span><b>Abre uno, encuádralo y pulsa Fijar.</b> Las imágenes son de sus autores: mira la licencia en la ficha antes de usarlas para otra cosa.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</main>
+
 <!-- ============ NOVEDADES ============ -->
 <main class="view" id="view-novedades" hidden style="--accent: var(--gooveris)">
   <div class="wrap wide suite">
@@ -1995,8 +2118,8 @@ if (/[?&]embed=1/.test(location.search)) {
 
 <script>
 (function () {
-  var routes = ["inicio", "despegue", "andamio", "surco", "plumero", "rubrica", "acta", "sobre", "tecla", "foco", "balda", "novedades"];
-  var titles = { inicio: "Herramientas Gooveris", despegue: "Despegue · Herramientas Gooveris", andamio: "Andamio · Herramientas Gooveris", surco: "Surco · Herramientas Gooveris", plumero: "Plumero · Herramientas Gooveris", rubrica: "Rúbrica · Herramientas Gooveris", acta: "Acta · Herramientas Gooveris", sobre: "Sobre · Herramientas Gooveris", tecla: "Tecla · Herramientas Gooveris", foco: "Foco · Herramientas Gooveris", balda: "Balda · Herramientas Gooveris", novedades: "Novedades · Herramientas Gooveris" };
+  var routes = ["inicio", "despegue", "andamio", "surco", "plumero", "rubrica", "acta", "sobre", "tecla", "foco", "balda", "fondo", "novedades"];
+  var titles = { inicio: "Herramientas Gooveris", despegue: "Despegue · Herramientas Gooveris", andamio: "Andamio · Herramientas Gooveris", surco: "Surco · Herramientas Gooveris", plumero: "Plumero · Herramientas Gooveris", rubrica: "Rúbrica · Herramientas Gooveris", acta: "Acta · Herramientas Gooveris", sobre: "Sobre · Herramientas Gooveris", tecla: "Tecla · Herramientas Gooveris", foco: "Foco · Herramientas Gooveris", balda: "Balda · Herramientas Gooveris", fondo: "Fondo · Herramientas Gooveris", novedades: "Novedades · Herramientas Gooveris" };
   // Menú «Apps»: con una app abierta, el botón lleva su icono y su nombre.
   var trigger = document.getElementById("apps-trigger"), pop = document.getElementById("apps-pop");
   function appsTrigger(r) {
@@ -2054,6 +2177,8 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-19", app: "fondo", type: "nueva", t: "Fondo: fondos de pantalla que llenan tu monitor",
+      x: "Busca en varias fuentes solo las imágenes que cubren tu monitor sin ampliarse, también en los ultrapanorámicos. Pruébalas en el escritorio, encuádralas y pon una para el modo claro y otra para el oscuro, o deja que cambien solas." },
     { d: "2026-12-19", app: "tecla", type: "mejora", t: "De la portada a la cola",
       x: "Un clic en la portada del reproductor, abajo en el lanzador, te lleva a Música → En cola." },
     { d: "2026-12-19", app: "tecla", type: "arreglo", t: "Imágenes muy altas en el editor de capturas",
@@ -2289,7 +2414,7 @@ if (/[?&]embed=1/.test(location.search)) {
     { d: "2026-10-27", app: "foco", type: "nueva", t: "rCam: grabación de pantalla y cámara",
       x: "Primera versión de la app de grabación que hoy es Foco." },
   ];
-  var CL_APPS = { despegue: "Despegue", andamio: "Andamio", surco: "Surco", plumero: "Plumero", rubrica: "Rúbrica", acta: "Acta", sobre: "Sobre", tecla: "Tecla", foco: "Foco", balda: "Balda" };
+  var CL_APPS = { despegue: "Despegue", andamio: "Andamio", surco: "Surco", plumero: "Plumero", rubrica: "Rúbrica", acta: "Acta", sobre: "Sobre", tecla: "Tecla", foco: "Foco", balda: "Balda", fondo: "Fondo" };
   var CL_TYPES = { nueva: "App nueva", novedad: "Novedad", mejora: "Mejora", arreglo: "Arreglo" };
   var MONTHS = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."];
   var DAYS = ["dom.", "lun.", "mar.", "mié.", "jue.", "vie.", "sáb."];
@@ -2318,7 +2443,7 @@ if (/[?&]embed=1/.test(location.search)) {
 
     // Filtro por app: un desplegable como el menú «Apps» (solo las que tienen entradas, en su orden).
     var trigger = document.getElementById("cl-trigger"), pop = document.getElementById("cl-pop");
-    var order = ["tecla", "foco", "acta", "rubrica", "plumero", "surco", "sobre", "balda", "andamio", "despegue"].filter(function (a) {
+    var order = ["tecla", "foco", "acta", "rubrica", "plumero", "surco", "sobre", "balda", "andamio", "despegue", "fondo"].filter(function (a) {
       return CHANGES.some(function (c) { return c.app === a; });
     });
     function changes(n) { return n + (n === 1 ? " cambio" : " cambios"); }
@@ -2431,7 +2556,7 @@ if (/[?&]embed=1/.test(location.search)) {
       var chip = document.querySelector('#lz-chips [aria-pressed="true"]');
       none.querySelector("p").textContent = "Nada con «" + input.value.trim() + "»" + (cat === "todo" ? "" : " en " + chip.textContent);
       // Sin escribir no hay nada marcado; al escribir, el primero (el que abrirá ↵).
-      sel = words.length && items.length ? 0 : -1; hover = -1; body.scrollTop = 0; closeMenu(); mark();
+      sel = words.length && items.length ? 0 : -1; hover = -1; body.scrollTop = 0; closeMenu(); mark(); flashBar(1600);
     }
     function mark() {
       apps.concat(rows).forEach(function (x) { x.el.classList.remove("on"); });
@@ -2472,8 +2597,43 @@ if (/[?&]embed=1/.test(location.search)) {
       if (!items.length) return;
       if (sel < 0 && d < 0) return;
       hover = -1; sel = sel < 0 ? 0 : Math.max(0, Math.min(items.length - 1, sel + d)); mark();
+      var n = cols(), last = Math.floor((items.length - 1) / n);
+      if (Math.floor(sel / n) === 0) body.scrollTop = 0;
+      else if (Math.floor(sel / n) === last) body.scrollTop = body.scrollHeight;
       items[sel].el.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
+    // ---------- La barra de desplazamiento, como la de macOS ----------
+    var bar = $("lz-sb"), thumb = bar.firstElementChild, barTimer = null, grab = null;
+    function room() { return body.scrollHeight - body.clientHeight; }
+    function syncBar() {
+      var max = room(), track = bar.clientHeight, h = Math.max(36, track * body.clientHeight / body.scrollHeight);
+      body.classList.toggle("up", max > 1 && body.scrollTop > 1);
+      body.classList.toggle("down", max > 1 && body.scrollTop < max - 1);
+      if (max <= 1) { bar.classList.remove("on"); return; }
+      thumb.style.height = h + "px";
+      thumb.style.transform = "translateY(" + (track - h) * Math.max(0, Math.min(1, body.scrollTop / max)) + "px)";
+    }
+    function flashBar(ms) {
+      syncBar();
+      if (room() <= 1) return;
+      bar.classList.add("on"); clearTimeout(barTimer);
+      barTimer = setTimeout(function () { if (!grab && !bar.matches(":hover")) bar.classList.remove("on"); }, ms || 900);
+    }
+    body.addEventListener("scroll", function () { flashBar(); }, { passive: true });
+    body.parentNode.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" && body.getBoundingClientRect().right - e.clientX < 40) flashBar(); });
+    bar.addEventListener("pointerleave", function () { flashBar(); });
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      e.preventDefault(); // el cursor se queda en la búsqueda
+      var r = thumb.getBoundingClientRect();
+      // En el carril, una página hacia ese lado; en la barra, se arrastra.
+      if (e.clientY < r.top || e.clientY > r.bottom) { body.scrollBy({ top: (e.clientY < r.top ? -1 : 1) * body.clientHeight * .9, behavior: "smooth" }); return; }
+      grab = { y: e.clientY, top: body.scrollTop }; bar.setPointerCapture(e.pointerId); bar.classList.add("drag");
+    });
+    bar.addEventListener("pointermove", function (e) { if (grab) body.scrollTop = grab.top + (e.clientY - grab.y) * room() / (bar.clientHeight - thumb.offsetHeight); });
+    ["pointerup", "pointercancel"].forEach(function (n) { bar.addEventListener(n, function () { grab = null; bar.classList.remove("drag"); flashBar(); }); });
+    window.addEventListener("resize", syncBar);
+
     input.addEventListener("input", render);
     $("lz-clear").addEventListener("click", function () { input.value = ""; render(); input.focus(); });
     none.querySelector("button").addEventListener("click", reset);
@@ -2520,7 +2680,7 @@ if (/[?&]embed=1/.test(location.search)) {
     render();
     show();
     if (!view.hidden) focus();
-    window.addEventListener("hashchange", function () { if (!view.hidden) focus(); });
+    window.addEventListener("hashchange", function () { if (!view.hidden) { focus(); flashBar(1600); } });
   })();
 
   // Tema: el del sistema (por defecto), claro u oscuro. Las maquetas se redibujan con la versión clara u oscura de las apps.
@@ -4548,6 +4708,136 @@ if (/[?&]embed=1/.test(location.search)) {
     return svg(W, H, s + inner.replace("<svg ", '<svg x="' + x + '" y="' + y + '" width="' + iw + '" height="' + ih + '" '));
   }
 
+  // ---------- Fondo ----------
+  // Los paisajes son dibujos propios: las fotos que enseña la app tienen dueño y no van en esta página.
+  var fnN = 0;
+  function fnPal() {
+    return LIGHT
+      ? { win: "#ffffff", side: "#f1f2f5", line: "rgba(0,0,0,.09)", ink: "#1d1d1f", sub: "#6e7076", ter: "#8e9198", chip: "rgba(0,0,0,.06)", sel: "rgba(0,0,0,.08)", acc: "#0a7aff", rim: "rgba(0,0,0,.14)" }
+      : { win: "#1e1f23", side: "#282a2f", line: "rgba(255,255,255,.09)", ink: "#eceef3", sub: "#a4a8b2", ter: "#868b96", chip: "rgba(255,255,255,.09)", sel: "rgba(255,255,255,.12)", acc: "#0a84ff", rim: "rgba(255,255,255,.14)" };
+  }
+  // Un paisaje de 210×90 que llena el hueco que le den, como los fondos de la app.
+  function fnPic(kind, x, y, W, H, r, at) { // at: dónde va el sol o la luna
+    var id = "fn" + (fnN++), defs = "", n = 0;
+    function g(a, b) { var k = id + "g" + (n++); defs += '<linearGradient id="' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'; return "url(#" + k + ")"; }
+    function sky(a, b) { return '<rect width="210" height="90" fill="' + g(a, b) + '"/>'; }
+    function p(d, fill, o) { return '<path d="' + d + '" fill="' + fill + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
+    function c(cx, cy, rr, fill, o) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + rr + '" fill="' + fill + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
+    function stars(k) { var s = ""; for (var i = 0; i < k; i++) s += c((i * 47 + 13) % 208, (i * 29 + 5) % 52, .35 + (i % 3) * .22, "#fff", .5 + (i % 4) * .12); return s; }
+    function pines(base, step, h, fill, off) { var d = ""; for (var i = -1; i * step + off < 214; i++) { var px = i * step + off, ph = h * (.72 + ((i * 7 + 14) % 5) * .1); d += "M" + (px - step * .56) + " " + base + " L" + px + " " + (base - ph) + " L" + (px + step * .56) + " " + base + "Z "; } return p(d + "M0 " + (base - 1) + " H210 V90 H0Z", fill); }
+    var hills = "M0 58 C28 34 58 32 86 52 C108 67 140 66 168 50 C186 40 200 40 210 44 V90 H0Z", front = "M0 76 C36 54 74 56 104 66 C138 77 176 72 210 58 V90 H0Z";
+    function loma(a, b, ball, bx, by, h1, h2, f1, f2) { return sky(a, b) + ball(at || bx, by) + p(hills, g(h1, h2)) + p(front, g(f1, f2)); }
+    function sun(col) { return function (bx, by) { return c(bx, by, 11, col); }; }
+    function moon(col, bg) { return function (bx, by) { return stars(34) + c(bx, by, 9, col) + c(bx - 4.5, by - 2.5, 8.2, bg); }; }
+    var art = {
+      manana: function () { return loma("#ffd7b8", "#fff3df", sun("#ff9e6b"), 60, 42, "#b79af2", "#8f6fe0", "#63cdb6", "#2ba58f"); },
+      mediodia: function () { return loma("#5fcdff", "#c9efff", sun("#ffc53d"), 148, 22, "#8c6cf5", "#6a45e6", "#1fc7a8", "#0ea385"); },
+      tarde: function () { return loma("#f0567a", "#ffb35c", sun("#ffe08a"), 152, 42, "#8a3fa8", "#5d2a86", "#4a2a70", "#2c1a4e"); },
+      noche: function () { return loma("#0b1030", "#26356e", moon("#f4ecd0", "#111941"), 150, 22, "#372a7c", "#221a56", "#0f4a52", "#08282f"); },
+      mar: function () { return sky("#ff8f6b", "#ffd9a0") + c(105, 50, 15, "#fff1c4") + '<rect y="52" width="210" height="38" fill="' + g("#2b7fa8", "#0d3f63") + '"/>' + [58, 65, 73, 82].map(function (yy, i) { return '<rect x="' + (92 - i * 5) + '" y="' + yy + '" width="' + (26 + i * 10) + '" height="1.6" rx=".8" fill="#ffe3b0" opacity="' + (.8 - i * .15) + '"/>'; }).join("") + p("M0 52 L0 44 C16 40 30 45 44 52Z", "#123d58") + p("M168 52 C180 42 196 40 210 43 V52Z", "#17506e"); },
+      nieve: function () { return sky("#8fc1ea", "#e8f4fd") + p("M-6 80 L46 22 L78 58 L104 34 L150 80Z", g("#7d9cc4", "#4f6f9c")) + p("M46 22 L62 40 L54 38 L47 45 L39 37 L31 39Z M104 34 L117 47 L109 46 L103 51 L94 44Z", "#fff") + p("M96 84 L158 26 L214 80 V90 H96Z", g("#5f80ad", "#3a5783")) + p("M158 26 L176 43 L167 42 L158 50 L149 42 L140 43Z", "#fff") + p("M0 78 C50 68 120 74 210 70 V90 H0Z", "#f3f8fd"); },
+      bosque: function () { return sky("#d5e6df", "#f2f5e9") + c(150, 26, 10, "#fff", .8) + pines(60, 11, 26, "#a3c4b7", 4) + pines(72, 14, 32, "#5f9482", 9) + pines(88, 19, 40, "#1f5548", 2); },
+      aurora: function () { return sky("#071226", "#123048") + stars(40) + '<g fill="none" stroke-linecap="round">' + [["#3ff0a8", 12, .34, 0], ["#57ffd0", 6, .5, 4], ["#9a7bff", 9, .3, -10]].map(function (a) { return '<path d="M-6 ' + (48 + a[3]) + ' C40 ' + (14 + a[3]) + ' 76 ' + (56 + a[3]) + ' 118 ' + (28 + a[3]) + ' S184 ' + (10 + a[3]) + ' 218 ' + (32 + a[3]) + '" stroke="' + a[0] + '" stroke-width="' + a[1] + '" opacity="' + a[2] + '"/>'; }).join("") + '</g>' + p("M0 74 L30 56 L56 70 L92 50 L128 72 L164 58 L210 74 V90 H0Z", "#040b16"); },
+      desierto: function () { return sky("#ffcf8f", "#ffeccb") + c(52, 26, 9, "#fff7e2") + p("M0 60 C40 40 80 44 120 58 S186 62 210 50 V90 H0Z", g("#f09a4e", "#d9702e")) + p("M0 60 C40 40 80 44 120 58 C86 62 60 72 40 90 H0Z", "#b9521f", .55) + p("M60 90 C96 66 140 62 210 76 V90Z", g("#f7b565", "#e68a3c")); },
+      planeta: function () { return sky("#0a0820", "#1d1240") + stars(52) + '<g transform="rotate(-18 138 46)"><ellipse cx="138" cy="46" rx="45" ry="9" fill="none" stroke="#ffd39a" stroke-width="3.4" opacity=".85"/>' + c(138, 46, 24, g("#ff9d7a", "#8f3fae")) + '<path d="M93 46 A45 9 0 0 0 183 46" fill="none" stroke="#ffe2b8" stroke-width="3.4"/></g>' + c(48, 28, 6, g("#8fd6ff", "#3a67c9")); },
+      ciudad: function () { var b = ""; [[0, 40, 16], [15, 52, 12], [26, 30, 14], [39, 46, 18], [56, 22, 12], [67, 44, 15], [81, 34, 13], [93, 50, 17], [109, 26, 13], [121, 42, 16], [136, 18, 11], [146, 38, 15], [160, 48, 14], [173, 30, 13], [185, 44, 25]].forEach(function (t, i) { b += '<rect x="' + t[0] + '" y="' + t[1] + '" width="' + t[2] + '" height="' + (90 - t[1]) + '" fill="' + (i % 2 ? "#1b1640" : "#272058") + '"/>'; for (var k = 0; k < 4; k++) b += '<rect x="' + (t[0] + 3 + (k % 2) * 4.5) + '" y="' + (t[1] + 6 + k * 7 + (i % 3) * 2) + '" width="2.2" height="2.6" fill="#ffd27a" opacity="' + (.95 - (k + i) % 3 * .3) + '"/>'; }); return sky("#2b1c5e", "#e0568c") + c(168, 24, 12, "#ffc9a8", .9) + b; },
+      formas: function () { return sky("#f6e9ff", "#e5f2ff") + c(58, 60, 42, "#8c6cf5", .82) + c(112, 34, 36, "#ff9a5c", .82) + c(160, 66, 44, "#1fc7a8", .82); },
+      lago: function () { return sky("#f9c6b4", "#fbe8da") + p("M0 46 L34 24 L60 42 L96 14 L136 44 L168 26 L210 46 V48 H0Z", g("#7b6aa8", "#54508c")) + '<rect y="47" width="210" height="43" fill="' + g("#f3cbbd", "#7c86b8") + '"/>' + p("M0 48 L34 68 L60 52 L96 78 L136 50 L168 66 L210 48Z", "#5f5a94", .45) + '<path d="M0 47.500 H210" stroke="#fff" stroke-width=".7" opacity=".7"/>'; }
+    };
+    return '<defs><clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + r + '"/></clipPath></defs><g clip-path="url(#' + id + ')">' +
+      (function () { var body = art[kind](); return '<svg x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" viewBox="0 0 210 90" preserveAspectRatio="xMidYMid slice"><defs>' + defs + '</defs>' + body + '</svg>'; })() + '</g>';
+  }
+  // Símbolos finos: pantalla, sol, luna, chincheta, ojo, corazón, flecha de bajar, barajar, lupa y carpeta.
+  function fnSym(name, cx, cy, c, k) {
+    var d = {
+      display: "M-7 -6 H7 V4 H-7Z M-3 7.500 H3 M0 4 V7.500", sun: "M3 0 A3 3 0 1 1 -3 0 A3 3 0 1 1 3 0 M0 -7 V-5.500 M0 5.500 V7 M-7 0 H-5.500 M5.500 0 H7 M-5 -5 L-4 -4 M4 4 L5 5 M-5 5 L-4 4 M4 -4 L5 -5",
+      moon: "M5.500 2.500 A6 6 0 1 1 -2 -5.500 A5 5 0 0 0 5.500 2.500Z", pin: "M-3 -7 H3 M-2 -7 V-2 L-4.500 1 H4.500 L2 -2 V-7 M0 1 V7", eye: "M-8 0 C-4 -6 4 -6 8 0 C4 6 -4 6 -8 0Z M2.200 0 A2.200 2.200 0 1 1 -2.200 0 A2.200 2.200 0 1 1 2.200 0",
+      heart: "M0 6 L-5.800 .2 A3.600 3.600 0 0 1 0 -4.200 A3.600 3.600 0 0 1 5.800 .2Z", down: "M0 -6.500 V2 M-3.500 -1.200 L0 2.300 L3.500 -1.200 M-5.500 6 H5.500", shuffle: "M-7 -4 H-4 C0 -4 0 4 4 4 H7 M-7 4 H-4 C0 4 0 -4 4 -4 H7 M5 -6 L7 -4 L5 -2 M5 2 L7 4 L5 6",
+      find: "M3 -1.500 A4.500 4.500 0 1 1 -6 -1.500 A4.500 4.500 0 1 1 3 -1.500 M1.800 1.800 L6 6", clock: "M6.500 0 A6.500 6.500 0 1 1 -6.500 0 A6.500 6.500 0 1 1 6.500 0 M0 -3.800 V0 L2.800 1.800", photos: "M-6.500 -3 H6.500 V6 H-6.500Z M-4.500 -5.500 H4.500", half: "M6 0 A6 6 0 1 1 -6 0 A6 6 0 1 1 6 0 M0 -6 V6 M0 -3 H4.800 M0 0 H6 M0 3 H4.800",
+      peak: "M-7.500 5 L-2 -5 L1.500 1 L3.500 -2 L7.500 5Z", wave: "M-7 -2 C-5 -5 -2.500 -5 -.5 -2 S4.500 1 7 -2 M-7 4 C-5 1 -2.500 1 -.5 4 S4.500 7 7 4", tree: "M0 -7 L5 3 H-5Z M0 3 V7", snow: "M0 -6.500 V6.500 M-5.600 -3.200 L5.600 3.200 M-5.600 3.200 L5.600 -3.200", star: "M0 -6.500 C.6 -1.500 1.500 -.6 6.500 0 C1.500 .6 .6 1.500 0 6.500 C-.6 1.500 -1.500 .6 -6.500 0 C-1.500 -.6 -.6 -1.500 0 -6.500Z"
+    }[name];
+    return '<path transform="translate(' + cx + ' ' + cy + ') scale(' + (k || 1) + ')" d="' + d + '" fill="none" stroke="' + c + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function fnPill(P, x, y, t, sym) {
+    var ww = w(t, 12.5) * .92 + (sym ? 42 : 24);
+    return { w: ww, s: box(x, y, ww, 28, 7, P.chip) + (sym ? fnSym(sym, x + 17, y + 14, P.ink, .85) : "") + txt(x + (sym ? 30 : 12), y + 18.5, t, 12.5, P.ink) };
+  }
+  function fondoMain() {
+    var P = fnPal(), W = 1000, H = 640, sw = 204, s = box(0, 0, W, H, 14, P.win) +
+      '<path d="M14 0 H' + sw + ' V' + H + ' H14 A14 14 0 0 1 0 ' + (H - 14) + ' V14 A14 14 0 0 1 14 0Z" fill="' + P.side + '"/><path d="M' + sw + ' 0 V' + H + '" stroke="' + P.line + '"/>' + lights(22, 25);
+    var yy = 66;
+    function head(t) { yy += 12; s += txt(20, yy + 4, t, 11, P.ter, 600); yy += 24; }
+    [["Portada", "photos", 1], ["Puesto ahora", "half"], ["Cambio automático", "clock"], ["Favoritos", "heart", 0, 12], ["Descargados", "down", 0, 8], "Naturaleza", ["Montañas", "peak"], ["Mar y costa", "wave"], ["Bosque", "tree"], ["Nieve y hielo", "snow"], "Cielo", ["Atardeceres", "sun"], ["Noche y estrellas", "moon"], ["Espacio", "star"], "Arte y diseño", ["Minimalista", "half"]].forEach(function (r) {
+      if (typeof r === "string") return head(r);
+      if (r[2]) s += box(10, yy - 14, sw - 20, 28, 7, P.sel);
+      s += fnSym(r[1], 29, yy, P.sub, .82) + txt(46, yy + 4.5, r[0], 13, P.ink) + (r[3] ? txt(sw - 22, yy + 4.5, r[3], 12, P.ter, 0, "end") : "");
+      yy += 29;
+    });
+    s += '<path d="M0 ' + (H - 50) + ' H' + sw + '" stroke="' + P.line + '"/>' + txt(20, H - 29, "Se guardan en", 10.5, P.ter) + txt(20, H - 13, "Imágenes › Fondo", 12.5, P.ink);
+    var gx = sw + 16, gw = W - sw - 32;
+    s += txt(gx, 24, "Portada", 14.5, P.ink, 700) + txt(gx, 41, "48 llenan 3440 × 1440, 17 casi sin recorte", 11.5, P.sub);
+    var sx = W - 16 - 190;
+    s += box(sx, 12, 190, 28, 8, P.chip) + fnSym("find", sx + 16, 27, P.sub, .85) + txt(sx + 30, 30.5, "Lago, nieve, Japón…", 12.5, P.ter);
+    var b = fnPill(P, 0, 12, "Otra tanda", "shuffle"); s += fnPill(P, sx - 10 - b.w, 12, "Otra tanda", "shuffle").s;
+    var x = gx; ["Monitor · 21:9|display", "Sin recorte"].forEach(function (t) { t = t.split("|"); var q = fnPill(P, x, 58, t[0], t[1]); s += q.s; x += q.w + 8; });
+    x += 14; ["#0a84ff", "#bf5af2", "#ff453a", "#ff9f0a", "#30d158", "#8e8e93"].forEach(function (c) { s += '<circle cx="' + x + '" cy="72" r="8" fill="' + c + '"/>'; x += 26; });
+    x += 2; [["Claros", "sun"], ["Oscuros", "moon"]].forEach(function (t) { var q = fnPill(P, x, 58, t[0], t[1]); s += q.s; x += q.w + 8; });
+    // La primera de la tanda, a cuatro celdas, con sus botones a la vista.
+    var gap = 8, cw = (gw - 2 * gap) / 3, ch = cw * 1440 / 3440, top = 98, hw = cw * 2 + gap, hh = ch * 2 + gap;
+    s += '<defs><clipPath id="fnwin"><rect x="' + sw + '" y="0" width="' + (W - sw) + '" height="' + (H - .5) + '" rx="14"/></clipPath><linearGradient id="fnsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".74"/></linearGradient></defs><g clip-path="url(#fnwin)">';
+    s += fnPic("mediodia", gx, top, hw, hh, 8) + '<path d="M' + gx + ' ' + (top + hh - 74) + ' h' + hw + ' v66 a8 8 0 0 1 -8 8 h-' + (hw - 16) + ' a8 8 0 0 1 -8 -8Z" fill="url(#fnsh)"/>' +
+      txt(gx + 14, top + hh - 28, "Lomas al mediodía", 13.5, "#fff", 600) + txt(gx + 14, top + hh - 12, "6880 × 2880 · Wikimedia Commons", 11.5, "rgba(255,255,255,.86)");
+    ["eye", "down", "pin", "display"].forEach(function (n, i) { var bx = gx + hw - 8 - 30 * (4 - i) - 6 * (3 - i); s += box(bx, top + hh - 38, 30, 30, 8, "rgba(0,0,0,.66)") + fnSym(n, bx + 15, top + hh - 23, "#fff", .95); });
+    s += box(gx + hw - 38, top + 8, 30, 30, 8, "rgba(0,0,0,.66)") + fnSym("heart", gx + hw - 23, top + 23, "#fff");
+    s += fnPic("mar", gx + hw + gap, top, cw, ch, 8) + fnPic("aurora", gx + hw + gap, top + ch + gap, cw, ch, 8);
+    ["nieve", "ciudad", "desierto", "bosque", "planeta", "lago", "formas", "tarde", "noche"].forEach(function (k, i) { s += fnPic(k, gx + (i % 3) * (cw + gap), top + hh + gap + Math.floor(i / 3) * (ch + gap), cw, ch, 8); });
+    return svg(W, H, s + '</g>' + box(.5, .5, W - 1, H - 1, 14, "none", 'stroke="' + P.rim + '"'));
+  }
+  // El mismo monitor, de día y de noche.
+  function fondoModes() {
+    var W = 720, H = 390, mw = 690, mh = 296, mx = 15, my = 12, s;
+    function desk2(kind, night) {
+      var wx = night ? mx + 446 : mx + 62, wc = night ? "#26272d" : "#ffffff", l = night ? "#4a4d57" : "#d6d9e0";
+      return fnPic(kind, mx, my, mw, mh, 12, night ? 124 : 100) + box(mx, my, mw, 18, 0, night ? "rgba(0,0,0,.28)" : "rgba(255,255,255,.4)") +
+        box(wx, my + 66, 206, 132, 10, wc, 'filter="url(#fnws)"') + lights(wx + 15, my + 81, true) +
+        box(wx + 16, my + 104, 96, 10, 4, night ? "#eceef3" : "#2a2c33") + [150, 172, 128].map(function (ww, i) { return box(wx + 16, my + 126 + i * 17, ww, 7, 3.5, l); }).join("");
+    }
+    var cut = mx + mw / 2;
+    s = '<defs><filter id="fnws" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-opacity=".34"/></filter>' +
+      '<clipPath id="fnfr"><rect x="' + mx + '" y="' + my + '" width="' + mw + '" height="' + mh + '" rx="12"/></clipPath><clipPath id="fnnt"><path d="M' + (cut + 34) + ' ' + my + ' H' + (mx + mw) + ' V' + (my + mh) + ' H' + (cut - 34) + 'Z"/></clipPath></defs>' +
+      '<path d="M310 ' + (my + mh + 8) + ' h100 l10 48 h-120Z" fill="#3b3d45"/>' + box(268, my + mh + 54, 184, 8, 4, "#4c4f58") +
+      box(mx - 9, my - 9, mw + 18, mh + 18, 20, "#17181c", 'stroke="rgba(255,255,255,.16)"') +
+      '<g clip-path="url(#fnfr)">' + desk2("mediodia") + '<g clip-path="url(#fnnt)">' + desk2("noche", true) + '</g><path d="M' + (cut + 34) + ' ' + my + ' L' + (cut - 34) + ' ' + (my + mh) + '" stroke="#fff" stroke-width="2.500" opacity=".9"/></g>';
+    [["Modo claro", "sun", mx + 16, "#1d1d1f", "rgba(255,255,255,.86)"], ["Modo oscuro", "moon", mx + mw - 144, "#fff", "rgba(0,0,0,.6)"]].forEach(function (t) { s += box(t[2], my + mh - 46, 128, 30, 9, t[4]) + fnSym(t[1], t[2] + 19, my + mh - 31, t[3]) + txt(t[2] + 34, my + mh - 26.5, t[0], 13, t[3], 600); });
+    return svg(W, H, s);
+  }
+  // La ficha: la imagen entera, lo que se verá dentro del marco y los botones.
+  function fondoCrop() {
+    var P = fnPal(), W = 720, H = 500, ih = 366, iw = ih * 1.5, ix = (W - iw) / 2, iy = 20, fh = iw * 1440 / 3440, fy = iy + 74, s = box(0, 0, W, H, 14, P.win);
+    s += '<defs><clipPath id="fnph"><rect x="' + ix + '" y="' + iy + '" width="' + iw + '" height="' + ih + '" rx="10"/></clipPath></defs>' + fnPic("mar", ix, iy, iw, ih, 10) +
+      '<path clip-path="url(#fnph)" fill-rule="evenodd" fill="rgba(0,0,0,.58)" d="M' + ix + ' ' + iy + ' h' + iw + ' v' + ih + ' h-' + iw + 'Z M' + ix + ' ' + fy + ' v' + fh + ' h' + iw + ' v-' + fh + 'Z"/>' +
+      box(ix + 1, fy, iw - 2, fh, 2, "none", 'stroke="#fff" stroke-width="2.200"');
+    var hint = "Arrastra para encuadrar · se pierde un 37 %", hw = w(hint, 12.5) + 22;
+    s += box(W / 2 - hw / 2, iy + ih - 42, hw, 28, 8, "rgba(0,0,0,.7)") + txt(W / 2, iy + ih - 23.5, hint, 12.5, "#fff", 500, "middle");
+    var y = iy + ih + 28, x = 24;
+    s += txt(x, y + 16, "Atardecer en el mar", 17, P.ink, 700) + txt(x, y + 37, "6000 × 4000 · 1,7× tu pantalla", 12.5, P.sub) + txt(x, y + 55, "Ver el original", 12.5, P.acc);
+    x = 286; s += box(x, y + 4, 168, 32, 8, P.chip) + box(x + 2, y + 6, 54, 28, 6.5, LIGHT ? "#fff" : "#5a5d67");
+    ["Ambos", "Claro", "Oscuro"].forEach(function (t, i) { s += txt(x + 29 + i * 55, y + 24.500, t, 12.5, P.ink, i ? 400 : 600, "middle"); });
+    x += 178; s += box(x, y + 4, 74, 32, 8, P.acc) + fnSym("pin", x + 17, y + 20, "#fff", .9) + txt(x + 29, y + 24.500, "Fijar", 13, "#fff", 600);
+    x += 82; s += box(x, y + 4, 84, 32, 8, P.chip) + fnSym("eye", x + 18, y + 20, P.ink, .9) + txt(x + 33, y + 24.500, "Probar", 13, P.ink);
+    x += 92; s += box(x, y + 4, 34, 32, 8, P.chip) + fnSym("down", x + 17, y + 20, P.ink, .9);
+    return svg(W, H, s + box(.5, .5, W - 1, H - 1, 14, "none", 'stroke="' + P.rim + '"'));
+  }
+  // El cambio por tramos: un mismo paisaje a cuatro horas del día.
+  function fondoSlots() {
+    var P = fnPal(), W = 720, H = 360, s = box(0, 0, W, H, 14, P.win), cw = W / 4, ph = 278;
+    s += '<defs><clipPath id="fntr"><path d="M0 14 A14 14 0 0 1 14 0 H' + (W - 14) + ' A14 14 0 0 1 ' + W + ' 14 V' + ph + ' H0Z"/></clipPath>' + [0, 1, 2, 3].map(function (i) { return '<clipPath id="fnt' + i + '"><rect x="' + i * cw + '" y="0" width="' + cw + '" height="' + ph + '"/></clipPath>'; }).join("") + '</defs><g clip-path="url(#fntr)">';
+    ["manana", "mediodia", "tarde", "noche"].forEach(function (k, i) { s += '<g clip-path="url(#fnt' + i + ')">' + fnPic(k, 0, 0, W, ph, 0, [26, 79, 131, 184][i]) + '</g>'; });
+    s += [1, 2, 3].map(function (i) { return '<path d="M' + i * cw + ' 0 V' + ph + '" stroke="#fff" stroke-width="2" opacity=".85"/>'; }).join("") + '</g>';
+    [["Mañana", "desde las 7:00"], ["Mediodía", "desde las 13:00"], ["Tarde", "desde las 18:00"], ["Noche", "desde las 22:00"]].forEach(function (t, i) { s += txt(i * cw + 18, ph + 36, t[0], 15, P.ink, 600) + txt(i * cw + 18, ph + 57, t[1], 12.5, P.sub); });
+    return svg(W, H, s + box(.5, .5, W - 1, H - 1, 14, "none", 'stroke="' + P.rim + '"'));
+  }
+
   // Iconos de las apps
   var icons = {
     // Los mismos SVG que <app>/Resources/AppIcon.svg.
@@ -4571,6 +4861,8 @@ if (/[?&]embed=1/.test(location.search)) {
     andamio: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="and-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset="1" stop-color="#eceef2"/></linearGradient><linearGradient id="and-mandarina" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#ff9a4a"/><stop offset="1" stop-color="#f2640f"/></linearGradient><linearGradient id="and-ambar" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#ffcf4d"/><stop offset="1" stop-color="#f5a51f"/></linearGradient><linearGradient id="and-azul" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#4c97ff"/><stop offset="1" stop-color="#2460ea"/></linearGradient><filter id="and-sd" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="1.6"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#and-bg)"/><rect x="4.5" y="4.5" width="91" height="91" rx="21.5" fill="none" stroke="#fff" stroke-opacity=".9"/><g filter="url(#and-sd)"><path d="M50 28 L32 74" fill="none" stroke="url(#and-mandarina)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".94"/><path d="M50 28 L68 74" fill="none" stroke="url(#and-ambar)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".94"/><path d="M25 58 H75" fill="none" stroke="url(#and-azul)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/></g></svg>',
     // Despegue: un cohete verde (cuerpo y aletas que se pisan) con la llama naranja.
     despegue: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="des-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset="1" stop-color="#eceef2"/></linearGradient><linearGradient id="des-naranja" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#f7a93b"/><stop offset="1" stop-color="#ec8a1c"/></linearGradient><linearGradient id="des-bosque" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#35b36a"/><stop offset="1" stop-color="#158a4c"/></linearGradient><linearGradient id="des-verde" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#8fd634"/><stop offset="1" stop-color="#5aa51d"/></linearGradient><filter id="des-sd" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="1.6"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#des-bg)"/><rect x="4.5" y="4.5" width="91" height="91" rx="21.5" fill="none" stroke="#fff" stroke-opacity=".9"/><g filter="url(#des-sd)"><g transform="rotate(42 50 50) translate(0 1) translate(50 50) scale(.94) translate(-50 -50)"><path d="M41 63 H59 C60 73 56 80 50 87 C44 80 40 73 41 63Z" fill="url(#des-naranja)"/><path d="M38 42 C28 47 24 56 26 69 C31 67 36 65 42 65Z M62 42 C72 47 76 56 74 69 C69 67 64 65 58 65Z" fill="url(#des-bosque)" opacity=".94"/><path d="M50 11 C62 20 67 33 66 47 C65.5 56 63 62 60 66 H40 C37 62 34.5 56 34 47 C33 33 38 20 50 11Z" fill="url(#des-verde)" opacity=".95"/><circle cx="50" cy="39" r="7.5" fill="#fff" opacity=".92"/></g></g></svg>',
+    // Fondo: un paisaje (sol ámbar, loma violeta y loma turquesa) en una pieza de esquinas redondas.
+    fondo: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fnd-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset="1" stop-color="#eceef2"/></linearGradient><linearGradient id="fnd-cielo" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#5fcdff"/><stop offset="1" stop-color="#1f9fe9"/></linearGradient><linearGradient id="fnd-ambar" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#ffcf4d"/><stop offset="1" stop-color="#f5a51f"/></linearGradient><linearGradient id="fnd-violeta" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#8c6cf5"/><stop offset="1" stop-color="#6a45e6"/></linearGradient><linearGradient id="fnd-turquesa" gradientUnits="userSpaceOnUse" x1="20" y1="15" x2="80" y2="90"><stop offset="0" stop-color="#1fc7a8"/><stop offset="1" stop-color="#0ea385"/></linearGradient><clipPath id="fnd-pieza"><rect x="17" y="23" width="66" height="54" rx="16"/></clipPath><filter id="fnd-sd" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="1.6"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#fnd-bg)"/><rect x="4.5" y="4.5" width="91" height="91" rx="21.5" fill="none" stroke="#fff" stroke-opacity=".9"/><g filter="url(#fnd-sd)"><rect x="17" y="23" width="66" height="54" rx="16" fill="url(#fnd-cielo)"/></g><g clip-path="url(#fnd-pieza)"><g filter="url(#fnd-sd)"><circle cx="62.54" cy="39.74" r="8.6" fill="url(#fnd-ambar)"/></g><ellipse cx="59.54" cy="36.44" rx="2.6" ry="1.4" transform="rotate(-35 59.54 36.44)" fill="#fff" opacity=".85"/><g filter="url(#fnd-sd)"><path d="M11.72 60.8 C24.92 42.44 38.12 41.36 50.66 53.24 C59.24 61.34 69.8 61.34 88.28 49.46 V82.4 H11.72Z" fill="url(#fnd-violeta)" opacity=".94"/></g><g filter="url(#fnd-sd)"><path d="M11.72 70.52 C30.2 56.48 47.36 57.56 58.58 62.42 C69.8 67.28 78.38 65.12 88.28 58.64 V82.4 H11.72Z" fill="url(#fnd-turquesa)" opacity=".96"/></g></g></svg>'
   };
 
   function render(el) {
@@ -4602,6 +4894,10 @@ if (/[?&]embed=1/.test(location.search)) {
     else if (name === "sobre") out = sobreMain();
     else if (name === "sobre-smart") out = sobreSmart();
     else if (name === "sobre-compose") out = sobreCompose();
+    else if (name === "fondo") out = fondoMain();
+    else if (name === "fondo-modos") out = fondoModes();
+    else if (name === "fondo-recorte") out = fondoCrop();
+    else if (name === "fondo-tramos") out = fondoSlots();
     else if (name.indexOf("bg-") === 0) out = focoFondo(name.slice(3));
     else if (name.indexOf("shot-") === 0) out = focoShot(name);
     else if (name === "wave-mic" || name === "wave-voz") out = focoWave(name === "wave-voz");

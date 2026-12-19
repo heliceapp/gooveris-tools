@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T20:51:19+00:00",
+ "generated": "2026-12-19T21:13:22+00:00",
  "apps": [
   {
    "id": "tecla",
@@ -230,6 +230,29 @@
    "minOS": "14.0",
    "exeSha256": "d93ae838faff218a7b3bb5bed06d0b7c2b63e1f32388be6cfcf406c68ea2e2f6",
    "built": 1797686808
+  },
+  {
+   "id": "fondo",
+   "name": "Fondo",
+   "kind": "Fondos de pantalla",
+   "desc": "Fondos que llenan tu monitor sin ampliarse, de varias fuentes: pruébalos en el escritorio, pon uno para el modo claro y otro para el oscuro, o deja que cambien solos.",
+   "version": "0.6",
+   "date": "2026-12-19",
+   "zip": "Fondo.zip",
+   "zipSize": 2239715,
+   "zipSha256": "0a36686abe5030503a8b7d6b7374bf9579a0da83314a894971ffeca11bc2745c",
+   "icon": "icons/fondo.png",
+   "accent": "#35b4ff",
+   "accentLight": "#0a7cc2",
+   "github": null,
+   "page": "https://heliceapp.github.io/gooveris-tools/#fondo",
+   "bundleId": "com.vtellez.fondo",
+   "appName": "Fondo.app",
+   "exe": "Fondo",
+   "build": "6",
+   "minOS": "15.0",
+   "exeSha256": "29e43f6df2ef885cc59f902c37f00960e855f5ec67677147d7f535bb164ab746",
+   "built": 1797714251
   }
  ]
 }
