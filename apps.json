@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T13:32:20+00:00",
+ "generated": "2026-12-19T14:57:54+00:00",
  "apps": [
   {
    "id": "tecla",
@@ -73,13 +73,13 @@
   {
    "id": "rubrica",
    "name": "Rúbrica",
-   "kind": "Firmar PDFs",
-   "desc": "Firma PDFs con tu certificado de la FNMT o el DNIe sin AutoFirma, con tu rúbrica donde quieras, y comprueba las firmas de los que te llegan.",
-   "version": "0.1",
+   "kind": "Firmar documentos",
+   "desc": "Firma PDFs, facturas electrónicas y cualquier archivo con tu certificado de la FNMT o el DNIe, de uno en uno o varios a la vez, y comprueba las firmas de los que te llegan.",
+   "version": "0.2",
    "date": "2026-12-19",
    "zip": "Rubrica.zip",
-   "zipSize": 1717354,
-   "zipSha256": "243c74aab9057499be70a2f2b980d6d476d21981d03342cc26ca9fa80727c8e1",
+   "zipSize": 2310678,
+   "zipSha256": "fcbee45ebe3d9524c09124514d0e9de35aef0c6e5112e317360ac3697f7250f3",
    "icon": "icons/rubrica.png",
    "accent": "#33c2b0",
    "accentLight": "#0e8a7d",
@@ -88,10 +88,10 @@
    "bundleId": "com.vtellez.rubrica",
    "appName": "Rúbrica.app",
    "exe": "Rubrica",
-   "build": "1",
+   "build": "2",
    "minOS": "26.0",
-   "exeSha256": "1041a2cb7a014029042971493e4d595ea678ee209be4383fffd62284efc3e8e2",
-   "built": 1797682735
+   "exeSha256": "6c54baa6d702b9599f0bc6a49ea5bf8a13842cc835d089fac76fcdf68933719b",
+   "built": 1797692152
   },
   {
    "id": "plumero",

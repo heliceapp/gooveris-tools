@@ -48,7 +48,6 @@
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --radius: 18px;
   --shadow: rgba(0,0,0,.8);
-  --mini: rgba(15,17,21,.85);
   color-scheme: dark;
 }
 /* Sigue al sistema por defecto; el selector de la cabecera puede forzar claro u oscuro. */
@@ -61,7 +60,7 @@
     --balda: #6d45dc; --balda-2: #4f5fe0;
     --sobre: #2f6bff; --sobre-2: #1c9ad6; --acta: #d9336f; --acta-2: #e8662e;
     --rubrica: #0e8a7d; --rubrica-2: #1c7fd6; --plumero: #9b1fc7; --plumero-2: #d6337f; --despegue: #5f9a22; --despegue-2: #86a812; --surco: #4f46e5; --surco-2: #6d5ce8; --andamio: #d9660a; --andamio-2: #c27c00;
-    --gooveris: #6fa62a; --shadow: rgba(20,24,34,.35); --mini: rgba(250,250,252,.92);
+    --gooveris: #6fa62a; --shadow: rgba(20,24,34,.35);
     color-scheme: light;
   }
 }
@@ -73,7 +72,7 @@
     --balda: #6d45dc; --balda-2: #4f5fe0;
     --sobre: #2f6bff; --sobre-2: #1c9ad6; --acta: #d9336f; --acta-2: #e8662e;
     --rubrica: #0e8a7d; --rubrica-2: #1c7fd6; --plumero: #9b1fc7; --plumero-2: #d6337f; --despegue: #5f9a22; --despegue-2: #86a812; --surco: #4f46e5; --surco-2: #6d5ce8; --andamio: #d9660a; --andamio-2: #c27c00;
-    --gooveris: #6fa62a; --shadow: rgba(20,24,34,.35); --mini: rgba(250,250,252,.92);
+    --gooveris: #6fa62a; --shadow: rgba(20,24,34,.35);
     color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -242,7 +241,7 @@ a:hover .arrow.down { transform: translateY(2px); }
 .lz-view {
   --lz-panel: light-dark(rgba(248,248,251,.8), rgba(28,28,32,.78)); --lz-chip: light-dark(#fff, rgba(255,255,255,.1)); --lz-menu: light-dark(#fff, #2a2a30);
   --lz-sel: light-dark(rgba(106,69,230,.17), rgba(157,132,247,.32)); --lz-hov: color-mix(in srgb, var(--fg) 6%, transparent); --lz-sub: color-mix(in srgb, var(--fg) 68%, transparent);
-  display: flex; align-items: center; justify-content: center; min-height: calc(100svh - 121px); padding: 40px 24px;
+  display: flex; align-items: center; justify-content: center; min-height: calc(100svh - 57px); padding: 40px 24px;
   background:
     radial-gradient(46% 60% at 12% 20%, light-dark(#b9a8f5, #4a35a0), transparent 72%), radial-gradient(44% 56% at 88% 16%, light-dark(#9fdccd, #0f6b5b), transparent 72%),
     radial-gradient(50% 60% at 80% 100%, light-dark(#f6cf9a, #8c5313), transparent 72%), radial-gradient(46% 56% at 16% 100%, light-dark(#f5b3ad, #7c1f30), transparent 72%), light-dark(#dfe4ee, #11121a);
@@ -308,7 +307,7 @@ a:hover .arrow.down { transform: translateY(2px); }
   body:has(#view-inicio:not([hidden])) .nav { position: static; border-bottom: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body:has(#view-inicio:not([hidden])) .nav-links { display: none; }
   body:has(#view-inicio:not([hidden])) .nav .wrap { padding-block: 10px 4px; }
-  .lz-view { display: block; min-height: calc(100svh - 130px); padding: 0; background: none; }
+  .lz-view { display: block; min-height: calc(100svh - 60px); padding: 0; background: none; }
   .lz { border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .lz-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; padding-top: 8px; background: var(--bg); }
   .lz-bar { height: 52px; margin: 0 16px; padding: 0 6px 0 14px; gap: 11px; border-radius: 15px; background: light-dark(#fff, #1d1f25); box-shadow: 0 1px 3px light-dark(rgba(20,24,40,.14), transparent); }
@@ -393,32 +392,42 @@ td:last-child { color: var(--muted); }
 .steps b { color: var(--fg); font-weight: 500; }
 
 /* Foco */
-/* Las maquetas son capturas oscuras: mantienen los colores oscuros también en modo claro. */
-.bg-tile { --fg: #eceef3; --muted: #9aa0ad; --surface: #15171c; --surface-2: #1b1e25; --line-2: rgba(232, 236, 245, 0.14); color: var(--fg); }
+/* Fondos: el primero en grande y los demás alrededor, cada uno con su nombre debajo. */
+.backgrounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; }
+.bg-tile { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: 6px; min-width: 0; }
+.bg-tile:first-child { grid-area: span 2 / span 2; }
+.bg-pic { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; }
+.bg-tile:first-child .bg-pic { aspect-ratio: auto; border-radius: 14px; min-height: 100%; }
+.bg-tile .bg-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bg-tile figcaption { font-size: 13px; line-height: 1.4; color: var(--muted); }
 
-.backgrounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.bg-tile { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--line); }
-.bg-tile .mock, .bg-tile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bg-tile span { position: absolute; left: 10px; bottom: 9px; font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.bg-tile .mini { position: absolute; inset: 18% 14% 18% 14%; border-radius: 8px; background: var(--mini); border: 1px solid rgba(255,255,255,.15); box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); }
+/* Sonido: la misma frase antes y después, y la cadena que la limpia. */
+.waves { border-radius: 14px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); }
+.wave { padding: 18px 20px 20px; display: grid; gap: 12px; color: var(--faint); }
+.wave.on { background: var(--surface); color: var(--foco); }
+.wave-name { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+.wave.on .wave-name { color: var(--fg); }
+.wave .mock svg { height: 84px; }
+.feature .chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.feature .chain li { display: grid; grid-template-columns: 1fr; gap: 0; align-content: start; font-size: 13px; line-height: 1.4; color: var(--muted); min-width: 0; }
+.feature .chain li::before { content: none; }
+.chain svg { display: block; width: 100%; max-width: 92px; height: auto; margin-bottom: 8px; fill: none; stroke: var(--foco); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.chain small { font-size: 12.5px; color: var(--muted); }
 
-.voice { display: grid; gap: 10px; }
-.chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chain .node { font-family: var(--mono); font-size: 12.5px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
-.chain .sep { color: var(--faint); }
-.meter { display: flex; align-items: end; gap: 3px; height: 64px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
-.meter span { flex: 1; height: 100%; border-radius: 2px; background: linear-gradient(to top, var(--foco), var(--foco-2)); opacity: .9; animation: eq 1.4s ease-in-out infinite; transform-origin: bottom; }
-@keyframes eq { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
-
-.summary-doc { border-radius: 14px; background: #f6f5f2; color: #1d1f24; padding: 26px 28px; box-shadow: 0 40px 80px -30px var(--shadow); display: grid; gap: 12px; font-size: 14px; }
-.summary-doc h4 { margin: 0; font-size: 19px; letter-spacing: -0.02em; }
-.summary-doc .meta { font-family: var(--mono); font-size: 11px; color: #6b6f78; }
-.summary-doc .tip { border-left: 3px solid #2f6feb; background: #e9effc; padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: 13px; }
-.summary-doc .thumb { aspect-ratio: 16 / 7; border-radius: 8px; background: linear-gradient(135deg, #cfd6e4, #e8ebf2); position: relative; overflow: hidden; }
-.summary-doc .thumb::after { content: ""; position: absolute; inset: 14% 10%; border-radius: 6px; background: #fff; box-shadow: 0 8px 20px -8px rgba(0,0,0,.25); }
-.summary-doc ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.summary-doc { border-radius: 14px; background: #fff; color: #1d1f24; padding: 28px 30px; box-shadow: 0 40px 80px -30px var(--shadow), 0 0 0 1px rgba(16, 20, 30, .08); display: grid; gap: 12px; font-size: 14.5px; }
+.summary-doc h4 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; }
+.summary-doc h5 { margin: 6px 0 0; font-size: 15.5px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.summary-doc time { font-size: 12.5px; font-weight: 400; color: #6b6f78; font-variant-numeric: tabular-nums; }
+.summary-doc .meta { font-size: 12.5px; color: #6b6f78; }
+.summary-doc .thumb { border-radius: 8px; overflow: hidden; }
+.summary-doc .tip { background: #e9effc; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; }
+/* Los pasos, numerados (la lista de viñetas de .feature no vale aquí). */
+.feature .summary-doc ol { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; gap: 7px; }
+.feature .summary-doc li { counter-increment: paso; display: block; position: relative; padding-left: 32px; color: inherit; font-size: inherit; }
+.feature .summary-doc li::before { content: counter(paso); position: absolute; left: 0; top: 1px; margin: 0; width: 21px; height: 21px; border-radius: 50%; background: #1d1f24; color: #fff; font-size: 11.5px; font-weight: 600; line-height: 21px; text-align: center; }
+.feature .summary-doc b { color: inherit; font-weight: 600; }
 .summary-doc .exports { display: flex; gap: 8px; }
-.summary-doc .exports span { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 6px; background: #e4e3df; }
+.summary-doc .exports span { font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #eceef2; }
 
 /* ------- Novedades: un día por fila, sus cambios a la derecha (mismo trazo que el selector) ------- */
 .cl-head { display: grid; gap: 12px; padding-bottom: 32px; }
@@ -464,6 +473,8 @@ td:last-child { color: var(--muted); }
 }
 
 .foot { border-top: 1px solid var(--line); padding-block: 18px 22px; }
+/* En la portada, el buscador cierra la página. */
+#view-inicio:not([hidden]) ~ .foot { display: none; }
 .foot .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 
 .reveal { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
@@ -480,8 +491,12 @@ td:last-child { color: var(--muted); }
   .feature.flip .text { order: 0; }
   .grid-all { grid-template-columns: 1fr 1fr; }
   .backgrounds { grid-template-columns: 1fr 1fr; }
+  .bg-tile:first-child, .bg-tile:last-child { grid-area: auto / span 2; }
+  .bg-tile:first-child .bg-pic { aspect-ratio: 14 / 9; min-height: 0; }
+  .feature .chain { gap: 18px 14px; }
 }
 @media (max-width: 700px) {
+  .feature .chain { grid-template-columns: repeat(3, 1fr); }
   /* Como en un lanzador: dos columnas mientras quepan y el menú en su propia fila. */
   .nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; gap: 8px 14px; }
   .theme { margin-left: auto; }
@@ -805,7 +820,7 @@ if (/[?&]embed=1/.test(location.search)) {
           <a href="#tecla" data-route="tecla"><span class="appicon" data-mock="icon-tecla"></span><span class="pop-txt"><b>Tecla</b><small>Lanzador y productividad</small></span></a>
           <a href="#foco" data-route="foco"><span class="appicon" data-mock="icon-foco"></span><span class="pop-txt"><b>Foco</b><small>Grabación de pantalla y directo</small></span></a>
           <a href="#acta" data-route="acta"><span class="appicon" data-mock="icon-acta"></span><span class="pop-txt"><b>Acta</b><small>Notas de reuniones</small></span></a>
-          <a href="#rubrica" data-route="rubrica"><span class="appicon" data-mock="icon-rubrica"></span><span class="pop-txt"><b>Rúbrica</b><small>Firmar PDFs</small></span></a>
+          <a href="#rubrica" data-route="rubrica"><span class="appicon" data-mock="icon-rubrica"></span><span class="pop-txt"><b>Rúbrica</b><small>Firmar documentos</small></span></a>
           <a href="#plumero" data-route="plumero"><span class="appicon" data-mock="icon-plumero"></span><span class="pop-txt"><b>Plumero</b><small>Limpieza y mantenimiento</small></span></a>
           <a href="#surco" data-route="surco"><span class="appicon" data-mock="icon-surco"></span><span class="pop-txt"><b>Surco</b><small>YouTube, Spotify y pódcast a MP3</small></span></a>
           <a href="#sobre" data-route="sobre"><span class="appicon" data-mock="icon-sobre"></span><span class="pop-txt"><b>Sobre</b><small>Cliente de correo</small></span></a>
@@ -856,10 +871,10 @@ if (/[?&]embed=1/.test(location.search)) {
           <a class="app-dl" href="Acta.zip" download aria-label="Descargar Acta" title="Descargar Acta"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="app-more" hidden><span class="ver">v0.1</span><p class="app-desc">Transcribe tus videollamadas sin bots, saca capturas de lo que se comparte y escribe las notas con IA a partir de las tuyas.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
         </article>
-        <article class="app" data-name="rubrica" data-date="2026-12-19" data-cats="dia doc" data-search="rubrica firmar firma digital pdf certificado fnmt dni dnie autofirma pades verificar sello de tiempo representante" style="--accent: var(--rubrica)">
-          <a class="app-open" href="#rubrica"><span class="appicon" data-mock="icon-rubrica"></span><div class="app-txt"><h2 class="app-name">Rúbrica</h2><span class="app-kind">Firmar PDFs</span></div></a>
+        <article class="app" data-name="rubrica" data-date="2026-12-19" data-cats="dia doc" data-search="rubrica firmar firma digital pdf documentos archivos word excel factura electronica facturae face xsig csig certificado fnmt dni dnie autofirma pades xades cades verificar sello de tiempo representante" style="--accent: var(--rubrica)">
+          <a class="app-open" href="#rubrica"><span class="appicon" data-mock="icon-rubrica"></span><div class="app-txt"><h2 class="app-name">Rúbrica</h2><span class="app-kind">Firmar documentos</span></div></a>
           <a class="app-dl" href="Rubrica.zip" download aria-label="Descargar Rúbrica" title="Descargar Rúbrica"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <div class="app-more" hidden><span class="ver">v0.1</span><p class="app-desc">Firma PDFs con tu certificado de la FNMT o el DNIe sin AutoFirma, con tu rúbrica donde quieras, y comprueba las firmas de los que te llegan.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
+          <div class="app-more" hidden><span class="ver">v0.2</span><p class="app-desc">Firma PDFs, facturas electrónicas y cualquier archivo con tu certificado de la FNMT o el DNIe, de uno en uno o varios a la vez, y comprueba las firmas de los que te llegan.</p><p class="app-date">Última actualización: 19 dic. 2026</p></div>
         </article>
         <article class="app" data-name="plumero" data-date="2026-12-19" data-cats="mac" data-search="plumero limpiar limpieza cache caches basura espacio disco desinstalar apps restos mantenimiento ram dns spotlight privacidad navegador seguridad filevault cortafuegos duplicados archivos grandes mapa del disco cleanmymac actualizar actualizaciones sparkle homebrew app store xcode simuladores versiones documentos" style="--accent: var(--plumero)">
           <a class="app-open" href="#plumero"><span class="appicon" data-mock="icon-plumero"></span><div class="app-txt"><h2 class="app-name">Plumero</h2><span class="app-kind">Limpieza y mantenimiento</span></div></a>
@@ -1200,24 +1215,38 @@ if (/[?&]embed=1/.test(location.search)) {
 <main class="view" id="view-rubrica" hidden style="--accent: var(--rubrica)">
   <section class="wrap p-hero reveal">
     <span class="app-icon" data-mock="icon-rubrica"></span>
-    <span class="eyebrow">Rúbrica · firmar PDFs con tu certificado</span>
-    <h1 class="display"><span class="grad-rubrica">Firma el PDF.</span><br>Sin AutoFirma.</h1>
-    <p class="lead">Arrastra un PDF, coloca tu firma donde quieras y listo: Rúbrica firma con los certificados de tu llavero (<strong>FNMT de persona física o de representante, DNIe</strong>) en el formato que piden las administraciones, PAdES, con sello de tiempo. Y si el PDF ya viene firmado, te dice quién lo firmó y si alguien lo ha tocado después.</p>
+    <span class="eyebrow">Rúbrica · firmar con tu certificado</span>
+    <h1 class="display"><span class="grad-rubrica">Suelta y firma.</span><br>Sea lo que sea.</h1>
+    <p class="lead"><strong>PDFs, facturas electrónicas y cualquier otro archivo</strong>, con los certificados de tu llavero (FNMT de persona física o de representante, DNIe) y en los formatos que aceptan las administraciones. Y si ya viene firmado, te dice quién lo firmó y si alguien lo ha tocado después.</p>
     <div class="actions"><a class="btn btn-primary" href="Rubrica.zip" download>Descargar Rúbrica <span class="arrow down">↓</span></a><a class="btn btn-ghost" href="#rubrica-instalar">Cómo instalarla</a></div>
-    <div class="hero-hint">suelta el PDF · arrastra la firma · ⌘S</div>
+    <div class="hero-hint">suelta el archivo · ⌘S</div>
     <div class="hero-shot glow" style="--glow-a:var(--rubrica);--glow-b:var(--rubrica-2)"><div class="shot"><span class="mock" data-mock="rubrica" role="img" aria-label="Ventana de Rúbrica con un contrato en la última página, la firma visible con la rúbrica y el nombre colocada sobre «El proveedor» y el panel de la derecha con el certificado de la FNMT, el motivo y el sello de tiempo"></span></div></div>
   </section>
 
   <div class="wrap">
     <section class="feature" style="margin-top:40px">
       <div class="text">
+        <span class="eyebrow">Firmar</span>
+        <h2 class="h2">Todo de una vez, cada cosa a su manera.</h2>
+        <p class="copy">Suelta uno o veinte archivos y Rúbrica sabe cómo se firma cada uno. Guarda el resultado al lado y el original no se toca.</p>
+        <ul>
+          <li><span><b>PDF</b>: con tu rúbrica en la página, donde la pongas, o sin que se vea.</span></li>
+          <li><span><b>Facturas electrónicas</b> (Facturae): te enseña quién la emite, quién la recibe y el importe, y la firma por dentro, como la pide FACe.</span></li>
+          <li><span><b>Cualquier otro archivo</b>: Word, Excel, fotos, ZIP… La firma va aparte, en un <code>.csig</code>.</span></li>
+        </ul>
+      </div>
+      <div class="media glow" style="--glow-a:var(--rubrica);--glow-b:var(--rubrica-2)"><div class="shot"><span class="mock" data-mock="rubrica-lote" role="img" aria-label="Lista de Rúbrica con cuatro archivos: un contrato en PDF y una factura ya firmados, un Excel firmándose y una foto pendiente"></span></div></div>
+    </section>
+
+    <section class="feature flip">
+      <div class="text">
         <span class="eyebrow">Verificar</span>
         <h2 class="h2">Quién firmó, cuándo y si se ha tocado.</h2>
-        <p class="copy">Abre cualquier PDF firmado (facturas, contratos, actas, documentos de la Administración) y Rúbrica comprueba cada firma: que lo firmado no ha cambiado, que el certificado es de una autoridad de confianza y si la hora la certifica un sello de tiempo.</p>
+        <p class="copy">Abre cualquier documento firmado (contratos, facturas, actas, papeles de la Administración) y Rúbrica comprueba cada firma, también las hechas con Autofirma: que lo firmado no ha cambiado, que el certificado es de una autoridad de confianza y si la hora la certifica un sello de tiempo.</p>
         <ul>
           <li><span><b>Varias firmas</b>: en el orden en que se hicieron, y añade la tuya sin romper las anteriores.</span></li>
           <li><span><b>Cambios posteriores</b>: avisa si se tocó el documento después de la última firma.</span></li>
-          <li><span><b>En la página</b>: al elegir una firma, la resalta donde está.</span></li>
+          <li><span><b>Firmas sueltas</b>: abre el <code>.csig</code> y encuentra sola el documento al que pertenece.</span></li>
         </ul>
       </div>
       <div class="media glow" style="--glow-a:var(--rubrica-2);--glow-b:var(--rubrica)"><div class="shot"><span class="mock" data-mock="rubrica-verify" role="img" aria-label="Panel de verificación de Rúbrica con dos firmas válidas, la segunda abierta con su integridad, certificado, sello de tiempo y formato PAdES B-T"></span></div></div>
@@ -1225,16 +1254,16 @@ if (/[?&]embed=1/.test(location.search)) {
 
     <section class="section-head">
       <span class="eyebrow">Y además</span>
-      <h2 class="h2">Lo que AutoFirma debería ser.</h2>
+      <h2 class="h2">Firmar, sin pelearse.</h2>
     </section>
     <div class="grid-all">
       <div class="cell"><h3>Tu rúbrica</h3><p>Dibújala una vez con el trackpad y sale en todas tus firmas, junto a tu nombre y la fecha.</p><span class="cmd">Dibujar…</span></div>
       <div class="cell"><h3>Donde quieras</h3><p>Arrastra la firma por la página, estírala desde la esquina o haz clic donde va.</p><span class="cmd">arrastrar</span></div>
-      <div class="cell"><h3>Sello de tiempo</h3><p>Un servidor de sellado certifica la hora (DigiCert, Sectigo, ACCV…): nadie puede discutir cuándo se firmó.</p><span class="cmd">PAdES B-T</span></div>
+      <div class="cell"><h3>Sello de tiempo</h3><p>Un servidor de sellado certifica la hora (DigiCert, Sectigo, ACCV…): nadie puede discutir cuándo se firmó.</p><span class="cmd">DigiCert · ACCV</span></div>
       <div class="cell"><h3>Certificados del llavero</h3><p>Persona física, representante de empresa o DNIe. macOS pide el permiso: Rúbrica nunca ve la clave.</p><span class="cmd">FNMT · DNIe</span></div>
-      <div class="cell"><h3>El original, intacto</h3><p>Guarda una copia «_firmado» junto al original, que no se toca.</p><span class="cmd">⌘S</span></div>
+      <div class="cell"><h3>El original, intacto</h3><p>Lo firmado se guarda al lado, en otro archivo. Nunca pisa el tuyo.</p><span class="cmd">⌘S</span></div>
       <div class="cell"><h3>Firma invisible</h3><p>Firma el documento sin sello en la página, cuando no hace falta que se vea.</p><span class="cmd">Firma visible: no</span></div>
-      <div class="cell"><h3>Abrir con…</h3><p>Desde el Finder, arrastrando al icono del Dock o con <code>open -a Rúbrica</code>.</p><span class="cmd">Finder</span></div>
+      <div class="cell"><h3>Desde el Finder</h3><p>Botón derecho → Servicios → «Firmar con Rúbrica», con uno o varios archivos. O arrástralos al Dock.</p><span class="cmd">Finder</span></div>
       <div class="cell"><h3>Desde la terminal</h3><p>Firmar y verificar en scripts con la herramienta que va dentro de la app.</p><span class="cmd">rubrica-cli verificar</span></div>
     </div>
 
@@ -1242,11 +1271,12 @@ if (/[?&]embed=1/.test(location.search)) {
       <div class="panel">
         <h3 class="h3">Cómo funciona</h3>
         <table>
-          <tr><td>Suelta un PDF</td><td>Sin firmas: a firmar. Con firmas: las verifica</td></tr>
-          <tr><td>Arrastra la firma</td><td>A la página y el sitio que quieras</td></tr>
-          <tr><td><span class="keys"><kbd>⌘</kbd><kbd>S</kbd></span></td><td>Firmar y guardar «_firmado.pdf»</td></tr>
+          <tr><td>Suelta un archivo</td><td>Sin firmas: a firmar. Con firmas: las verifica</td></tr>
+          <tr><td>Suelta varios</td><td>Se firman todos juntos</td></tr>
+          <tr><td>Arrastra la firma</td><td>En un PDF, a la página y el sitio que quieras</td></tr>
+          <tr><td><span class="keys"><kbd>⌘</kbd><kbd>S</kbd></span></td><td>Firmar: «_firmado.pdf», «_firmada.xsig» o «.csig»</td></tr>
           <tr><td>Permiso del llavero</td><td>macOS pregunta antes de usar el certificado</td></tr>
-          <tr><td><span class="keys"><kbd>⌘</kbd><kbd>O</kbd></span></td><td>Abrir otro PDF</td></tr>
+          <tr><td><span class="keys"><kbd>⌘</kbd><kbd>O</kbd></span></td><td>Abrir otro archivo</td></tr>
         </table>
       </div>
       <div class="panel" id="rubrica-instalar-panel">
@@ -1256,6 +1286,7 @@ if (/[?&]embed=1/.test(location.search)) {
           <li><span><b>La primera vez</b>, si macOS la bloquea: Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente».</span></li>
           <li><span><b>Tu certificado</b>: si aún no está en el llavero, haz doble clic en tu .p12 o .pfx de la FNMT para importarlo. Con el DNIe, conecta el lector.</span></li>
           <li><span><b>Al firmar</b>, macOS pide permiso para usar la clave: «Permitir siempre» para no repetirlo.</span></li>
+          <li><span><b>Dentro de una web</b> de la Administración, cuando la página pide firmar ahí mismo, sigue haciendo falta Autofirma.</span></li>
         </ol>
       </div>
     </div>
@@ -1700,7 +1731,7 @@ if (/[?&]embed=1/.test(location.search)) {
     <p class="lead">Pantalla y cámara en un solo vídeo, con fondos, escenas, voz limpia y zoom que sigue al puntero. Emite en directo a YouTube mientras grabas y, al terminar, <strong>convierte el vídeo en una guía con capturas</strong> lista para compartir.</p>
     <div class="actions"><a class="btn btn-primary" href="Foco.zip" download>Descargar Foco <span class="arrow down">↓</span></a><a class="btn btn-ghost" href="#foco-instalar">Cómo instalarla</a></div>
     <div class="hero-hint"><span class="keys"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>L</kbd></span> empezar y detener · <span class="keys"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>1…9</kbd></span> cambiar de escena</div>
-    <div class="hero-shot glow" style="--glow-a:var(--foco);--glow-b:var(--foco-2)"><div class="shot"><span class="mock" data-mock="foco-desk" role="img" aria-label="Foco grabando sobre el escritorio: una presentación con la cámara en una burbuja, el lanzador de Foco a la derecha y el indicador de grabación en la barra de menús"></span></div></div>
+    <div class="hero-shot glow" style="--glow-a:var(--foco);--glow-b:var(--foco-2)"><div class="shot"><span class="mock" data-mock="foco-desk" role="img" aria-label="Foco grabando una charla sobre un viaje: un faro al atardecer rodeado a lápiz, la cámara en una burbuja y, a la derecha, la barra de grabación con la imagen del vídeo y las escenas"></span></div></div>
   </section>
 
   <div class="wrap">
@@ -1734,12 +1765,12 @@ if (/[?&]embed=1/.test(location.search)) {
       </div>
       <div class="media">
         <div class="backgrounds">
-          <div class="bg-tile"><span class="mock" data-mock="bg-Noche"></span><div class="mini"></div><span>Noche</span></div>
-          <div class="bg-tile"><span class="mock" data-mock="bg-Lavanda"></span><div class="mini"></div><span>Lavanda</span></div>
-          <div class="bg-tile"><span class="mock" data-mock="bg-Fuego"></span><div class="mini"></div><span>Fuego</span></div>
-          <div class="bg-tile"><span class="mock" data-mock="bg-Cielo"></span><div class="mini"></div><span>Cielo</span></div>
-          <div class="bg-tile"><span class="mock" data-mock="bg-Menta"></span><div class="mini"></div><span>Menta</span></div>
-          <div class="bg-tile"><span class="mock" data-mock="bg-Melocoton"></span><div class="mini"></div><span>Melocotón</span></div>
+          <figure class="bg-tile"><span class="mock bg-pic" data-mock="bg-Noche"></span><figcaption>Noche</figcaption></figure>
+          <figure class="bg-tile"><span class="mock bg-pic" data-mock="bg-Lavanda"></span><figcaption>Lavanda</figcaption></figure>
+          <figure class="bg-tile"><span class="mock bg-pic" data-mock="bg-Fuego"></span><figcaption>Fuego</figcaption></figure>
+          <figure class="bg-tile"><span class="mock bg-pic" data-mock="bg-Cielo"></span><figcaption>Cielo</figcaption></figure>
+          <figure class="bg-tile"><span class="mock bg-pic" data-mock="bg-Menta"></span><figcaption>Menta</figcaption></figure>
+          <figure class="bg-tile"><span class="mock bg-pic" data-mock="bg-Melocoton"></span><figcaption>Melocotón</figcaption></figure>
         </div>
       </div>
     </section>
@@ -1756,16 +1787,17 @@ if (/[?&]embed=1/.test(location.search)) {
         </ul>
       </div>
       <div class="media voice">
-        <div class="meter" aria-hidden="true">
-          <span style="animation-delay:-.1s"></span><span style="animation-delay:-.5s"></span><span style="animation-delay:-.9s"></span><span style="animation-delay:-.3s"></span><span style="animation-delay:-1.1s"></span><span style="animation-delay:-.7s"></span><span style="animation-delay:-.2s"></span><span style="animation-delay:-1.3s"></span><span style="animation-delay:-.4s"></span><span style="animation-delay:-.8s"></span><span style="animation-delay:-1.2s"></span><span style="animation-delay:-.6s"></span><span style="animation-delay:-1s"></span><span style="animation-delay:-.15s"></span><span style="animation-delay:-.55s"></span><span style="animation-delay:-.95s"></span><span style="animation-delay:-.35s"></span><span style="animation-delay:-1.15s"></span><span style="animation-delay:-.75s"></span><span style="animation-delay:-.25s"></span><span style="animation-delay:-1.25s"></span><span style="animation-delay:-.45s"></span><span style="animation-delay:-.85s"></span><span style="animation-delay:-1.05s"></span>
+        <div class="waves">
+          <div class="wave"><span class="wave-name">Micrófono del portátil</span><span class="mock" data-mock="wave-mic" aria-hidden="true"></span></div>
+          <div class="wave on"><span class="wave-name">Con «Mejorar voz»</span><span class="mock" data-mock="wave-voz" aria-hidden="true"></span></div>
         </div>
-        <div class="chain" aria-label="Cadena de Mejorar voz">
-          <span class="node">Filtro de graves 80 Hz</span><span class="sep">→</span>
-          <span class="node">RNNoise</span><span class="sep">→</span>
-          <span class="node">Ganancia automática</span><span class="sep">→</span>
-          <span class="node">Compresor</span><span class="sep">→</span>
-          <span class="node">Limitador −1 dBFS</span>
-        </div>
+        <ol class="chain" aria-label="Cadena de Mejorar voz">
+          <li><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M2 34 C10 34 12 10 22 10 H62"/></svg><b>Filtro de graves</b><small>80 Hz</small></li>
+          <li><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M2 22 l3 -6 3 11 3 -9 3 8 3 -10 3 12 3 -8 3 5 C28 22 30 22 34 22 H62"/></svg><b>Sin ruido</b><small>RNNoise</small></li>
+          <li><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M2 33 C20 33 22 31 32 22 S46 11 62 11"/></svg><b>Ganancia</b><small>automática</small></li>
+          <li><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M2 38 L34 16 L62 9"/></svg><b>Compresor</b><small>suave</small></li>
+          <li><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M2 36 L30 12 H62"/></svg><b>Limitador</b><small>−1 dBFS</small></li>
+        </ol>
       </div>
     </section>
 
@@ -1782,17 +1814,18 @@ if (/[?&]embed=1/.test(location.search)) {
         </ul>
       </div>
       <div class="media">
-        <div class="summary-doc" aria-label="Ejemplo de resumen generado">
-          <span class="meta">Resumen · Detallado · 24 capturas</span>
-          <h4>Cómo dar de alta una inscripción en Helice</h4>
-          <p>Esta guía recorre el alta completa, desde el formulario hasta el correo de confirmación.</p>
-          <div class="thumb"></div>
+        <div class="summary-doc" role="group" aria-label="Ejemplo de resumen generado">
+          <span class="meta">Resumen detallado · 24 capturas</span>
+          <h4>Siete días por la costa</h4>
+          <p>Esta guía resume el viaje etapa a etapa, con lo que conviene saber antes de salir.</p>
+          <h5>3. El faro del cabo <time>4:12 – 6:04</time></h5>
+          <span class="mock thumb" data-mock="shot-faro" role="img" aria-label="Captura del vídeo: un faro al atardecer, rodeado a lápiz"></span>
           <ol>
-            <li>Abre <b>Inscripciones</b> en el panel y pulsa «Nueva».</li>
-            <li>Elige el programa y la sesión.</li>
-            <li>Revisa el importe y guarda.</li>
+            <li>Sal del puerto por el <b>sendero de la costa</b>.</li>
+            <li>Sube hasta el faro, a unas dos horas.</li>
+            <li>Quédate a ver la puesta de sol.</li>
           </ol>
-          <div class="tip"><b>Consejo:</b> usa la búsqueda del panel para encontrar al usuario antes de crearlo.</div>
+          <div class="tip"><b>Consejo:</b> lleva agua, porque no hay fuentes en toda la etapa.</div>
           <div class="exports"><span>PDF</span><span>Word</span><span>Markdown</span></div>
         </div>
       </div>
@@ -1809,7 +1842,7 @@ if (/[?&]embed=1/.test(location.search)) {
       <div class="cell"><h3>Dibujar en pantalla</h3><p>Cinco colores; los trazos se desvanecen solos.</p><span class="cmd">⌥⇧D</span></div>
       <div class="cell"><h3>Directo en YouTube</h3><p>RTMPS de 720p a 1440p mientras grabas; se reconecta solo si se corta.</p><span class="cmd">botón Directo</span></div>
       <div class="cell"><h3>Subtítulos en directo</h3><p>Tu voz transcrita y superpuesta en la emisión o también en la grabación.</p><span class="cmd">macOS 26+</span></div>
-      <div class="cell"><h3>Intro y música</h3><p>Un vídeo de entrada que se funde con la grabación y música en bucle.</p><span class="cmd">intro_helice</span></div>
+      <div class="cell"><h3>Intro y música</h3><p>Un vídeo de entrada que se funde con la grabación y música en bucle.</p><span class="cmd">antes de grabar</span></div>
       <div class="cell"><h3>Cursor y clics</h3><p>Cursor más grande solo en el vídeo y un círculo en cada clic.</p><span class="cmd">1,5× · 2× · 3×</span></div>
       <div class="cell"><h3>Calidad y peso</h3><p>720p, 1080p o Retina; H.264 de máxima calidad o HEVC ligero.</p><span class="cmd">H.264 · HEVC</span></div>
       <div class="cell"><h3>Pausa y descartar</h3><p>Cuenta atrás, pausar, volver a empezar o tirar la toma.</p><span class="cmd">⌥⇧P · ⌥⇧C</span></div>
@@ -2019,6 +2052,10 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-19", app: "rubrica", type: "novedad", t: "Rúbrica firma facturas y cualquier archivo",
+      x: "Ya no son solo PDFs: firma las facturas electrónicas (Facturae) por dentro, como las pide FACe, y cualquier otro archivo con la firma aparte, en un .csig. Suelta varios y los firma todos juntos, también desde el menú Servicios del Finder. Y verifica los que te lleguen firmados así, con Rúbrica o con Autofirma." },
+    { d: "2026-12-19", app: "rubrica", type: "arreglo", t: "Sellos de tiempo de la ACCV y FreeTSA",
+      x: "Los documentos con un sello de tiempo de estas autoridades salían como no válidos aunque la firma estuviera bien. Ahora se comprueba el sello aparte, y que de verdad sea de esa firma." },
     { d: "2026-12-19", app: "despegue", type: "mejora", t: "Iconos nuevos en ocho apps",
       x: "Acta, Andamio, Balda, Despegue, Plumero, Rúbrica, Sobre y Surco estrenan icono, a juego con los de Tecla y Foco. Y la portada de la web es ahora un buscador como el de Tecla." },
     { d: "2026-12-19", app: "foco", type: "novedad", t: "Plató ahora se llama Foco",
@@ -3004,129 +3041,282 @@ if (/[?&]embed=1/.test(location.search)) {
     return svg(W, H, s);
   }
 
-  // ---------- Lanzador de Foco ----------
-  // Persona en la cámara: cabeza y hombros sobre un fondo de habitación, recortada en círculo.
-  // (cx, cy) es el centro, r el radio y ring el grosor del borde blanco (0 sin borde).
-  var personN = 0;
-  function person(cx, cy, r, ring, extra) {
-    var id = "ps" + (personN++), k = r / 50;
-    var s = '<g transform="translate(' + (cx - r) + ' ' + (cy - r) + ') scale(' + k + ')"' + (extra || "") + '>' +
-      '<defs><clipPath id="' + id + 'c"><circle cx="50" cy="50" r="50"/></clipPath>' +
-      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cdbf"/><stop offset="1" stop-color="#9d8e82"/></linearGradient>' +
-      '<radialGradient id="' + id + 'l" cx=".22" cy=".25" r=".5"><stop offset="0" stop-color="#fff6e6" stop-opacity=".85"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="' + id + 'j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4867"/><stop offset="1" stop-color="#232c42"/></linearGradient>' +
-      '<radialGradient id="' + id + 'f" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f1cfb1"/><stop offset="1" stop-color="#d8a885"/></radialGradient></defs>' +
-      '<g clip-path="url(#' + id + 'c)">' +
-      '<rect width="100" height="100" fill="url(#' + id + 'b)"/><rect width="100" height="100" fill="url(#' + id + 'l)"/>' +
-      '<rect x="70" y="14" width="22" height="34" rx="2" fill="#b8a898" opacity=".55"/>' +
-      // Hombros y jersey, con el cuello de la camisa (algo más cerca, como en una webcam)
-      '<g transform="translate(50 64) scale(1.2) translate(-50 -64)">' +
-      '<path d="M6 104 C8 84 22 75 38 72 L62 72 C78 75 92 84 94 104 Z" fill="url(#' + id + 'j)"/>' +
-      '<path d="M41 71 L50 84 L59 71 Z" fill="#eef0f3"/>' +
-      // Cuello, sombra de la barbilla y cabeza
-      '<path d="M43 56 h14 v14 q-7 6 -14 0 z" fill="#cf9d7a"/>' +
-      '<ellipse cx="35.5" cy="45" rx="3.2" ry="5" fill="#d9a885"/><ellipse cx="64.5" cy="45" rx="3.2" ry="5" fill="#d9a885"/>' +
-      '<ellipse cx="50" cy="43" rx="14.5" ry="17.5" fill="url(#' + id + 'f)"/>' +
-      // Pelo
-      '<path d="M35.6 44 C33.5 27 42 21 51 21 C61 21 67.5 27 64.6 44 C63.5 36 60 31.5 54 30.5 C48 33 41 33.5 37.5 35.5 C36.4 38 35.9 41 35.6 44 Z" fill="#3a2a22"/>' +
-      '</g></g>';
-    if (ring) s += '<circle cx="50" cy="50" r="' + (50 - ring / k / 2) + '" fill="none" stroke="#fff" stroke-width="' + (ring / k) + '"/>';
-    return keep(s + '</g>');
+  // ---------- Foco ----------
+  // Iconos de Font Awesome Free 6.7.2 (CC BY 4.0, https://fontawesome.com/license/free): [ancho, trazo].
+  var FA = {"circle-half-stroke":[512,"M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"],"grip-lines":[448,"M32 288c-17.7 0-32 14.3-32 32s14.3 32 32 32l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 288zm0-128c-17.7 0-32 14.3-32 32s14.3 32 32 32l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 160z"],"magnifying-glass-plus":[512,"M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM184 296c0 13.3 10.7 24 24 24s24-10.7 24-24l0-64 64 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-64 0 0-64c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 64-64 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l64 0 0 64z"],"microphone":[384,"M192 0C139 0 96 43 96 96l0 160c0 53 43 96 96 96s96-43 96-96l0-160c0-53-43-96-96-96zM64 216c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c0 89.1 66.2 162.7 152 174.4l0 33.6-48 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l72 0 72 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-48 0 0-33.6c85.8-11.7 152-85.3 152-174.4l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c0 70.7-57.3 128-128 128s-128-57.3-128-128l0-40z"],"pause":[320,"M48 64C21.5 64 0 85.5 0 112L0 400c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48L48 64zm192 0c-26.5 0-48 21.5-48 48l0 288c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48l-32 0z"],"pencil":[512,"M410.3 231l11.3-11.3-33.9-33.9-62.1-62.1L291.7 89.8l-11.3 11.3-22.6 22.6L58.6 322.9c-10.4 10.4-18 23.3-22.2 37.4L1 480.7c-2.5 8.4-.2 17.5 6.1 23.7s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L387.7 253.7 410.3 231zM160 399.4l-9.1 22.7c-4 3.1-8.5 5.4-13.3 6.9L59.4 452l23-78.1c1.4-4.9 3.8-9.4 6.9-13.3l22.7-9.1 0 32c0 8.8 7.2 16 16 16l32 0zM362.7 18.7L348.3 33.2 325.7 55.8 314.3 67.1l33.9 33.9 62.1 62.1 33.9 33.9 11.3-11.3 22.6-22.6 14.5-14.5c25-25 25-65.5 0-90.5L453.3 18.7c-25-25-65.5-25-90.5 0zm-47.4 168l-144 144c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l144-144c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z"],"play":[384,"M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"],"rotate-left":[512,"M48.5 224L40 224c-13.3 0-24-10.7-24-24L16 72c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2L98.6 96.6c87.6-86.5 228.7-86.2 315.8 1c87.5 87.5 87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3c-62.2-62.2-162.7-62.5-225.3-1L185 183c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8L48.5 224z"],"tower-broadcast":[576,"M80.3 44C69.8 69.9 64 98.2 64 128s5.8 58.1 16.3 84c6.6 16.4-1.3 35-17.7 41.7s-35-1.3-41.7-17.7C7.4 202.6 0 166.1 0 128S7.4 53.4 20.9 20C27.6 3.6 46.2-4.3 62.6 2.3S86.9 27.6 80.3 44zM555.1 20C568.6 53.4 576 89.9 576 128s-7.4 74.6-20.9 108c-6.6 16.4-25.3 24.3-41.7 17.7S489.1 228.4 495.7 212c10.5-25.9 16.3-54.2 16.3-84s-5.8-58.1-16.3-84C489.1 27.6 497 9 513.4 2.3s35 1.3 41.7 17.7zM352 128c0 23.7-12.9 44.4-32 55.4L320 480c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-296.6c-19.1-11.1-32-31.7-32-55.4c0-35.3 28.7-64 64-64s64 28.7 64 64zM170.6 76.8C163.8 92.4 160 109.7 160 128s3.8 35.6 10.6 51.2c7.1 16.2-.3 35.1-16.5 42.1s-35.1-.3-42.1-16.5c-10.3-23.6-16-49.6-16-76.8s5.7-53.2 16-76.8c7.1-16.2 25.9-23.6 42.1-16.5s23.6 25.9 16.5 42.1zM464 51.2c10.3 23.6 16 49.6 16 76.8s-5.7 53.2-16 76.8c-7.1 16.2-25.9 23.6-42.1 16.5s-23.6-25.9-16.5-42.1c6.8-15.6 10.6-32.9 10.6-51.2s-3.8-35.6-10.6-51.2c-7.1-16.2 .3-35.1 16.5-42.1s35.1 .3 42.1 16.5z"],"trash":[448,"M135.2 17.7L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-7.2-14.3C307.4 6.8 296.3 0 284.2 0L163.8 0c-12.1 0-23.2 6.8-28.6 17.7zM416 128L32 128 53.2 467c1.6 25.3 22.6 45 47.9 45l245.8 0c25.3 0 46.3-19.7 47.9-45L416 128z"],"video":[576,"M0 128C0 92.7 28.7 64 64 64l256 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128zM559.1 99.8c10.4 5.6 16.9 16.4 16.9 28.2l0 256c0 11.8-6.5 22.6-16.9 28.2s-23 5-32.9-1.6l-96-64L416 337.1l0-17.1 0-128 0-17.1 14.2-9.5 96-64c9.8-6.5 22.4-7.2 32.9-1.6z"]};
+  // Icono centrado en (cx, cy), de h píxeles de alto.
+  function fa(name, cx, cy, h, color) {
+    var i = FA[name], k = h / 512;
+    return '<path transform="translate(' + (cx - i[0] * k / 2) + ' ' + (cy - h / 2) + ') scale(' + k + ')" d="' + i[1] + '" fill="' + color + '"/>';
+  }
+  function box(x, y, w0, h, r, fill, extra) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w0 + '" height="' + h + '" rx="' + r + '" fill="' + fill + '" ' + (extra || "") + '/>';
+  }
+  function txt(x, y, t, size, color, weight, anchor, extra) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + color + '"' + (weight ? ' font-weight="' + weight + '"' : '') +
+      (anchor ? ' text-anchor="' + anchor + '"' : '') + ' ' + (extra || "") + '>' + esc(t) + '</text>';
+  }
+  var focoN = 0;
+
+  // Los fondos de la galería, con los mismos degradados que foco/scripts/make-backgrounds.swift.
+  function fondo(name, x, y, W, H, r) {
+    var id = "fo" + (focoN++), g = 'gradientUnits="userSpaceOnUse"', d, base = "url(#" + id + "a)", over = "";
+    function stops(list) { return list.map(function (c) { return '<stop offset="' + c[0] + '" stop-color="' + c[1] + '"' + (c[2] === undefined ? "" : ' stop-opacity="' + c[2] + '"') + '/>'; }).join(""); }
+    function line(x1, y1, x2, y2, list) { return '<linearGradient id="' + id + 'a" ' + g + ' x1="' + (x + x1 * W) + '" y1="' + (y + y1 * H) + '" x2="' + (x + x2 * W) + '" y2="' + (y + y2 * H) + '">' + stops(list) + '</linearGradient>'; }
+    function ball(s, cx, cy, rr, list) { return '<radialGradient id="' + id + s + '" ' + g + ' cx="' + (x + cx * W) + '" cy="' + (y + cy * H) + '" r="' + rr * W + '">' + stops(list) + '</radialGradient>'; }
+    if (name === "Noche") {
+      base = "#0a0d1f";
+      d = ball("a", .85, .15, .8, [[0, "#7340cc", .9], [.5, "#332673", .5], [1, "#0a0d1f", 0]]) + ball("b", .1, .9, .6, [[0, "#1a8cbf", .6], [1, "#0a0d1f", 0]]);
+      over = box(x, y, W, H, r, "url(#" + id + "a)") + box(x, y, W, H, r, "url(#" + id + "b)");
+    }
+    if (name === "Lavanda") d = ball("a", .3, .3, .9, [[0, "#e0ccfa"], [.45, "#9473e0"], [1, "#4d338c"]]);
+    if (name === "Fuego") d = line(0, 0, 1, 1, [[0, "#ffd94d"], [.5, "#fa7338"], [1, "#d12680"]]);
+    if (name === "Cielo") d = line(0, 0, 0, 1, [[0, "#619ef2"], [.55, "#a8d1fa"], [1, "#f5f2fa"]]);
+    if (name === "Menta") d = line(0, 1, 1, 0, [[0, "#ccf7e0"], [.5, "#59ccbf"], [1, "#14738c"]]);
+    if (name === "Melocoton") d = line(0, 0, .6, 1, [[0, "#ffe0c7"], [.55, "#fa9e99"], [1, "#cc73ad"]]);
+    return '<defs>' + d + '</defs>' + box(x, y, W, H, r, base) + over;
   }
 
+  // Quien graba, en un dibujo de 100×100 que se puede ensanchar (la habitación sigue a los lados).
+  function camera(x, y, W, H, r, ring, extra) {
+    var id = "ps" + (focoN++);
+    function grad(s, a, b, dir) { return '<linearGradient id="' + id + s + '" x1="0" y1="0" x2="' + (dir ? 1 : 0) + '" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>'; }
+    var s = '<g' + (extra || "") + '><defs><clipPath id="' + id + 'c"><rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + r + '"/></clipPath>' +
+      grad("w", "#dfe7ea", "#b3c4cb") + grad("s", "#f4c7a5", "#e2a27c") + grad("j", "#f0a13a", "#d97a1f") + grad("h", "#4a3128", "#2b1b17") +
+      '<radialGradient id="' + id + 'l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>' +
+      '<g clip-path="url(#' + id + 'c)"><svg x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" overflow="visible">' +
+      // Habitación: pared, lámpara, balda con libros y planta
+      '<rect x="-60" y="-10" width="220" height="120" fill="url(#' + id + 'w)"/>' +
+      '<circle cx="8" cy="28" r="34" fill="url(#' + id + 'l)"/><path d="M2 22 h12 l4 11 h-20 z" fill="#fff7e6"/><rect x="7" y="33" width="2" height="70" fill="#8d9aa0"/>' +
+      '<rect x="72" y="36" width="80" height="2.4" fill="#8a6f5c"/>' +
+      '<rect x="76" y="22" width="4" height="14" fill="#5f7f93"/><rect x="80.6" y="20" width="3.4" height="16" fill="#d8735c"/><rect x="84.6" y="24" width="4.4" height="12" fill="#e8d9bf"/><rect x="89.6" y="21" width="3.6" height="15" fill="#6d9a83"/>' +
+      '<path d="M103 36 v-7 h9 v7 z" fill="#f2ece2"/><path d="M107 30 q-9 -5 -8 -14 q8 3 8 12 q0 -11 8 -14 q2 10 -8 16z" fill="#5d9270"/>' +
+      '<rect x="-46" y="26" width="26" height="34" rx="1.5" fill="#fff" opacity=".75"/><path d="M-43 56 l8 -13 6 8 4 -5 3 10 z" fill="#7fa6b8"/>' +
+      // Melena por detrás, cuerpo y cuello
+      '<path d="M31 42 C29 20 41 13 51 13 C63 13 71 22 69.5 42 C69 54 73 60 70 68 C62 73 38 73 30.5 68 C27.5 60 31.6 54 31 42 Z" fill="url(#' + id + 'h)"/>' +
+      '<path d="M8 112 C9 88 20 79 39 74.5 L61 74.5 C80 79 91 88 92 112 Z" fill="url(#' + id + 'j)"/>' +
+      '<path d="M39 74.5 C41 84 59 84 61 74.5 L58 72 H42 Z" fill="#c96a17"/>' +
+      '<path d="M43 58 h14 v15 c0 8 -14 8 -14 0 z" fill="#d8946e"/><path d="M43 63 q7 6 14 0 v4 q-7 5 -14 0z" fill="#b97350" opacity=".45"/>' +
+      // Cara
+      '<path d="M36.6 38 C36.6 26 42 21.5 50 21.5 C58 21.5 63.4 26 63.4 38 C63.4 52 58.6 64 50 64 C41.4 64 36.6 52 36.6 38 Z" fill="url(#' + id + 's)"/>' +
+      '<ellipse cx="41.6" cy="49.5" rx="3.3" ry="2.2" fill="#ee8f76" opacity=".4"/><ellipse cx="58.4" cy="49.5" rx="3.3" ry="2.2" fill="#ee8f76" opacity=".4"/>' +
+      '<path d="M40.6 37.8 q3.2 -2.2 6.2 -.7 M53.2 37.1 q3 -1.5 6.2 .7" fill="none" stroke="#3a251e" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<ellipse cx="44" cy="42.8" rx="1.55" ry="1.95" fill="#2a1b17"/><ellipse cx="56" cy="42.8" rx="1.55" ry="1.95" fill="#2a1b17"/><circle cx="44.6" cy="42.1" r=".55" fill="#fff"/><circle cx="56.6" cy="42.1" r=".55" fill="#fff"/>' +
+      '<path d="M50 44.5 q-1.7 4 .6 4.6" fill="none" stroke="#c47f5b" stroke-width="1.1" stroke-linecap="round"/>' +
+      '<path d="M44.6 53.2 q5.4 1.5 10.8 0 q-1.3 5.2 -5.4 5.2 q-4.1 0 -5.4 -5.2 z" fill="#8e3b34"/><path d="M45.6 53.5 q4.4 1 8.8 0 l-.5 1.4 q-3.9 .7 -7.8 0 z" fill="#fff"/>' +
+      // Flequillo
+      '<path d="M35.8 43 C34.6 27 41 18.6 50.5 18.6 C60.5 18.6 65.8 27 64.4 43 C63.6 36 61.5 31.5 56.5 27.5 C52 33 43 34.5 38.6 34.8 C36.8 37.4 36.2 40 35.8 43 Z" fill="url(#' + id + 'h)"/>' +
+      '</svg></g>';
+    if (ring) s += '<rect x="' + (x + ring / 2) + '" y="' + (y + ring / 2) + '" width="' + (W - ring) + '" height="' + (H - ring) + '" rx="' + Math.max(0, r - ring / 2) + '" fill="none" stroke="#fff" stroke-width="' + ring + '"/>';
+    return keep(s + '</g>');
+  }
+  // La cámara en burbuja redonda: centro, radio y borde blanco.
+  function person(cx, cy, r, ring, extra) { return camera(cx - r, cy - r, r * 2, r * 2, r, ring, extra); }
+
+  // Las ventanas que se graban, todas de 900×580: contenido sencillo, sin apenas interfaz.
+  function winFrame(body, title, dark) {
+    var id = "wf" + (focoN++);
+    return '<defs><clipPath id="' + id + '"><rect width="900" height="580" rx="14"/></clipPath></defs><g clip-path="url(#' + id + ')"><rect width="900" height="580" fill="#fff"/>' + body +
+      box(0, 0, 900, 44, 0, dark ? "#20222b" : "#f3f4f7") + lights(24, 22) + txt(450, 27.5, title, 14, dark ? "#a9adbb" : "#5c5c5c", 600, "middle") +
+      '</g><rect x=".5" y=".5" width="899" height="579" rx="13.5" fill="none" stroke="#000" stroke-opacity=".12"/>';
+  }
+  var winArt = {
+    // Una charla sobre un viaje: el faro al atardecer
+    costa: function () {
+      var id = "co" + (focoN++);
+      function g(n, list) { return '<linearGradient id="' + id + n + '" x1="0" y1="0" x2="0" y2="1">' + list.map(function (c, i) { return '<stop offset="' + i / (list.length - 1) + '" stop-color="' + c + '"/>'; }).join("") + '</linearGradient>'; }
+      var s = '<defs>' + g("s", ["#2c3f7c", "#8a5f9e", "#f2876c", "#ffd493"]) + g("m", ["#e79a78", "#4f7396", "#173a5e"]) + g("c", ["#39577a", "#142c48"]) +
+        '<linearGradient id="' + id + 'l" x1="1" x2="0"><stop offset="0" stop-color="#fff3cf" stop-opacity=".6"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient><linearGradient id="' + id + 'r"><stop offset="0" stop-color="#fff3cf" stop-opacity=".6"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient></defs>';
+      s += '<rect y="44" width="900" height="326" fill="url(#' + id + 's)"/><circle cx="330" cy="338" r="62" fill="#fff0c4"/>';
+      s += '<path d="M0 370 V318 Q60 300 118 322 T236 356 L262 370 Z" fill="#7a5a86"/><rect y="368" width="900" height="212" fill="url(#' + id + 'm)"/>';
+      [[262, 380, 136], [286, 396, 92], [246, 412, 150], [300, 430, 70], [272, 450, 110], [306, 472, 46]].forEach(function (r) { s += box(r[0], r[1], r[2], 5, 2.5, "#fff0c4", 'opacity=".75"'); });
+      // Haz de luz, acantilado y faro
+      s += '<path d="M690 180 L440 152 V236 Z" fill="url(#' + id + 'l)"/><path d="M690 180 L900 150 V222 Z" fill="url(#' + id + 'r)"/>';
+      s += '<path d="M520 580 Q540 500 566 470 Q584 420 604 396 Q620 344 672 336 Q760 322 900 342 V580 Z" fill="url(#' + id + 'c)"/><path d="M606 394 Q622 344 672 336 Q760 322 900 342 V366 Q760 342 684 356 Q636 364 606 394 Z" fill="#5d8f78"/>';
+      s += '<path d="M670 206 H710 L722 342 H658 Z" fill="#fff"/><path d="M667.4 236 H712.6 L715.2 266 H664.8 Z M662 298 H718 L720.7 328 H659.3 Z" fill="#e5533d"/>' + box(661, 198, 58, 9, 3, "#23344f") + box(674, 162, 32, 36, 3, "#ffe08a") + box(688, 162, 4, 36, 0, "#23344f") + '<path d="M668 163 Q690 130 712 163 Z" fill="#e5533d"/>' + box(683, 312, 14, 30, 7, "#23344f");
+      s += '<path d="M734 344 V318 L754 304 L774 318 V346 Z" fill="#f6e7d2"/><path d="M728 320 L754 300 L780 320 Z" fill="#b9473a"/>';
+      // Gaviotas y primer plano
+      s += '<path d="M470 214 q9 -9 16 0 q7 -9 16 0 M520 250 q7 -7 12 0 q5 -7 12 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>';
+      s += '<path d="M0 580 V486 Q150 452 300 520 T560 580 Z" fill="#12283f"/>';
+      s += txt(48, 128, "Siete días por la costa", 46, "#fff", 800) + txt(50, 166, "Etapa 3. El faro del cabo", 23, "#fff", 500, "", 'opacity=".9"');
+      return winFrame(s, "Viaje de otoño");
+    },
+    // Una diapositiva con una sola idea
+    slide: function () {
+      var s = box(0, 44, 900, 536, 0, "#2b2350") + txt(70, 190, "3 de cada 4", 92, "#fff", 800) + txt(74, 244, "llegan al final del curso", 32, "#c9bdf5", 500);
+      for (var i = 0; i < 4; i++) s += '<circle cx="' + (134 + i * 150) + '" cy="412" r="58" fill="' + (i < 3 ? "#a98bff" : "none") + '"' + (i < 3 ? "" : ' stroke="#6d5fa8" stroke-width="6"') + '/>';
+      return winFrame(s, "Curso 2026");
+    },
+    // Unas pocas líneas de código, en grande
+    code: function () {
+      var M = 'font-family=\'' + MONO + '\' xml:space="preserve"', K = "#ff7ab2", T = "#6bdfff", F = "#e4e6ee", S = "#fc9867", s = box(0, 44, 900, 536, 0, "#181a22");
+      [[["struct ", K], ["Saludo", T], [": View {", F]], [["  var ", K], ["body", T], [": ", F], ["some ", K], ["View {", F]], [["    Text(", F], ["\"Hola\"", S], [")", F]], [["      .font(.largeTitle)", F]], [["  }", F]], [["}", F]]].forEach(function (l, i) {
+        s += '<text x="64" y="' + (142 + i * 70) + '" font-size="38" ' + M + '>' + l.map(function (t) { return '<tspan fill="' + t[1] + '">' + esc(t[0]) + '</tspan>'; }).join("") + '</text>';
+      });
+      return winFrame(s, "Saludo.swift", true);
+    },
+    // La portada de una clase
+    hola: function () {
+      return winFrame(txt(66, 350, "Hola.", 250, "#12324a", 800, "", 'letter-spacing="-10"') + txt(80, 448, "Primera clase de dibujo", 40, "#3f6f94", 500), "Clase 1");
+    },
+    // Un mapa con la ruta
+    mapa: function () {
+      var s = box(0, 44, 900, 536, 0, "#e8f0dc") + '<path d="M0 44 H300 Q360 150 270 236 T330 420 Q380 500 310 580 H0 Z" fill="#a9d7e8"/><path d="M560 44 Q700 150 900 130 V44 Z" fill="#cfe3b6"/><path d="M520 580 Q600 440 760 460 T900 400 V580 Z" fill="#cfe3b6"/>';
+      s += '<path d="M470 44 Q500 220 640 280 T900 300 M640 280 Q560 420 600 580" fill="none" stroke="#fff" stroke-width="20"/>';
+      s += '<path d="M392 500 C450 440 372 360 420 300 S560 300 590 210 S700 150 742 188" fill="none" stroke="#e5533d" stroke-width="11" stroke-linecap="round" stroke-dasharray="2 24"/>';
+      [[392, 500, "#12324a"], [742, 188, "#e5533d"]].forEach(function (p) { s += '<path d="M' + p[0] + ' ' + p[1] + ' c-12 -30 -36 -42 -36 -70 a36 36 0 0 1 72 0 c0 28 -24 40 -36 70 z" fill="' + p[2] + '"/><circle cx="' + p[0] + '" cy="' + (p[1] - 70) + '" r="13" fill="#fff"/>'; });
+      return winFrame(s, "La ruta");
+    },
+    // Un cartel hecho con formas
+    cartel: function () {
+      var s = box(0, 44, 900, 536, 0, "#fff") + box(80, 104, 230, 416, 0, "#23344f") + '<circle cx="310" cy="312" r="130" fill="#e5533d"/><path d="M310 182 a130 130 0 0 0 0 260 z" fill="#f7b53c"/>';
+      s += box(520, 104, 300, 200, 0, "#2f9e94") + '<path d="M520 520 L670 304 L820 520 Z" fill="#f7b53c"/><circle cx="670" cy="204" r="60" fill="#fff"/>';
+      return winFrame(s, "Cartel");
+    }
+  };
+  // Una ventana colocada, con su sombra. W es el ancho; el alto sale de la proporción.
+  function win(kind, x, y, W, noShadow) {
+    var k = W / 900, id = "ws" + (focoN++);
+    return (noShadow ? "" : '<defs><filter id="' + id + '" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="' + 26 * k * 1.2 + '" stdDeviation="' + 26 * k + '" flood-color="#000" flood-opacity=".42"/></filter></defs>') +
+      '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"' + (noShadow ? "" : ' filter="url(#' + id + ')"') + '>' + winArt[kind]() + '</g>';
+  }
+  function arrow(x, y, k) { return '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 0 V21 L5 16.5 L8.5 24.5 L12.5 22.7 L9 15 H16 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'; }
+
+  // Un círculo a mano alzada, como los de «Dibujar en pantalla», alrededor del faro.
+  function faroMark(x, y, k) { return '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M-14 -88 C-48 -80 -62 -30 -58 18 C-54 66 -26 90 6 86 C42 82 60 38 56 -14 C52 -62 24 -94 -22 -84" fill="none" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/>'; }
+
+  // La imagen de cada escena (16:9) en el sitio que se pida.
+  function scene(kind, x, y, W, H, r) {
+    var id = "sc" + (focoN++), s = "", k = W / 320;
+    if (kind === "cam") return camera(x, y, W, H, r, 0);
+    if (kind === "pausa") {
+      s = fondo("Fuego", x, y, W, H, r) + txt(x + W / 2, y + H * .48, "Vuelvo", W * .17, "#fff", 800, "middle") + txt(x + W / 2, y + H * .68, "en 5 minutos", W * .1, "#fff", 600, "middle");
+    } else if (kind === "full") {
+      s = box(x, y, W, H, r, "#f5f5f5") + '<g transform="translate(' + x + ' ' + y + ') scale(' + W / 900 + ')">' + winArt.costa() + '</g>';
+    } else {
+      var ww = 244 * k;
+      s = fondo("Noche", x, y, W, H, r) + win("costa", x + (W - ww) / 2, y + (H - ww * 580 / 900) / 2, ww) + person(x + W - 42 * k, y + H - 38 * k, 29 * k, 2.4 * k);
+    }
+    return keep('<defs><clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="' + r + '"/></clipPath></defs><g clip-path="url(#' + id + ')">' + s + '</g>');
+  }
+
+  // El lanzador, como en LauncherView.swift.
   function foco() {
-    var W = 442, H = 840, s = "";
-    s += '<defs><linearGradient id="rc-prev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2b64"/><stop offset=".6" stop-color="#3a3f8f"/><stop offset="1" stop-color="#7a5bb8"/></linearGradient>' +
-         '' +
-         '<linearGradient id="rc-pausa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset="1" stop-color="#dfe3ea"/></linearGradient></defs>';
-    s += '<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="12" fill="#1e1f24" stroke="rgba(255,255,255,0.12)"/>';
-    s += lights(22, 22);
-    s += '<rect x="108" y="11" width="226" height="22" rx="6" fill="rgba(255,255,255,0.06)"/><rect x="110" y="13" width="54" height="18" rx="5" fill="rgba(255,255,255,0.18)"/>';
-    s += '<text x="137" y="26" font-size="12" fill="#eceef3" text-anchor="middle">Grabar</text><text x="214" y="26" font-size="12" fill="#c9ccd3" text-anchor="middle">Mis grabaciones</text><text x="302" y="26" font-size="12" fill="#c9ccd3" text-anchor="middle">Ajustes</text>';
-    // Vista previa
-    s += '<rect x="24" y="64" width="394" height="214" rx="10" fill="url(#rc-prev)"/>';
-    s += '<rect x="78" y="94" width="286" height="160" rx="7" fill="#f7f7f9"/>' + lights(90, 104, true);
-    s += '<rect x="78" y="114" width="70" height="140" fill="#eceef2"/>';
-    for (var i = 0; i < 6; i++) s += '<rect x="86" y="' + (124 + i * 18) + '" width="' + [44, 38, 50, 32, 46, 40][i] + '" height="6" rx="3" fill="#c7cad2"/>';
-    s += '<rect x="160" y="124" width="190" height="44" rx="6" fill="#fff" stroke="#e1e3e8"/><rect x="170" y="136" width="90" height="7" rx="3.5" fill="#3a3d45"/><rect x="170" y="150" width="150" height="5" rx="2.5" fill="#c7cad2"/>';
-    s += '<rect x="160" y="176" width="190" height="64" rx="6" fill="#fff" stroke="#e1e3e8"/><rect x="170" y="188" width="130" height="5" rx="2.5" fill="#c7cad2"/><rect x="170" y="200" width="110" height="5" rx="2.5" fill="#c7cad2"/><rect x="170" y="212" width="140" height="5" rx="2.5" fill="#c7cad2"/>';
-    s += person(372, 232, 30, 3);
-    s += '<rect x="34" y="74" width="78" height="20" rx="10" fill="rgba(0,0,0,0.55)"/><text x="73" y="88" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">Pantalla + cam</text>';
+    var W = 442, H = 884, s = box(.5, .5, W - 1, H - 1, 12, "#1e1f24", 'stroke="rgba(255,255,255,0.12)"') + lights(22, 22);
+    s += box(105, 10, 232, 24, 7, "rgba(255,255,255,0.06)") + box(107, 12, 58, 20, 5.5, "rgba(255,255,255,0.18)");
+    s += txt(136, 26.5, "Grabar", 12.5, "#eceef3", 600, "middle") + txt(219, 26.5, "Mis grabaciones", 12.5, "#c9ccd3", 0, "middle") + txt(304, 26.5, "Ajustes", 12.5, "#c9ccd3", 0, "middle");
+    // Vista previa, con el nombre de la escena
+    s += scene("both", 24, 56, 394, 222, 10);
+    s += keep(box(34, 66, 106, 22, 11, "#000", 'fill-opacity=".6"') + txt(87, 81, "Pantalla + cam", 12, "#fff", 600, "middle"));
     // Escenas
-    s += '<text x="26" y="306" font-size="11" font-weight="600" fill="#9aa0ad" letter-spacing=".08em">ESCENAS</text><text x="416" y="306" font-size="12" fill="#c9ccd3" text-anchor="end">＋   ⋯   Editar</text>';
-    var scenes = [["Cámara", "cam"], ["Pantalla", "screen"], ["Pausa", "pausa"], ["Pantalla + cam", "both"]];
-    scenes.forEach(function (sc, i) {
-      var x = 24 + i * 100, sel = i === 3;
-      s += '<rect x="' + x + '" y="316" width="94" height="56" rx="7" fill="' + (sc[1] === "pausa" ? "url(#rc-pausa)" : sc[1] === "cam" ? "#16171b" : "url(#rc-prev)") + '" stroke="' + (sel ? "#0a84ff" : "rgba(255,255,255,0.12)") + '" stroke-width="' + (sel ? 2.5 : 1) + '"/>';
-      if (sc[1] === "cam") s += person(x + 47, 344, 20, 0);
-      if (sc[1] === "screen" || sc[1] === "both") s += '<rect x="' + (x + 16) + '" y="326" width="62" height="36" rx="3" fill="#f7f7f9"/><rect x="' + (x + 16) + '" y="326" width="16" height="36" fill="#e3e5ea"/>';
-      if (sc[1] === "both") s += person(x + 76, 359, 9, 1.5);
-      if (sc[1] === "pausa") s += '<text x="' + (x + 47) + '" y="349" font-size="12" font-weight="700" fill="#3474f0" text-anchor="middle">helice</text>';
-      s += '<text x="' + (x + 47) + '" y="388" font-size="11.5" fill="' + (sel ? "#0a84ff" : "#c9ccd3") + '" text-anchor="middle" font-weight="' + (sel ? 600 : 400) + '">' + sc[0] + '</text>';
+    s += txt(25, 305, "ESCENAS", 11, "#9aa0ad", 600) + txt(418, 305, "Editar", 13, "#9aa0ad", 0, "end");
+    s += '<path d="M331 300.5 h11 M336.5 295 v11" stroke="#9aa0ad" stroke-width="1.4" stroke-linecap="round"/><circle cx="361" cy="300.5" r="6.5" fill="none" stroke="#9aa0ad" stroke-width="1.3"/><circle cx="358" cy="300.5" r=".9" fill="#9aa0ad"/><circle cx="361" cy="300.5" r=".9" fill="#9aa0ad"/><circle cx="364" cy="300.5" r=".9" fill="#9aa0ad"/>';
+    [["Cámara", "cam"], ["Pantalla", "full"], ["Pausa", "pausa"], ["Pantalla + cam", "both"]].forEach(function (sc, i) {
+      var x = 24 + i * 100.6, sel = i === 3;
+      s += scene(sc[1], x, 316, 92, 52, 6) + box(x, 316, 92, 52, 6, "none", sel ? 'stroke="#0a84ff" stroke-width="2.5"' : 'stroke="rgba(255,255,255,0.14)"');
+      if (sc[1] === "pausa") s += keep('<circle cx="' + (x + 12) + '" cy="357" r="7" fill="#000" fill-opacity=".55"/>' + fa("play", x + 12.500, 357, 7, "#fff"));
+      s += txt(x + 46, 386, sc[0], 12, sel ? "#0a84ff" : "#c9ccd3", sel ? 600 : 0, "middle");
     });
-    // Tarjetas
+    // Tarjetas: lo común a todas las escenas y el resto de la grabación
     function card(y, rows) {
-      var h = rows.length * 40;
-      var out = '<rect x="24" y="' + y + '" width="394" height="' + h + '" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.07)"/>';
+      var rh = 37, out = box(24.5, y + .5, 393, rows.length * rh, 10, "rgba(255,255,255,0.05)", 'stroke="rgba(255,255,255,0.08)"');
       rows.forEach(function (r, i) {
-        var yy = y + i * 40;
-        if (i) out += '<line x1="38" y1="' + yy + '" x2="404" y2="' + yy + '" stroke="rgba(255,255,255,0.07)"/>';
-        out += '<text x="38" y="' + (yy + 25) + '" font-size="13" fill="#e6e8ee">' + r[0] + '</text>';
-        if (r[2] === "on") out += '<rect x="368" y="' + (yy + 12) + '" width="36" height="16" rx="8" fill="#0a84ff"/><circle cx="396" cy="' + (yy + 20) + '" r="7" fill="#fff"/>';
-        if (r[1]) out += '<text x="' + (r[2] === "on" ? 360 : 404) + '" y="' + (yy + 25) + '" font-size="12.5" fill="#9aa0ad" text-anchor="end">' + r[1] + '</text>';
+        var yy = y + i * rh, mid = yy + rh / 2, right = 404;
+        if (i) out += box(37, yy, 368, 1, 0, "rgba(255,255,255,0.08)");
+        out += txt(37, mid + 4.5, r[0], 13, "#e6e8ee", 500);
+        if (r[2] === "on") { out += keep(box(370, mid - 9, 34, 18, 9, "#0a84ff") + '<circle cx="395" cy="' + mid + '" r="7.5" fill="#fff"/>'); right = 358; }
+        if (r[1]) {
+          out += r[2] === "pick" ? '<path d="M' + (right - 7) + ' ' + (mid - 2) + ' l3.5 -3.5 3.5 3.5 M' + (right - 7) + ' ' + (mid + 2) + ' l3.5 3.5 3.5 -3.5" fill="none" stroke="#9aa0ad" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+            : '<path d="M' + (right - 5) + ' ' + (mid - 4) + ' l4 4 -4 4" fill="none" stroke="#9aa0ad" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>';
+          out += txt(right - 14, mid + 4.5, r[1], 13, "#9aa0ad", 0, "end");
+        }
       });
       return out;
     }
-    s += card(406, [["Pantalla", "Pantalla integrada ⌃"], ["Micrófono", "Micrófono del MacBook Pro ⌃"]]);
-    s += '<rect x="122" y="463" width="80" height="4" rx="2" fill="rgba(255,255,255,0.12)"/><rect x="122" y="463" width="46" height="4" rx="2" fill="#34c759"/>';
-    s += card(500, [["Mejorar voz", "", "on"], ["Cuenta atrás", "", "on"], ["Audio del equipo", "", "on"], ["Música de fondo", "audio_base · 20 %", "on"], ["Intro", "intro_helice", "on"], ["Más opciones", "1080p · Ligera · Cursor 1,5× ›"]]);
+    s += txt(25, 416, "TODAS LAS ESCENAS", 11, "#9aa0ad", 600);
+    s += card(426, [["Cámara", "Cámara FaceTime HD", "pick"], ["Pantalla", "Pantalla integrada", "pick"], ["Micrófono", "Micrófono del MacBook Pro", "pick"], ["Mejorar voz", "Nivelar y quitar ruido", "pick"]]);
+    s += box(150, 516.5, 44, 4, 2, "rgba(255,255,255,0.12)") + keep(box(150, 516.5, 28, 4, 2, "#34c759"));
+    s += card(586, [["Cuenta atrás", "", "on"], ["Audio del equipo", "", "on"], ["Música de fondo", "audio_base · 20 %", "on"], ["Intro", "intro", "on"], ["Subtítulos en directo", "No", "pick"], ["Más opciones", "1080p · Ligera · Cursor 1,5×"]]);
     // Botones
-    s += '<line x1="0" y1="766.5" x2="' + W + '" y2="766.5" stroke="rgba(255,255,255,0.08)"/>';
-    s += '<rect x="24" y="782" width="240" height="34" rx="8" fill="#c8392f"/><circle cx="118" cy="799" r="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="118" cy="799" r="2.5" fill="#fff"/><text x="160" y="804" font-size="13.5" font-weight="700" fill="#fff" text-anchor="middle">Grabar</text>';
-    s += '<rect x="274" y="782" width="144" height="34" rx="8" fill="rgba(255,255,255,0.14)"/><text x="346" y="804" font-size="13.5" font-weight="600" fill="#eceef3" text-anchor="middle">◉ Directo</text>';
+    s += box(0, 822, W, 1, 0, "rgba(255,255,255,0.09)");
+    s += keep(box(24, 836, 256, 34, 8, "#d0372d") + '<circle cx="121" cy="853" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="121" cy="853" r="3" fill="#fff"/>' + txt(161, 858, "Grabar", 14, "#fff", 700, "middle"));
+    s += box(290, 836, 128, 34, 8, "rgba(255,255,255,0.14)") + fa("tower-broadcast", 321, 853, 14, "#eceef3") + txt(362, 858, "Directo", 14, "#eceef3", 600, "middle");
     return svg(W, H, s);
   }
 
-  // ---------- Fondos de Foco ----------
-  var palettes = {
-    Noche: ["#0b1026", "#1d2b64", "#5b3a8c", "#2a5298"], Lavanda: ["#8f7bd8", "#e3c6f5", "#b8a5f2", "#f2d4ff"],
-    Fuego: ["#c21f4b", "#ff5e3a", "#ff9a3c", "#ffd166"], Cielo: ["#3a7bd5", "#5ec8ff", "#a6e3ff", "#e0f7ff"],
-    Menta: ["#1fa2a0", "#3ddc97", "#b5f5d8", "#7fe7c4"], Melocoton: ["#ff7e79", "#ffb38a", "#ffd6c2", "#ffc1a6"]
-  };
-  function mesh(name, W, H) {
-    var p = palettes[name], id = "m" + name + Math.random().toString(36).slice(2, 6);
-    var s = '<defs><filter id="' + id + '" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="' + (W / 9) + '"/></filter></defs>';
-    s += '<rect width="' + W + '" height="' + H + '" fill="' + p[0] + '"/>';
-    s += '<g filter="url(#' + id + ')"><circle cx="' + W * 0.2 + '" cy="' + H * 0.25 + '" r="' + W * 0.38 + '" fill="' + p[1] + '"/><circle cx="' + W * 0.85 + '" cy="' + H * 0.3 + '" r="' + W * 0.32 + '" fill="' + p[2] + '"/><circle cx="' + W * 0.55 + '" cy="' + H * 0.95 + '" r="' + W * 0.36 + '" fill="' + p[3] + '"/></g>';
-    return svg(W, H, s, 'preserveAspectRatio="xMidYMid slice"');
+  // La barra de grabación (RecordingUI.swift), en vertical: (x, y) es su esquina. Devuelve también dónde cae la miniatura.
+  function recBar(x, y) {
+    var W = 50, c = x + W / 2, yy = y + 8, s = "", thumbY = 0;
+    function put(h, art) { s += art(yy + h / 2); yy += h + 4; }
+    function icon(name, size) { put(28, function (m) { return fa(name, c, m, size || 13, "#fff"); }); }
+    function sep() { put(9, function (m) { return box(c - 9, m, 18, 1, 0, "#fff", 'fill-opacity=".2"'); }); }
+    put(16, function (m) { return fa("grip-lines", c, m, 12, "#8a8a8a"); });
+    put(30, function (m) { return '<circle cx="' + c + '" cy="' + m + '" r="15" fill="#ff3b30"/>' + box(c - 5.5, m - 5.5, 11, 11, 3, "#fff"); });
+    put(20, function (m) { return txt(c, m + 4, "12:48", 11.5, "#fff", 600, "middle"); });
+    put(20, function (m) { return fa("microphone", c - 11, m, 11, "#bbb") + box(c - 3, m - 2, 18, 4, 2, "#fff", 'fill-opacity=".2"') + box(c - 3, m - 2, 12, 4, 2, "#34c759"); });
+    icon("pause"); icon("rotate-left"); icon("trash"); icon("video"); sep();
+    put(26, function (m) { thumbY = m; return scene("both", c - 20, m - 11.25, 40, 22.5, 4) + box(c - 20, m - 11.25, 40, 22.5, 4, "none", 'stroke="#fff" stroke-width="1.5"'); });
+    sep(); icon("circle-half-stroke");
+    put(28, function (m) { return '<circle cx="' + c + '" cy="' + m + '" r="14" fill="#fff"/>' + fa("pencil", c, m, 12, "#111"); });
+    put(26, function (m) { return '<circle cx="' + c + '" cy="' + m + '" r="7" fill="#ff3b30" stroke="#fff" stroke-opacity=".5"/>'; });
+    icon("magnifying-glass-plus", 14);
+    put(22, function (m) { return txt(c, m + 4, "1,5×", 11.5, "#fff", 600, "middle"); });
+    var h = yy - y + 2;
+    return { h: h, thumbY: thumbY, svg: '<g filter="url(#barsh)">' + box(x, y, W, h, 25, "#1c1c1c", 'fill-opacity=".95" stroke="#fff" stroke-opacity=".14"') + '</g>' + s };
   }
-  // La ventana que se graba: una presentación con gráficos (en su propio sistema de 820×560).
-  function dashboard() {
-    var s = '<rect width="820" height="560" rx="14" fill="#f7f7f9"/>' + lights(30, 32) +
-      '<path d="M0 60 h200 v500 h-186 q-14 0 -14 -14 z" fill="#eceef2"/>';
-    for (var i = 0; i < 9; i++) s += '<rect x="26" y="' + (90 + i * 40) + '" width="' + [120, 100, 140, 90, 130, 110, 150, 96, 124][i] + '" height="12" rx="6" fill="#c7cad2"/>';
-    s += '<rect x="230" y="90" width="560" height="140" rx="12" fill="#fff" stroke="#e1e3e8" stroke-width="2"/><rect x="260" y="124" width="260" height="18" rx="9" fill="#3a3d45"/><rect x="260" y="160" width="460" height="12" rx="6" fill="#c7cad2"/><rect x="260" y="184" width="380" height="12" rx="6" fill="#c7cad2"/>';
-    s += '<rect x="230" y="256" width="270" height="270" rx="12" fill="#fff" stroke="#e1e3e8" stroke-width="2"/><rect x="520" y="256" width="270" height="270" rx="12" fill="#fff" stroke="#e1e3e8" stroke-width="2"/>';
-    for (var b = 0; b < 5; b++) s += '<rect x="' + (254 + b * 46) + '" y="' + (480 - [80, 140, 110, 190, 160][b]) + '" width="30" height="' + [80, 140, 110, 190, 160][b] + '" rx="5" fill="' + (b === 3 ? "#3474f0" : "#b9c6e8") + '"/>';
-    s += '<circle cx="655" cy="391" r="90" fill="none" stroke="#e1e3e8" stroke-width="36"/><circle cx="655" cy="391" r="90" fill="none" stroke="#ff5a52" stroke-width="36" stroke-dasharray="200 400" transform="rotate(-90 655 391)"/>';
-    return s;
-  }
-  // Foco grabando: la presentación con la burbuja de cámara, el lanzador y el REC en la barra de menús.
+  // Foco grabando: lo que se enseña, con un trazo de lápiz, la cámara, la barra y el monitor con las escenas.
   function focoDesk() {
-    var W = 1000, H = 620, s = desk(W, H);
-    // Indicador de grabación en la barra de menús, a la izquierda de la hora.
-    var rx = W - 150 - 74;
-    s += '<rect x="' + rx + '" y="6" width="74" height="18" rx="9" fill="#e5383b"/><circle cx="' + (rx + 13) + '" cy="15" r="4" fill="#fff"/>' +
-      '<text x="' + (rx + 22) + '" y="19.5" font-size="12" font-weight="600" fill="#fff" font-family=\'' + MONO + '\'>12:48</text>';
-    // Ventana que se graba, con la cámara en una burbuja y el puntero.
-    var k = 0.66, dx = 56, dy = 92;
-    s += '<g filter="url(#nsh)"><g transform="translate(' + dx + ' ' + dy + ') scale(' + k + ')">' + dashboard() +
-      '<path d="M480 300 l0 46 l12 -12 l9 20 l8 -4 l-9 -19 l17 0 z" fill="#111" stroke="#fff" stroke-width="3"/></g></g>';
-    s += person(dx + 34, dy + 560 * k - 10, 64, 4, ' filter="url(#nsh)"');
-    // Lanzador de Foco a la derecha.
-    var ph = 540, pw = Math.round(442 * ph / 840);
-    s += '<g filter="url(#nsh)">' + foco().replace("<svg ", '<svg x="' + (W - pw - 44) + '" y="52" width="' + pw + '" height="' + ph + '" ') + '</g>';
-    return svg(W, H, s);
+    var W = 1000, H = 620, s = desk(W, H) + '<defs><filter id="barsh" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".45"/></filter></defs>';
+    s += win("costa", 30, 78, 640);
+    // Trazo a lápiz alrededor del faro y el puntero
+    s += faroMark(521, 250, 1) + arrow(566, 306, 1.15);
+    s += person(112, 506, 74, 4.5, ' filter="url(#nsh)"');
+    var bar = recBar(930, 64), fw = 272, fh = 336, fx = 930 - fw - 10, fy = bar.thumbY - fh / 2;
+    s += bar.svg;
+    s += '<g filter="url(#barsh)">' + box(fx, fy, fw, fh, 13, "#1c1c1c", 'fill-opacity=".95" stroke="#fff" stroke-opacity=".14"') + '</g>' + scene("both", fx + 6, fy + 6, 260, 146, 8) + box(fx + 12, fy + 12, 46, 18, 9, "#ff3b30") + '<circle cx="' + (fx + 21) + '" cy="' + (fy + 21) + '" r="3" fill="#fff"/>' + txt(fx + 39.5, fy + 24.8, "REC", 10.5, "#fff", 800, "middle");
+    ["Pantalla + cam", "Pantalla", "Cámara", "Pausa", "Solo la ventana"].forEach(function (n, i) {
+      var y = fy + 158 + i * 29;
+      s += box(fx + 6, y, 260, 26, 6, "#fff", i ? 'fill-opacity=".12"' : "") + txt(fx + 18, y + 17.5, i + 1, 12, i ? "#fff" : "#000", 600, "", 'opacity=".55"') + txt(fx + 34, y + 17.5, n, 12.5, i ? "#fff" : "#000", 600);
+    });
+    s += txt(fx + 12, fy + 323, "Pantalla + cam", 12, "#fff", 500) + box(fx + 178, fy + 308, 86, 21, 6, "#fff", 'fill-opacity=".14"') + txt(fx + 221, fy + 322.5, "Dejar abierta", 11.5, "#fff", 500, "middle");
+    return svg(W, H, keep(s));
+  }
+
+  // Una grabación de muestra por fondo: qué ventana, con cuánto margen y dónde va la cámara.
+  var fondos = {
+    Noche: ["costa", .82, function (W, H) { return person(W - 58, H - 54, 40, 3); }],
+    Lavanda: ["slide", .74, function (W, H) { return camera(W - 106, H - 106, 84, 84, 18, 3); }],
+    Fuego: ["code", .74, function (W, H) { return person(W - 60, H - 56, 40, 3); }],
+    Cielo: ["hola", .74, function () { return ""; }],
+    Menta: ["mapa", .74, function (W, H) { return camera(W - 148, H - 92, 128, 72, 12, 3); }],
+    Melocoton: ["cartel", .74, function (W, H) { return person(60, H - 56, 40, 3); }]
+  };
+  function focoFondo(name) {
+    var W = name === "Noche" ? 420 : 480, H = 270, f = fondos[name], ww = W * f[1];
+    return svg(W, H, fondo(name, 0, 0, W, H, 0) + win(f[0], (W - ww) / 2, (H - ww * 580 / 900) / 2, ww) + f[2](W, H), 'preserveAspectRatio="xMidYMid slice"');
+  }
+
+  // Las capturas del resumen: un fotograma del vídeo con lo importante marcado.
+  function focoShot(name) {
+    var W = 560, H = 290;
+    if (name === "shot-faro") return svg(W, H, fondo("Cielo", 0, 0, W, H, 0) + win("costa", 52, 24, 456) + faroMark(402, 147, .72) + arrow(434, 190, 1));
+    return "";
+  }
+
+  // La voz antes y después de «Mejorar voz»: las mismas sílabas, sin ruido y al mismo volumen.
+  function focoWave(after) {
+    var W = 600, H = 92, n = 120, s = "", seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < n; i++) {
+      var t = i / n, phrase = Math.sin(t * Math.PI * 5), on = Math.abs(phrase) > .28 && !(t > .57 && t < .63);
+      var syl = (.45 + .55 * Math.abs(Math.sin(i * .83) * Math.cos(i * .31))) * (.75 + .25 * rnd());
+      var near = t < .22 ? 1.05 : t < .42 ? .42 : t < .62 ? .85 : t < .82 ? .3 : .62; // te acercas y te alejas
+      var noise = .13 + .1 * rnd();
+      var v = after ? (on ? .3 + .5 * syl : .02) : Math.min(1, (on ? syl * near : 0) + noise);
+      var h = Math.max(2.4, v * (H - 8));
+      s += box((i * W / n + .9).toFixed(1), ((H - h) / 2).toFixed(1), W / n - 1.8, h.toFixed(1), 1.6, "currentColor", after || on ? "" : 'opacity=".55"');
+    }
+    return svg(W, H, s, 'preserveAspectRatio="none"');
   }
 
   // ---------- Balda ----------
@@ -3921,6 +4111,32 @@ if (/[?&]embed=1/.test(location.search)) {
     s += rbT(ix + iw / 2, H - 26, "Guarda una copia «_firmado» junto al original · ⌘S", 9.5, c.sub, 'text-anchor="middle"');
     return svg(W, H, s);
   }
+  function rubricaBatch() {
+    var W = 640, H = 420, c = rbPal(), s = "";
+    s += '<rect width="' + W + '" height="' + H + '" rx="14" fill="' + c.win + '" stroke="' + c.line + '"/>';
+    ["#ff5f57", "#febc2e", "#28c840"].forEach(function (col, i) { s += '<circle cx="' + (24 + i * 20) + '" cy="27" r="6" fill="' + col + '"/>'; });
+    s += rbT(98, 25, "4 archivos", 12.5, c.ink, 'font-weight="600"') + rbT(98, 40, "2 firmados", 10.5, c.sub);
+    var files = [
+      ["PDF", "#e5484d", "Contrato del taller.pdf", "Firmado: Contrato del taller_firmado.pdf", "ok"],
+      ["XML", "#d98a00", "Factura 2026-014.xml", "Firmada: Factura 2026-014_firmada.xsig", "ok"],
+      ["XLS", "#23804f", "Presupuesto.xlsx", "La firma irá en un .csig", "busy"],
+      ["JPG", "#1c7fd6", "Boceto del cartel.jpg", "La firma irá en un .csig", "wait"]
+    ];
+    files.forEach(function (f, i) {
+      var y = 62 + i * 70, cy = y + 35;
+      s += '<line x1="22" y1="' + y + '" x2="' + (W - 22) + '" y2="' + y + '" stroke="' + c.line + '"/>';
+      s += '<path d="M28 ' + (y + 14) + 'h20l10 10v32a3 3 0 0 1-3 3H28a3 3 0 0 1-3-3V' + (y + 17) + 'a3 3 0 0 1 3-3z" fill="' + c.ctl + '" stroke="' + c.line + '"/><path d="M48 ' + (y + 14) + 'l10 10H48z" fill="' + c.faint + '" opacity=".5"/>';
+      s += '<rect x="22" y="' + (y + 38) + '" width="29" height="14" rx="3.5" fill="' + f[1] + '"/>' + rbT(36.5, y + 48.4, f[0], 8.6, "#fff", 'text-anchor="middle" font-weight="700"');
+      s += rbT(76, y + 32, f[2], 13.5, c.ink, 'font-weight="600"') + rbT(76, y + 50, f[3], 11.5, c.sub);
+      if (f[4] === "ok") s += '<circle cx="' + (W - 38) + '" cy="' + cy + '" r="11" fill="' + c.acc + '"/><path d="M' + (W - 43) + ' ' + cy + 'l3.5 3.5 7-7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      else if (f[4] === "busy") s += '<circle cx="' + (W - 38) + '" cy="' + cy + '" r="9" fill="none" stroke="' + c.line + '" stroke-width="3"/><path d="M' + (W - 38) + ' ' + (cy - 9) + 'a9 9 0 0 1 9 9" fill="none" stroke="' + c.acc + '" stroke-width="3" stroke-linecap="round"/>';
+      else s += '<circle cx="' + (W - 38) + '" cy="' + cy + '" r="9" fill="none" stroke="' + c.faint + '" stroke-width="1.6" stroke-dasharray="2.5 3"/>';
+    });
+    s += '<line x1="22" y1="342" x2="' + (W - 22) + '" y2="342" stroke="' + c.line + '"/>';
+    s += rbT(24, 384, "Cada firma se guarda junto a su original.", 11.5, c.sub);
+    s += '<rect x="' + (W - 182) + '" y="362" width="160" height="34" rx="17" fill="' + c.acc + '"/>' + rbT(W - 102, 383.5, "Firmando 3 de 4…", 12.5, LIGHT ? "#fff" : "#08251f", 'text-anchor="middle" font-weight="600"');
+    return svg(W, H, s);
+  }
   function rubricaVerify() {
     var W = 640, H = 420, c = rbPal(), s = "";
     s += '<rect width="' + W + '" height="' + H + '" rx="14" fill="' + c.win + '" stroke="' + c.line + '"/>';
@@ -4347,13 +4563,16 @@ if (/[?&]embed=1/.test(location.search)) {
     else if (name === "plumero-updates") out = plumeroUpdates();
     else if (name === "plumero-menu") out = plumeroMenu();
     else if (name === "rubrica") out = rubricaMain();
+    else if (name === "rubrica-lote") out = rubricaBatch();
     else if (name === "rubrica-verify") out = rubricaVerify();
     else if (name === "acta") out = actaMain();
     else if (name === "acta-shots") out = actaShots();
     else if (name === "sobre") out = sobreMain();
     else if (name === "sobre-smart") out = sobreSmart();
     else if (name === "sobre-compose") out = sobreCompose();
-    else if (name.indexOf("bg-") === 0) out = mesh(name.slice(3), 480, 300);
+    else if (name.indexOf("bg-") === 0) out = focoFondo(name.slice(3));
+    else if (name.indexOf("shot-") === 0) out = focoShot(name);
+    else if (name === "wave-mic" || name === "wave-voz") out = focoWave(name === "wave-voz");
     else if (name.indexOf("icon-") === 0) out = icons[name.slice(5)];
     // Tecla, Foco y su editor y ajustes tienen versión clara; Balda vive en el notch (siempre negro).
     if (LIGHT && (data[name] || /^(root-desk|editor|settings|foco|foco-desk)$/.test(name))) out = toLight(out);
