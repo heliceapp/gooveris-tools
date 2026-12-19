@@ -1562,12 +1562,12 @@ if (/[?&]embed=1/.test(location.search)) {
             <h3>Tu música, sin abrir otra app.</h3>
             <p>Tecla lee las carpetas de música del Mac y las reproduce ella misma: busca por canción, artista o álbum y suena al momento.</p>
             <ul>
-              <li><b>Lo que suena, en grande</b>: la portada tiñe la ventana y las siguientes canciones salen como portadas.</li>
+              <li><b>Lo que suena, en grande</b>: la portada va sobre las dos anteriores, y con un clic vuelves a cualquiera de ellas.</li>
               <li><b>Favoritos, Recientes, Álbumes, Artistas y Listas</b>, siempre a un clic en la barra lateral.</li>
               <li><b>Listas inteligentes</b> que se hacen solas: lo más escuchado, olvidadas, por descubrir, por década…</li>
               <li><b>Spotify y Música</b>: si Tecla no suena, la misma barra controla lo que suena en ellas.</li>
             </ul>
-            <div class="inline-shot"><span class="mock" data-mock="musica" role="img" aria-label="Tecla en Música, En cola: la portada de lo que suena en grande con sus controles, las cinco canciones siguientes como portadas y el resto en lista"></span></div>
+            <div class="inline-shot"><span class="mock" data-mock="musica" role="img" aria-label="Tecla en Música, En cola: la portada de lo que suena en grande sobre las dos anteriores, con sus controles, y las canciones siguientes en lista"></span></div>
           </article>
           <article class="tk-step" data-shot="6">
             <h3>Capturas listas para enseñar.</h3>
@@ -2054,7 +2054,7 @@ if (/[?&]embed=1/.test(location.search)) {
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
     { d: "2026-12-19", app: "tecla", type: "novedad", t: "La portada de lo que suena, en grande",
-      x: "En Música → En cola, la portada ocupa ahora el sitio que merece y tiñe toda la ventana con sus colores. Los controles y las barras de sonido van a su lado, siempre a la vista, las cinco canciones siguientes salen como portadas y el resto, en lista. Con las flechas pasas de una a otra y con ↵ suena la elegida." },
+      x: "En Música → En cola, la portada ocupa ahora el sitio que merece, sobre las dos anteriores, que asoman por debajo: un clic en una y vuelves a esa canción. Los controles y las barras de sonido van a su lado, siempre a la vista. En Ajustes → Música eliges cómo asoman (desordenadas como discos, escalonadas, por arriba o ninguna), si se animan al cambiar de canción y si las siguientes salen en lista o destacadas con su portada." },
     { d: "2026-12-19", app: "rubrica", type: "novedad", t: "Rúbrica firma facturas y cualquier archivo",
       x: "Ya no son solo PDFs: firma las facturas electrónicas (Facturae) por dentro, como las pide FACe, y cualquier otro archivo con la firma aparte, en un .csig. Suelta varios y los firma todos juntos, también desde el menú Servicios del Finder. Y verifica los que te lleguen firmados así, con Rúbrica o con Autofirma." },
     { d: "2026-12-19", app: "rubrica", type: "arreglo", t: "Sellos de tiempo de la ACCV y FreeTSA",
@@ -2675,40 +2675,41 @@ if (/[?&]embed=1/.test(location.search)) {
   }
   function coverRim() { return LIGHT ? "rgba(0,0,0,.14)" : "rgba(255,255,255,.14)"; }
 
-  // Música → En cola: lo que suena en grande con sus controles, las cinco siguientes en portadas y el resto en lista.
+  // Música → En cola: lo que suena en grande sobre las dos anteriores, con sus controles, y las siguientes en lista.
   function queueView(q, P, gx, gw, y, defs) {
-    var n = q.now, ink = LIGHT ? n.ink : n.inkDark, s = "", hh = 196, size = 176, right = gx + gw - 18;
-    s += '<rect x="' + gx + '" y="' + y + '" width="' + gw + '" height="' + hh + '" rx="18" fill="#fff" fill-opacity="' + (LIGHT ? 0.45 : 0.09) + '"/>';
-    s += cover(n, gx + 10, y + 10, size, 14, "cv0", defs);
-    var x = gx + size + 30, mid = y + 136;
+    var n = q.now, s = "", hh = 196, size = 156, right = gx + gw - 18, ox = gx + 30, oy = y + 20;
+    s += '<rect x="' + gx + '" y="' + y + '" width="' + gw + '" height="' + hh + '" rx="18" fill="#fff" fill-opacity="' + (LIGHT ? 0.92 : 0.07) + '"/>';
+    // Las dos anteriores, giradas como discos sueltos, y encima la que suena.
+    q.prev.forEach(function (c, i) {
+      var m = size / 2, d = i ? { x: 12, y: -2, a: 10, k: 0.95, o: 0.1 } : { x: -12, y: 2, a: -11, k: 0.93, o: 0.24 };
+      s += '<g transform="translate(' + (ox + m + d.x) + ',' + (oy + m + d.y) + ') rotate(' + d.a + ') scale(' + d.k + ')">' + cover(c, -m, -m, size, 14, "cp" + i, defs) +
+        '<rect x="' + (-m) + '" y="' + (-m) + '" width="' + size + '" height="' + size + '" rx="14" fill="#000" fill-opacity="' + d.o + '"/></g>';
+    });
+    s += cover(n, ox, oy, size, 14, "cv0", defs);
+    var x = ox + size + 40, mid = y + 136;
     s += '<text x="' + right + '" y="' + (y + 25) + '" font-size="12" text-anchor="middle" fill="' + P.sub + '">✕</text>';
     s += '<text x="' + x + '" y="' + (y + 55) + '" font-size="24" font-weight="700" fill="' + P.ink + '">' + esc(n.t) + '</text>';
     s += '<text x="' + x + '" y="' + (y + 77) + '" font-size="14.5" font-weight="500" fill="' + P.ink + '">' + esc(n.a) + '</text>';
     s += '<text x="' + x + '" y="' + (y + 95) + '" font-size="13" fill="' + P.sub + '">' + esc(n.d) + '</text>';
     s += '<text x="' + x + '" y="' + (y + 116) + '" font-size="10.5" fill="' + P.sub + '">1:24</text><text x="' + right + '" y="' + (y + 116) + '" font-size="10.5" text-anchor="end" fill="' + P.sub + '">−2:18</text>';
     var px = x + 30, pw = right - 34 - px;
-    s += '<rect x="' + px + '" y="' + (y + 110.5) + '" width="' + pw + '" height="3" rx="1.5" fill="' + P.sel + '"/><rect x="' + px + '" y="' + (y + 110.5) + '" width="' + (pw * 0.38) + '" height="3" rx="1.5" fill="' + ink + '"/>';
+    s += '<rect x="' + px + '" y="' + (y + 110.5) + '" width="' + pw + '" height="3" rx="1.5" fill="' + P.sel + '"/><rect x="' + px + '" y="' + (y + 110.5) + '" width="' + (pw * 0.38) + '" height="3" rx="1.5" fill="url(#qpr)"/>';
+    // El violeta y el turquesa de Tecla, como en la barra del reproductor.
+    var grad = function (id, x1, x2) { defs[id] = '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="0" x2="' + x2 + '" y2="0"><stop offset="0" stop-color="#8c6cf5"/><stop offset="1" stop-color="#1fc7a8"/></linearGradient>'; };
+    grad("qpr", px, px + pw * 0.38); grad("qsp", right - 90, right - 2);
     var cy = mid + 12, tri = function (a, d) { return '<path d="M' + a + ' ' + (cy - 6) + ' V' + (cy + 6) + ' L' + (a + d * 9) + ' ' + cy + 'Z"/>'; };
-    s += '<path d="M' + (x + 7) + ' ' + (cy + 6) + ' l-6 -6 a3.5 3.5 0 0 1 6 -4.200 a3.5 3.5 0 0 1 6 4.200 z" fill="' + ink + '"/>' + shuffle(x + 39, cy, P.sub, 0.85);
+    s += '<path d="M' + (x + 7) + ' ' + (cy + 6) + ' l-6 -6 a3.5 3.5 0 0 1 6 -4.200 a3.5 3.5 0 0 1 6 4.200 z" fill="#8c6cf5"/>' + shuffle(x + 39, cy, P.sub, 0.85);
     s += '<g fill="' + P.sub + '">' + tri(x + 72, -1) + tri(x + 81, -1) + tri(x + 141, 1) + tri(x + 150, 1) + '</g>';
-    s += '<circle cx="' + (x + 111) + '" cy="' + cy + '" r="19" fill="' + ink + '"/><g fill="' + (LIGHT ? "#fff" : "#1d1d1f") + '"><rect x="' + (x + 105) + '" y="' + (cy - 7) + '" width="4.5" height="14" rx="1.2"/><rect x="' + (x + 112.5) + '" y="' + (cy - 7) + '" width="4.5" height="14" rx="1.2"/></g>';
+    s += '<circle cx="' + (x + 111) + '" cy="' + cy + '" r="19" fill="' + P.ink + '" fill-opacity=".85"/><g fill="' + (LIGHT ? "#fff" : "#1d1d1f") + '"><rect x="' + (x + 105) + '" y="' + (cy - 7) + '" width="4.5" height="14" rx="1.2"/><rect x="' + (x + 112.5) + '" y="' + (cy - 7) + '" width="4.5" height="14" rx="1.2"/></g>';
     s += '<path d="M' + (x + 176) + ' ' + (cy + 0.5) + ' v-1 a3.500 3.500 0 0 1 3.500 -3.500 h9.500 m-2.800 -2.800 l2.800 2.800 l-2.800 2.800 M' + (x + 191) + ' ' + (cy - 0.5) + ' v1 a3.500 3.500 0 0 1 -3.500 3.500 h-9.500 m2.800 -2.800 l-2.800 2.800 l2.800 2.800" fill="none" stroke="' + P.sub + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
     [26, 31, 28, 22, 25, 18, 21, 15, 19, 23, 16, 12, 15, 10, 13, 8, 10, 6].forEach(function (h, i) {
-      s += '<rect x="' + (right - 90 + i * 5) + '" y="' + (cy + 15 - h) + '" width="3" height="' + h + '" rx="1.5" fill="' + ink + '"/>';
+      s += '<rect x="' + (right - 90 + i * 5) + '" y="' + (cy + 15 - h) + '" width="3" height="' + h + '" rx="1.5" fill="url(#qsp)"/>';
     });
     y += hh + 22;
     s += '<text x="' + (gx + 10) + '" y="' + y + '" font-size="10.5" font-weight="600" letter-spacing=".8" fill="' + P.sub + '">' + esc(q.title.toUpperCase()) + '</text>';
     y += 10;
-    var cw = gw / 5, cs = Math.round(cw - 18);
-    q.next.slice(0, 5).forEach(function (c, i) {
-      var cx = gx + i * cw + 9;
-      s += cover(c, cx, y + 4, cs, 10, "cv" + (i + 1), defs);
-      s += '<text x="' + cx + '" y="' + (y + cs + 22) + '" font-size="12" font-weight="600" fill="' + P.ink + '">' + esc(clip(c.t, cs + 4, 12)) + '</text>';
-      s += '<text x="' + cx + '" y="' + (y + cs + 37) + '" font-size="11" fill="' + P.sub + '">' + esc(clip(c.a, cs + 4, 11)) + '</text>';
-    });
-    y += cs + 46;
-    q.next.slice(5).forEach(function (c, i) {
-      s += cover(c, gx + 10, y + 7, 24, 5, "cv" + (i + 6), defs);
+    q.next.forEach(function (c, i) {
+      s += cover(c, gx + 10, y + 7, 24, 5, "cv" + (i + 1), defs);
       s += '<text x="' + (gx + 45) + '" y="' + (y + 24) + '" font-size="14" font-weight="500" fill="' + P.ink + '">' + esc(c.t) + '<tspan dx="10" font-size="13" font-weight="400" fill="' + P.sub + '">' + esc(c.a + " · " + c.d) + '</tspan></text>';
       s += '<text x="' + (gx + gw - 12) + '" y="' + (y + 24) + '" font-size="12" text-anchor="end" fill="' + P.sub + '">' + c.k + '</text>';
       y += 38;
@@ -2722,12 +2723,6 @@ if (/[?&]embed=1/.test(location.search)) {
     if (spec.glass) P.panelO = LIGHT ? 0.7 : 0.62;
     var item = pickItem(spec);
     s += '<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="24" fill="' + P.panel + '" fill-opacity="' + P.panelO + '" stroke="' + P.rim + '"/>';
-    // Música, En cola: la portada de lo que suena tiñe la ventana, más fuerte arriba.
-    if (spec.queue) {
-      defs.qt1 = '<radialGradient id="qt1" cx=".12" cy=".05" r=".95"><stop offset="0" stop-color="' + spec.queue.now.c1 + '" stop-opacity="' + (LIGHT ? 0.5 : 0.34) + '"/><stop offset="1" stop-color="' + spec.queue.now.c1 + '" stop-opacity=".05"/></radialGradient>';
-      defs.qt2 = '<radialGradient id="qt2" cx=".95" cy=".3" r=".8"><stop offset="0" stop-color="' + spec.queue.now.c2 + '" stop-opacity="' + (LIGHT ? 0.34 : 0.3) + '"/><stop offset="1" stop-color="' + spec.queue.now.c2 + '" stop-opacity="0"/></radialGradient>';
-      ["qt1", "qt2"].forEach(function (g) { s += '<rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="23.5" fill="url(#' + g + ')"/>'; });
-    }
     // Cabecera: el icono del resultado que abrirá ↵ (o la lupa), el texto y los botones.
     if (spec.query && item) s += ticon(item, 22, 22, 30, defs);
     else s += hsym("search", 37, 38, P.ter);
@@ -2762,7 +2757,7 @@ if (/[?&]embed=1/.test(location.search)) {
         s += '<text x="' + (10 + sbw / 2) + '" y="' + (ty + 47) + '" font-size="11" font-weight="600" text-anchor="middle" fill="' + c + '">' + esc(t[0]) + '</text>';
         ty += th;
       });
-      gx = 10 + sbw + 6; gw = W - gx - 10; y += 6;
+      gx = 10 + sbw + 6; gw = W - gx - 10; y += 8;
     }
     if (spec.queue) s += queueView(spec.queue, P, gx, gw, y, defs);
     (spec.sections || []).forEach(function (sec, si) {
@@ -2878,20 +2873,22 @@ if (/[?&]embed=1/.test(location.search)) {
       { c: "#0b5cff", g: "Z", t: "Zoom", s: "Tu sala personal", k: "Videollamada" },
       { c: "#7350f2", g: "W", t: "Whereby", s: "Tu sala personal", k: "Videollamada" },
       { c: "#5059c9", g: "T", t: "Microsoft Teams", s: "Tu sala personal", k: "Videollamada" }] }] },
-    // En cola: la portada de lo que suena tiñe la ventana. Portadas dibujadas, no las de los discos.
+    // En cola, como sale de serie. Portadas dibujadas, no las de los discos.
     musica: { category: "Música", action: "Pausar", h: 660,
       chips: ["Todo", "Música", "Apps", "Comandos", "Carpetas", "Marcadores", "Enlaces", "Ajustes", "Portapapeles", "Emojis"],
       tabs: [["En cola", "queue"], ["Favoritos", "heart"], ["Recientes", "clock"], ["Álbumes", "albums"], ["Artistas", "mic"], ["Listas", "lists"]], tab: 0,
       queue: { title: "A continuación · 4.812 canciones",
-        now: { t: "Ciudad Desierta", a: "La Caja de Pandora", d: "A nuestra vida otro sentido", c1: "#f8cf5a", c2: "#e0752d", art: "city", ink: "#8a4312", inkDark: "#f3c795" },
-        next: [
-          { t: "Mediterráneo", a: "Joan Manuel Serrat", d: "Mediterráneo", c1: "#7fdcec", c2: "#0077b6", art: "sea" },
-          { t: "Me gustas tú", a: "Manu Chao", d: "Próxima estación: Esperanza", c1: "#f0503c", c2: "#f9b34f", art: "rings" },
-          { t: "Walk of Life", a: "Dire Straits", d: "Brothers in Arms", c1: "#a9d6ee", c2: "#3f83ad", art: "peaks" },
-          { t: "Echo de menos", a: "Kiko Veneno", d: "Esencial", c1: "#3f8f5a", c2: "#1f4d36" },
+        now: { t: "Ciudad Desierta", a: "La Caja de Pandora", d: "A nuestra vida otro sentido", c1: "#f8cf5a", c2: "#e0752d", art: "city" },
+        prev: [
           { t: "Contamíname", a: "Pedro Guerra", d: "Golosinas", c1: "#8f6cf0", c2: "#4a2fb0", art: "dots" },
+          { t: "Walk of Life", a: "Dire Straits", d: "Brothers in Arms", c1: "#a9d6ee", c2: "#3f83ad", art: "peaks" }],
+        next: [
+          { t: "Mediterráneo", a: "Joan Manuel Serrat", d: "Mediterráneo", c1: "#7fdcec", c2: "#0077b6", art: "sea", k: "5:15" },
+          { t: "Me gustas tú", a: "Manu Chao", d: "Próxima estación: Esperanza", c1: "#f0503c", c2: "#f9b34f", art: "rings", k: "4:00" },
+          { t: "Echo de menos", a: "Kiko Veneno", d: "Esencial", c1: "#3f8f5a", c2: "#1f4d36", k: "3:40" },
           { t: "19 días y 500 noches", a: "Joaquín Sabina", d: "19 días y 500 noches", c1: "#2b2d52", c2: "#b0344a", art: "night", k: "4:33" },
-          { t: "Here Comes the Sun", a: "The Beatles", d: "Abbey Road", c1: "#f2a73b", c2: "#fbe3a1", art: "rings", k: "3:05" }] } },
+          { t: "Here Comes the Sun", a: "The Beatles", d: "Abbey Road", c1: "#f2a73b", c2: "#fbe3a1", art: "rings", k: "3:05" },
+          { t: "Entre dos aguas", a: "Paco de Lucía", d: "Fuente y caudal", c1: "#d98a4e", c2: "#7a2f1c", art: "sea", k: "5:59" }] } },
     divisas: { h: 330, query: "100 usd en eur", action: "Copiar", sections: [
       { title: "Conversión", rows: [{ c: "#34c759", g: "€", t: "89,57 €", s: "100 USD · 1 USD = 0,8957 EUR (BCE)", k: "Copiar con ↵" }] },
       { title: "Buscar en la web", rows: [{ c: "#0a84ff", g: "⌕", gs: 12, t: "Buscar «100 usd en eur»", s: "DuckDuckGo", k: "Web" }] }] },
