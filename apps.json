@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T21:13:22+00:00",
+ "generated": "2026-12-20T23:39:18+00:00",
  "apps": [
   {
    "id": "tecla",
@@ -209,27 +209,27 @@
    "built": 1797682728
   },
   {
-   "id": "despegue",
-   "name": "Despegue",
-   "kind": "Instalar y actualizar las apps",
-   "desc": "Todas las herramientas en una ventana: ve cuáles tienes desactualizadas y actualízalas o instálalas con un clic, o con el comando despegue.",
+   "id": "iman",
+   "name": "Imán",
+   "kind": "Buscador de torrents",
+   "desc": "Busca torrents en varias fuentes a la vez, junta los repetidos, aparta los sospechosos, pone delante la mejor versión y se la pasa a Transmission.",
    "version": "0.1",
-   "date": "2026-12-19",
-   "zip": "Despegue.zip",
-   "zipSize": 673733,
-   "zipSha256": "9eb0fb73fa563a3bb8910baf30c1247c7891ca1e3e3ccf4e08eba5648dedb3df",
-   "icon": "icons/despegue.png",
-   "accent": "#9ad13c",
-   "accentLight": "#5f9a22",
+   "date": "2026-12-21",
+   "zip": "Iman.zip",
+   "zipSize": 1659335,
+   "zipSha256": "1029df0c2cce47807fda2bc38dc7847a377893fc75cf3d25666a8671cb736d19",
+   "icon": "icons/iman.png",
+   "accent": "#ff7a78",
+   "accentLight": "#cf2f3b",
    "github": null,
-   "page": "https://heliceapp.github.io/gooveris-tools/#despegue",
-   "bundleId": "com.vtellez.despegue",
-   "appName": "Despegue.app",
-   "exe": "Despegue",
+   "page": "https://heliceapp.github.io/gooveris-tools/#iman",
+   "bundleId": "com.vtellez.iman",
+   "appName": "Iman.app",
+   "exe": "Iman",
    "build": "1",
-   "minOS": "14.0",
-   "exeSha256": "d93ae838faff218a7b3bb5bed06d0b7c2b63e1f32388be6cfcf406c68ea2e2f6",
-   "built": 1797686808
+   "minOS": "15.0",
+   "exeSha256": "de0322c4ae40a01ea797eb4155266c610401f22906e34fbc7dacb4ebc1764788",
+   "built": 1797809912
   },
   {
    "id": "fondo",
@@ -253,6 +253,29 @@
    "minOS": "15.0",
    "exeSha256": "29e43f6df2ef885cc59f902c37f00960e855f5ec67677147d7f535bb164ab746",
    "built": 1797714251
+  },
+  {
+   "id": "despegue",
+   "name": "Despegue",
+   "kind": "Instalar y actualizar las apps",
+   "desc": "Todas las herramientas en una ventana: ve cuáles tienes desactualizadas y actualízalas o instálalas con un clic, o con el comando despegue.",
+   "version": "0.1",
+   "date": "2026-12-19",
+   "zip": "Despegue.zip",
+   "zipSize": 673733,
+   "zipSha256": "9eb0fb73fa563a3bb8910baf30c1247c7891ca1e3e3ccf4e08eba5648dedb3df",
+   "icon": "icons/despegue.png",
+   "accent": "#9ad13c",
+   "accentLight": "#5f9a22",
+   "github": null,
+   "page": "https://heliceapp.github.io/gooveris-tools/#despegue",
+   "bundleId": "com.vtellez.despegue",
+   "appName": "Despegue.app",
+   "exe": "Despegue",
+   "build": "1",
+   "minOS": "14.0",
+   "exeSha256": "d93ae838faff218a7b3bb5bed06d0b7c2b63e1f32388be6cfcf406c68ea2e2f6",
+   "built": 1797686808
   }
  ]
 }
