@@ -610,7 +610,9 @@ html.embed .p-hero { padding-top: 48px; }
 .tk-demo .chips { display: flex; gap: 7px; padding: 4px 18px 10px; overflow: hidden; mask-image: linear-gradient(90deg, #000 80%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); }
 .tk-demo .chips span { flex: none; font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--muted); }
 .tk-demo .chips span.on { background: var(--fg); color: var(--bg); }
-.tk-demo .res { height: 368px; overflow: hidden; padding: 2px 10px 8px; position: relative; }
+.tk-demo .res { height: 410px; overflow: hidden; padding: 2px 10px 54px; position: relative;
+  /* La lista pasa por debajo del pie y se apaga, como en Tecla */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 76px), rgba(0,0,0,.1)); mask-image: linear-gradient(#000 calc(100% - 76px), rgba(0,0,0,.1)); }
 .tk-demo .sec { font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px 6px; }
 .tk-demo .icons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
 .tk-demo .dc { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 4px 9px; border-radius: 15px; cursor: pointer; min-width: 0; }
@@ -626,9 +628,15 @@ html.embed .p-hero { padding-top: 48px; }
   box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3); }
 .tk-ic.lg { width: 50px; height: 50px; border-radius: 12px; font-size: 21px; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3), 0 2px 4px rgba(0,0,0,.2); }
 .tk-ic.folder { background: #5ab0f6; border-radius: 4px 4px 6px 6px; }
-.tk-demo .foot2 { display: flex; align-items: center; gap: 14px; padding: 11px 22px 13px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
-.tk-demo .foot2 .cur { color: var(--fg); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
-.tk-demo .foot2 b { color: var(--fg); font-weight: 600; }
+.tk-demo .foot2 { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); pointer-events: none; }
+.tk-demo .foot2 > span { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
+  background: color-mix(in srgb, var(--fg) 9%, transparent); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--fg) 13%, transparent), 0 3px 10px rgba(0,0,0,.14); }
+.tk-demo .foot2 .cur { display: block; line-height: 32px; color: var(--fg); font-weight: 500; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 55%; }
+.tk-demo .foot2 .cur:empty { visibility: hidden; }
+.tk-demo .foot2 .act { color: var(--fg); font-weight: 500; }
+.tk-demo .foot2 kbd { font: 500 11px/19px inherit; font-family: inherit; min-width: 19px; padding: 0 4px; text-align: center; border-radius: 5px; background: none; color: var(--muted);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent); }
+.tk-demo .foot2 .hk i { width: 1px; height: 14px; margin: 0 5px; background: color-mix(in srgb, var(--fg) 15%, transparent); }
 .tk-demo .toast { position: absolute; left: 50%; bottom: 62px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 13.5px; font-weight: 500;
   padding: 9px 16px; border-radius: 999px; transition: opacity .2s, transform .25s cubic-bezier(.2,.7,.2,1); white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
 .tk-demo .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -783,7 +791,7 @@ html.embed .tk-hero { padding-top: 40px; }
   .tk .tk-w { padding-inline: 20px; }
   .tk-desk { width: 100%; border-radius: 0; }
   .tk-menubar .mb-l span:nth-child(n+4) { display: none; }
-  .tk-demo .res { height: 330px; }
+  .tk-demo .res { height: 372px; }
   .tk-demo .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tk-demo .icons .dc:nth-child(n+5) { display: none; }
   .tk-demo .dr .s { display: none; }
@@ -880,10 +888,10 @@ if (/[?&]embed=1/.test(location.search)) {
     <div class="lz-scroll">
     <div class="lz-body" id="lz-body">
       <div class="apps" id="apps">
-        <article class="app" data-name="tecla" data-date="2026-12-21" data-cats="dia" data-search="tecla lanzador cristal categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
+        <article class="app" data-name="tecla" data-date="2026-12-22" data-cats="dia" data-search="tecla lanzador cristal categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
           <a class="app-open" href="#tecla"><span class="appicon" data-mock="icon-tecla"></span><div class="app-txt"><h2 class="app-name">Tecla</h2><span class="app-kind">Lanzador y productividad</span></div></a>
           <a class="app-dl" href="Tecla.zip" download aria-label="Descargar Tecla" title="Descargar Tecla"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <div class="app-more" hidden><span class="ver">v0.2</span><p class="app-desc">Todo el Mac a una tecla: apps, archivos, calculadora, divisas, eventos, videollamadas, IA, música, portapapeles y capturas, en español.</p><p class="app-date">Última actualización: 21 dic. 2026</p></div>
+          <div class="app-more" hidden><span class="ver">v0.2</span><p class="app-desc">Todo el Mac a una tecla: apps, archivos, calculadora, divisas, eventos, videollamadas, IA, música, portapapeles y capturas, en español.</p><p class="app-date">Última actualización: 22 dic. 2026</p></div>
         </article>
         <article class="app" data-name="foco" data-date="2026-12-19" data-cats="reu av" data-search="foco plato rcam grabar grabacion camara pantalla directo youtube streaming escenas resumen subtitulos" style="--accent: var(--foco)">
           <a class="app-open" href="#foco"><span class="appicon" data-mock="icon-foco"></span><div class="app-txt"><h2 class="app-name">Foco</h2><span class="app-kind">Grabación de pantalla y directo</span></div></a>
@@ -1507,7 +1515,7 @@ if (/[?&]embed=1/.test(location.search)) {
           </div>
           <div class="chips" aria-hidden="true"><span class="on">Todo</span><span>Apps</span><span>Comandos</span><span>Carpetas</span><span>Marcadores</span><span>Enlaces</span><span>Música</span><span>Portapapeles</span><span>Emojis</span></div>
           <div class="res" aria-live="polite"></div>
-          <div class="foot2"><span class="cur"></span><span class="hk"><b>↵</b> <span class="act">Abrir</span></span><span class="hk"><b>⌘K</b> Acciones</span></div>
+          <div class="foot2"><span class="cur"></span><span class="hk"><span class="act">Abrir</span> <kbd>↵</kbd><i></i>Acciones <kbd>⌘</kbd><kbd>K</kbd></span></div>
           <div class="toast" role="status"></div>
         </div>
       </div>
@@ -2228,7 +2236,7 @@ if (/[?&]embed=1/.test(location.search)) {
 
 <footer class="foot">
   <div class="wrap wide">
-    <span class="mono-label">Actualizado el 21 dic. 2026</span>
+    <span class="mono-label">Actualizado el 22 dic. 2026</span>
     <span class="mono-label">Hecho en Swift para macOS</span>
   </div>
 </footer>
@@ -2294,6 +2302,12 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-22", app: "tecla", type: "mejora", t: "Un pie más limpio y las acciones a mano",
+      x: "El pie de Tecla ya no es una franja: son dos cápsulas que flotan sobre la lista, que se ve pasar por debajo y se apaga. A la izquierda, dónde estás; a la derecha, la acción principal y «Acciones ⌘K». El menú de acciones sale de ese botón, se filtra escribiendo, agrupa las acciones y deja las que borran al final, en rojo. En Colores, los formatos se copian desde «Copiar como…» (⇧⌘C)." },
+    { d: "2026-12-22", app: "tecla", type: "novedad", t: "Todos los permisos en un sitio",
+      x: "Ajustes → Permisos lista lo que macOS tiene que dejar hacer a Tecla (Accesibilidad, acceso total al disco, grabación de pantalla, Bluetooth, localización…), para qué lo usa y si ya lo tiene, con un botón para darlo. Si macOS no saca su aviso, abre el apartado de Ajustes del Sistema donde se activa." },
+    { d: "2026-12-22", app: "tecla", type: "arreglo", t: "Sin pedir la contraseña del llavero en cada actualización",
+      x: "Tecla se firma ahora como app de Gooveris y deja de pedir la contraseña del llavero (y de perder los permisos) cada vez que se actualiza. Por ese cambio, esta vez macOS la ve como una app nueva: da los permisos una vez desde Ajustes → Permisos; tus ajustes y datos se pasan solos. Tampoco se queda colgada al abrirla." },
     { d: "2026-12-21", app: "tecla", type: "novedad", t: "Test de velocidad y de conexión",
       x: "Escribe «velocidad»: Tecla comprueba la red, el router, el DNS e Internet, y mide en directo el ping, la bajada y la subida, con dos relojes y su gráfica. También mide el ping con la línea a tope, que avisa si las videollamadas irán a tirones, y te dice para qué te da: voz, vídeo, streaming en 4K o juegos. ⌘⇧C copia el resultado." },
     { d: "2026-12-21", app: "tecla", type: "novedad", t: "Wi‑Fi sin abrir el menú",
@@ -3086,17 +3100,33 @@ if (/[?&]embed=1/.test(location.search)) {
       });
       y += 4;
     });
-    // Pie: una línea tenue, lo elegido a la izquierda y las teclas a la derecha.
-    s += '<line x1="0" y1="' + (H - 40.5) + '" x2="' + W + '" y2="' + (H - 40.5) + '" stroke="' + P.line + '"/>';
-    var fy = H - 16;
-    if (item) {
-      s += '<text x="24" y="' + fy + '" font-size="12" font-weight="500" fill="' + P.ink + '">' + esc(item.t) + (item.k && item.k.indexOf("↵") < 0 ? '<tspan font-weight="400" fill="' + P.sub + '"> · ' + esc(item.k) + '</tspan>' : '') + '</text>';
+    // Pie: dos cápsulas que flotan sobre la lista, que se apaga por debajo (como en Tecla).
+    defs.ftfade = '<linearGradient id="ftfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P.panel + '" stop-opacity="0"/><stop offset=".55" stop-color="' + P.panel + '" stop-opacity=".75"/><stop offset="1" stop-color="' + P.panel + '" stop-opacity=".93"/></linearGradient>';
+    s += '<rect x="0" y="' + (H - 78) + '" width="' + W + '" height="78" fill="url(#ftfade)"/>';
+    var capFill = LIGHT ? "rgba(255,255,255,.86)" : "rgba(255,255,255,.10)", ph = 32, py = H - 12 - ph, fy = py + 21;
+    function capsule(x, wd) { return '<rect x="' + x + '" y="' + py + '" width="' + wd + '" height="' + ph + '" rx="16" fill="' + capFill + '" stroke="' + P.rim + '" stroke-width=".5"/>'; }
+    function keys(x, list) {   // teclas sueltas, con filo; devuelve el ancho
+      var out = "", cx = x;
+      list.forEach(function (k) {
+        var kw = Math.max(19, w(k, 11) + 8);
+        out += '<rect x="' + cx + '" y="' + (py + 6.5) + '" width="' + kw + '" height="19" rx="5" fill="none" stroke="' + P.ter + '"/>' +
+          '<text x="' + (cx + kw / 2) + '" y="' + (py + 20) + '" font-size="11" font-weight="500" text-anchor="middle" fill="' + P.sub + '">' + esc(k) + '</text>';
+        cx += kw + 3;
+      });
+      return { svg: out, w: cx - x - 3 };
     }
-    var hints = [["↵", spec.action || "Abrir"], ["⌘K", "Acciones"], ["⇥", "Categoría"]], rx = W - 22;
-    hints.reverse().forEach(function (h) {
-      s += '<text x="' + rx + '" y="' + fy + '" font-size="11.5" text-anchor="end" fill="' + P.sub + '"><tspan font-weight="700" fill="' + P.ink + '">' + h[0] + '</tspan> ' + esc(h[1]) + '</text>';
-      rx -= w(h[0] + " " + h[1], 11.5) + 12;
-    });
+    if (item) {
+      var lt = clip(item.t, 300, 12.5), lw = w(lt, 12.5) + 26;
+      s += capsule(12, lw) + '<text x="25" y="' + fy + '" font-size="12.5" font-weight="500" fill="' + P.ink + '">' + esc(lt) + '</text>';
+    }
+    var a1 = spec.action || "Abrir", k1 = keys(0, ["↵"]), k2 = keys(0, ["⌘", "K"]);
+    var rw = 13 + w(a1, 12.5) + 7 + k1.w + 21 + w("Acciones", 12.5) + 7 + k2.w + 13, rx0 = W - 12 - rw, cx = rx0 + 13;
+    s += capsule(rx0, rw);
+    s += '<text x="' + cx + '" y="' + fy + '" font-size="12.5" font-weight="500" fill="' + P.ink + '">' + esc(a1) + '</text>';
+    cx += w(a1, 12.5) + 7; s += keys(cx, ["↵"]).svg; cx += k1.w + 10;
+    s += '<line x1="' + cx + '" y1="' + (py + 9) + '" x2="' + cx + '" y2="' + (py + 23) + '" stroke="' + P.line + '"/>'; cx += 11;
+    s += '<text x="' + cx + '" y="' + fy + '" font-size="12.5" fill="' + P.sub + '">Acciones</text>';
+    cx += w("Acciones", 12.5) + 7; s += keys(cx, ["⌘", "K"]).svg;
     var d = Object.keys(defs).map(function (k) { return defs[k]; }).join("");
     return svg(W, H, keep('<defs>' + d + '</defs>' + s));
   }
