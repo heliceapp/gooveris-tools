@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T23:58:02+00:00",
+ "generated": "2026-12-21T12:24:11+00:00",
  "apps": [
   {
    "id": "tecla",
@@ -7,10 +7,10 @@
    "kind": "Lanzador y productividad",
    "desc": "Todo el Mac a una tecla: apps, archivos, calculadora, divisas, eventos, videollamadas, IA, música, portapapeles y capturas, en español.",
    "version": "0.2",
-   "date": "2026-12-19",
+   "date": "2026-12-21",
    "zip": "Tecla.zip",
-   "zipSize": 12340357,
-   "zipSha256": "6b67eaf552bed71c09dfad583ae7daad2011944f736d0c604d7d40fb29cdd85c",
+   "zipSize": 12338331,
+   "zipSha256": "153c66dfe600132de2347b1191bdd578c1a09c3c0feedb163385ee6ea030d2ce",
    "icon": "icons/tecla.png",
    "accent": "#9d84f7",
    "accentLight": "#6a45e6",
@@ -21,8 +21,8 @@
    "exe": "Tecla",
    "build": "1",
    "minOS": "15.0",
-   "exeSha256": "63bbb814f718e2bc7afa4536699237bdb81451276e79f14a0d44f9a6e619cc25",
-   "built": 1797710753
+   "exeSha256": "b7b8fc8f229cc0efd3b10b80176f8e726e2f032aea5087e7d28089ad2adb17ad",
+   "built": 1797855130
   },
   {
    "id": "foco",
