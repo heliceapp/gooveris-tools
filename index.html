@@ -629,8 +629,8 @@ html.embed .p-hero { padding-top: 48px; }
 .tk-ic.lg { width: 50px; height: 50px; border-radius: 12px; font-size: 21px; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3), 0 2px 4px rgba(0,0,0,.2); }
 .tk-ic.folder { background: #5ab0f6; border-radius: 4px 4px 6px 6px; }
 .tk-demo .foot2 { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); pointer-events: none; }
-.tk-demo .foot2 > span { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
-  background: color-mix(in srgb, var(--fg) 9%, transparent); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--fg) 13%, transparent), 0 3px 10px rgba(0,0,0,.14); }
+.tk-demo .foot2 > span { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 11px; white-space: nowrap;
+  background: color-mix(in srgb, color-mix(in srgb, var(--fg) 9%, var(--bg)) 96%, transparent); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--fg) 13%, transparent), 0 3px 10px rgba(0,0,0,.14); }
 .tk-demo .foot2 .cur { display: block; line-height: 32px; color: var(--fg); font-weight: 500; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 55%; }
 .tk-demo .foot2 .cur:empty { visibility: hidden; }
 .tk-demo .foot2 .act { color: var(--fg); font-weight: 500; }
@@ -2306,8 +2306,8 @@ if (/[?&]embed=1/.test(location.search)) {
       x: "El pie de Tecla ya no es una franja: son dos cápsulas que flotan sobre la lista, que se ve pasar por debajo y se apaga. A la izquierda, dónde estás; a la derecha, la acción principal y «Acciones ⌘K». El menú de acciones sale de ese botón, se filtra escribiendo, agrupa las acciones y deja las que borran al final, en rojo. En Colores, los formatos se copian desde «Copiar como…» (⇧⌘C)." },
     { d: "2026-12-22", app: "tecla", type: "novedad", t: "Todos los permisos en un sitio",
       x: "Ajustes → Permisos lista lo que macOS tiene que dejar hacer a Tecla (Accesibilidad, acceso total al disco, grabación de pantalla, Bluetooth, localización…), para qué lo usa y si ya lo tiene, con un botón para darlo. Si macOS no saca su aviso, abre el apartado de Ajustes del Sistema donde se activa." },
-    { d: "2026-12-22", app: "tecla", type: "arreglo", t: "Sin pedir la contraseña del llavero en cada actualización",
-      x: "Tecla se firma ahora como app de Gooveris y deja de pedir la contraseña del llavero (y de perder los permisos) cada vez que se actualiza. Por ese cambio, esta vez macOS la ve como una app nueva: da los permisos una vez desde Ajustes → Permisos; tus ajustes y datos se pasan solos. Tampoco se queda colgada al abrirla." },
+    { d: "2026-12-22", app: "tecla", type: "arreglo", t: "Menos avisos del llavero y permisos que no se pierden",
+      x: "Tecla se firma ahora como app de Gooveris y deja de perder los permisos cada vez que se actualiza. Los códigos 2FA se leen del llavero solo cuando los usas, así que tras actualizar ya no pide la contraseña al abrirla. Por el cambio de firma, esta vez macOS la ve como una app nueva: da los permisos una vez desde Ajustes → Permisos; tus ajustes y datos se pasan solos. Tampoco se queda colgada al abrirla." },
     { d: "2026-12-21", app: "tecla", type: "novedad", t: "Test de velocidad y de conexión",
       x: "Escribe «velocidad»: Tecla comprueba la red, el router, el DNS e Internet, y mide en directo el ping, la bajada y la subida, con dos relojes y su gráfica. También mide el ping con la línea a tope, que avisa si las videollamadas irán a tirones, y te dice para qué te da: voz, vídeo, streaming en 4K o juegos. ⌘⇧C copia el resultado." },
     { d: "2026-12-21", app: "tecla", type: "novedad", t: "Wi‑Fi sin abrir el menú",
@@ -3103,8 +3103,8 @@ if (/[?&]embed=1/.test(location.search)) {
     // Pie: dos cápsulas que flotan sobre la lista, que se apaga por debajo (como en Tecla).
     defs.ftfade = '<linearGradient id="ftfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P.panel + '" stop-opacity="0"/><stop offset=".55" stop-color="' + P.panel + '" stop-opacity=".75"/><stop offset="1" stop-color="' + P.panel + '" stop-opacity=".93"/></linearGradient>';
     s += '<rect x="0" y="' + (H - 78) + '" width="' + W + '" height="78" fill="url(#ftfade)"/>';
-    var capFill = LIGHT ? "rgba(255,255,255,.86)" : "rgba(255,255,255,.10)", ph = 32, py = H - 12 - ph, fy = py + 21;
-    function capsule(x, wd) { return '<rect x="' + x + '" y="' + py + '" width="' + wd + '" height="' + ph + '" rx="16" fill="' + capFill + '" stroke="' + P.rim + '" stroke-width=".5"/>'; }
+    var capFill = LIGHT ? "rgba(255,255,255,.96)" : "rgba(51,51,51,.96)", ph = 32, py = H - 12 - ph, fy = py + 21;
+    function capsule(x, wd) { return '<rect x="' + x + '" y="' + py + '" width="' + wd + '" height="' + ph + '" rx="11" fill="' + capFill + '" stroke="' + P.rim + '" stroke-width=".5"/>'; }
     function keys(x, list) {   // teclas sueltas, con filo; devuelve el ancho
       var out = "", cx = x;
       list.forEach(function (k) {
