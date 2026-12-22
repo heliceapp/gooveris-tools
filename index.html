@@ -2348,6 +2348,10 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-22", app: "tecla", type: "arreglo", t: "El menú de la barra, con borde en modo oscuro",
+      x: "En oscuro, el menú del icono se confundía con las ventanas que tenía detrás. Ahora lleva un borde fino más claro que lo separa del fondo, también en pantallas sin Retina." },
+    { d: "2026-12-22", app: "tecla", type: "mejora", t: "«Toda la música» se abre en la cola",
+      x: "Al lanzar «Toda la música», desde el buscador o con su atajo de teclado, Tecla se abre en Música → En cola, con la canción que empieza a sonar y las que vienen después." },
     { d: "2026-12-22", app: "tecla", type: "novedad", t: "De islas a unificada, con un clic",
       x: "A la derecha de la búsqueda hay un icono que cambia de ventana: de piezas sueltas a una sola, y al revés. Lo que tengas escrito se queda y sigues escribiendo. Es el mismo ajuste que en Ajustes → Apariencia, así que Tecla lo recuerda." },
     { d: "2026-12-22", app: "tecla", type: "mejora", t: "Mejor configurada desde el principio",
