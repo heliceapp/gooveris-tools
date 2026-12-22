@@ -2348,6 +2348,10 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-22", app: "tecla", type: "mejora", t: "Tus favoritos, los primeros y con estrella",
+      x: "Marca una app, un comando, un enlace o un marcador con ⇧⌘F y va delante en la fila de iconos al abrir Tecla, en el orden en que los marques; lo que más usas rellena el resto. También va el primero en su categoría. Una estrella en el icono los distingue, y si marcas más de siete, los demás quedan en la lista de debajo." },
+    { d: "2026-12-22", app: "tecla", type: "arreglo", t: "Los avisos del Dock ya no parpadean",
+      x: "En el menú de la barra, los iconos de las apps con avisos temblaban al pasar el ratón por su borde. Ahora se quedan quietos." },
     { d: "2026-12-22", app: "tecla", type: "mejora", t: "El mismo menú en el reproductor, y más corto",
       x: "El botón derecho en lo que suena abre el menú de acciones de siempre, junto al reproductor, también con Spotify y Música. Tiene menos opciones: un solo «Editar información…» y un solo «Buscar portada…», donde eliges entre las de Apple, Deezer y Google, pegas una imagen o la pones en todo el disco o la carpeta. Un clic fuera de cualquier menú de acciones lo cierra." },
     { d: "2026-12-22", app: "tecla", type: "arreglo", t: "Marcadores sin repetir",
