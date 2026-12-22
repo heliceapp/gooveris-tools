@@ -245,8 +245,8 @@ a:hover .arrow.down { transform: translateY(2px); }
 
 /* ------- Inicio: el buscador de Tecla con todas las apps ------- */
 .lz-view {
-  --lz-panel: light-dark(rgba(248,248,251,.8), rgba(28,28,32,.78)); --lz-chip: light-dark(#fff, rgba(255,255,255,.1)); --lz-menu: light-dark(#fff, #2a2a30);
-  --lz-sel: light-dark(rgba(106,69,230,.17), rgba(157,132,247,.32)); --lz-hov: color-mix(in srgb, var(--fg) 6%, transparent); --lz-sub: color-mix(in srgb, var(--fg) 68%, transparent);
+  --lz-panel: light-dark(rgba(238,240,246,.66), rgba(44,46,60,.7)); --lz-rim: light-dark(rgba(255,255,255,.85), rgba(255,255,255,.18)); --lz-chip: light-dark(#fff, rgba(255,255,255,.1)); --lz-menu: light-dark(#fbfbfd, #363845);
+  --lz-sel: light-dark(#fff, rgba(255,255,255,.17)); --lz-hov: color-mix(in srgb, var(--fg) 6%, transparent); --lz-sub: color-mix(in srgb, var(--fg) 68%, transparent);
   display: flex; align-items: center; justify-content: center; min-height: calc(100svh - 57px); padding: 40px 24px;
   background:
     radial-gradient(46% 60% at 12% 20%, light-dark(#b9a8f5, #4a35a0), transparent 72%), radial-gradient(44% 56% at 88% 16%, light-dark(#9fdccd, #0f6b5b), transparent 72%),
@@ -256,87 +256,107 @@ a:hover .arrow.down { transform: translateY(2px); }
 .lz [hidden] { display: none !important; }
 /* Sin el anillo de foco de la web: lo marcado se ve por el fondo, como en Tecla. */
 .lz :focus-visible { outline: 0; }
-.lz .app-open:focus-visible, .lz .lz-row:focus-visible, .lz .lz-foot :focus-visible, .lz .lz-x:focus-visible, .lz .lz-none button:focus-visible { background: var(--lz-sel); }
+.lz .app-open:focus-visible, .lz .lz-row:focus-visible, .lz .lz-x:focus-visible, .lz .lz-none button:focus-visible { background: var(--lz-sel); }
 .lz button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.lz { position: relative; width: min(900px, 100%); border-radius: 26px; background: var(--lz-panel); -webkit-backdrop-filter: blur(40px) saturate(170%); backdrop-filter: blur(40px) saturate(170%);
-  border: .5px solid var(--line-2); box-shadow: 0 34px 80px -20px rgba(10,10,40,.45), 0 4px 14px rgba(10,10,40,.12); }
-.lz-bar { display: flex; align-items: center; gap: 14px; height: 78px; padding: 0 24px; }
+/* En islas, como Tecla: la búsqueda, los filtros y las apps, cada uno en su cristal. */
+.lz { position: relative; width: min(900px, 100%); }
+.lz-bar, .lz-chips, .lz-pane { background: var(--lz-panel); -webkit-backdrop-filter: blur(34px) saturate(170%); backdrop-filter: blur(34px) saturate(170%); box-shadow: inset 0 0 0 1px var(--lz-rim), 0 24px 60px -18px rgba(10,10,40,.38); }
+.lz-top { position: relative; z-index: 3; display: flex; gap: 12px; margin-bottom: 12px; }
+.lz-bar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; height: 70px; padding: 0 16px 0 24px; border-radius: 35px; }
+.lz-bar, .lz-chips { box-shadow: inset 0 0 0 1px var(--lz-rim), 0 10px 26px -14px rgba(10,10,40,.3); }
+.lz-pane { border-radius: 34px; }
 .lz-lead { width: 32px; height: 32px; flex: none; }
 .lz-lead svg { width: 100%; height: 100%; display: block; }
-.lz-bar input { flex: 1; min-width: 0; font: inherit; font-size: 28px; letter-spacing: -.015em; color: inherit; background: none; border: 0; border-radius: 0; outline: 0; padding: 0; -webkit-appearance: none; appearance: none; }
-.lz-bar input::placeholder { color: var(--fg); opacity: .5; }
+.lz-lead.cat svg { padding: 2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lz-bar input { flex: 1; min-width: 0; font: inherit; font-size: 26px; letter-spacing: -.015em; color: inherit; background: none; border: 0; border-radius: 0; outline: 0; padding: 0; -webkit-appearance: none; appearance: none; }
+.lz-bar input::placeholder { color: var(--fg); opacity: .6; }
 .lz-bar input::-webkit-search-cancel-button { display: none; }
-.lz .lz-x { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; color: var(--lz-sub); }
+.lz .lz-x { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--lz-sub); }
 .lz .lz-x:hover { background: var(--lz-hov); color: var(--fg); }
-.lz-chips { display: flex; gap: 8px; padding: 2px 24px 10px; overflow-x: auto; scrollbar-width: none; }
+.lz-chips { flex: none; display: flex; align-items: center; gap: 2px; height: 70px; padding: 0 11px; border-radius: 35px; }
 .lz-chips::-webkit-scrollbar, .lz-body::-webkit-scrollbar { display: none; }
-.lz .lz-chips button { flex: none; padding: 5px 12px; border-radius: 9px; background: var(--lz-chip); font-size: 14px; }
-.lz .lz-chips button[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 600; }
-/* Caben dos filas justas; la tercera aparece al desplazarse, y al llegar abajo las dos que se ven quedan igual de cuadradas.
-   El borde por el que sigue el contenido se funde, como en macOS. */
+.lz-chips svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.lz .lz-chips button { flex: none; width: 52px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--lz-sub); }
+.lz-chips > button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lz .lz-chips button:hover { background: var(--lz-hov); color: var(--fg); }
+.lz .lz-chips button[aria-pressed="true"] { background: var(--lz-sel); color: var(--fg); }
+/* Las demás categorías, con su nombre, en el menú de «···». */
+.lz-rest { display: none; position: absolute; right: 0; top: calc(100% + 12px); width: 244px; padding: 8px; border-radius: 26px; background: var(--lz-menu); box-shadow: inset 0 0 0 .5px var(--lz-rim), 0 18px 50px rgba(10,10,40,.32); }
+.lz-more[aria-expanded="true"] + .lz-rest { display: block; }
+.lz .lz-rest button { display: flex; align-items: center; gap: 13px; width: 100%; height: 42px; padding: 0 14px; border-radius: 21px; font-size: 15px; font-weight: 500; color: var(--fg); }
+.lz .lz-rest button[aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.lz-rest svg { width: 20px; height: 20px; color: var(--lz-sub); }
+/* Caben dos filas de seis: las doce apps a la vista. Si no caben (más apps, novedades, ventana estrecha), se desplaza
+   y el borde por el que sigue el contenido se funde, como en macOS. */
 @property --lz-up { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --lz-down { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .lz-scroll { position: relative; }
-.lz-body { height: 372px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 20px; scrollbar-width: none;
+.lz-body { height: 380px; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 10px; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(transparent, #000 var(--lz-up), #000 calc(100% - var(--lz-down)), transparent); mask-image: linear-gradient(transparent, #000 var(--lz-up), #000 calc(100% - var(--lz-down)), transparent);
   transition: --lz-up .2s, --lz-down .2s; }
 .lz-body.up { --lz-up: 22px; }
 .lz-body.down { --lz-down: 22px; }
 /* La barra de macOS: flota encima, sale al desplazarse o al acercar el puntero, engorda bajo él y se va sola. */
-.lz-sb { position: absolute; z-index: 2; top: 4px; bottom: 4px; right: 1px; width: 15px; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.lz-sb { position: absolute; z-index: 2; top: 26px; bottom: 4px; right: 1px; width: 15px; opacity: 0; pointer-events: none; transition: opacity .35s; }
 .lz-sb.on { opacity: 1; pointer-events: auto; transition-duration: .12s; }
 .lz-sb i { position: absolute; top: 0; right: 3px; width: 7px; border-radius: 99px; background: light-dark(rgba(0,0,0,.42), rgba(255,255,255,.46)); transition: width .15s, background-color .15s; }
 .lz-sb:hover i, .lz-sb.drag i { width: 10px; background: light-dark(rgba(0,0,0,.58), rgba(255,255,255,.64)); }
-.apps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 6px; }
-.app { position: relative; border-radius: 18px; min-width: 0; }
+.apps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.app { position: relative; border-radius: 24px; min-width: 0; }
 .app:hover, .lz-row:hover { background: var(--lz-hov); }
 .app.on, .lz-row.on { background: var(--lz-sel); }
-.app-open { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 18px 8px 14px; border-radius: 18px; }
+.app-open { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 18px 6px 14px; border-radius: 24px; }
 .app-open .appicon { width: 84px; height: 84px; margin: -3px; filter: drop-shadow(0 1.5px 2.5px rgba(0,0,0,.2)); }
 .app-name { font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
 .app-kind { display: block; font-size: 12.5px; line-height: 1.3; min-height: 2.6em; color: var(--lz-sub); text-wrap: balance; }
 .app-dl { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--lz-menu); box-shadow: 0 1px 4px rgba(0,0,0,.18); opacity: 0; transition: opacity .12s; }
 .app:hover .app-dl, .app.on .app-dl, .app-dl:focus-visible { opacity: 1; }
-.lz-row { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 12px; font-size: 15px; }
+.lz-row { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 23px; font-size: 15px; }
 .lz-row .appicon { width: 32px; height: 32px; }
 .lz-row b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lz-row small { margin-left: auto; white-space: nowrap; font-size: 13px; color: var(--lz-sub); }
+/* Lo que hará ↵, en la fila elegida. */
+.lz-row .do { display: none; margin-left: auto; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.lz-row.on small { display: none; }
+.lz-row.on .do { display: flex; }
 .lz-none { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--lz-sub); text-align: center; }
-.lz .lz-none button { color: var(--fg); font-weight: 600; background: var(--lz-chip); padding: 8px 14px; border-radius: 10px; }
-.lz-about { padding: 12px 26px 0; height: 68px; margin-bottom: 4px; font-size: 14px; line-height: 1.45; color: var(--lz-sub); }
+.lz .lz-none button { color: var(--fg); font-weight: 600; background: var(--lz-chip); padding: 9px 18px; border-radius: 99px; }
+.lz-about { padding: 14px 28px 0; height: 78px; font-size: 14px; line-height: 1.45; color: var(--lz-sub); }
 .lz-about span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lz-about b { color: var(--fg); font-weight: 600; }
-.lz-foot { display: flex; align-items: center; gap: 16px; height: 46px; padding: 0 20px 0 26px; border-radius: 0 0 26px 26px; background: color-mix(in srgb, var(--fg) 4%, transparent); font-size: 13px; white-space: nowrap; }
-.lz-foot > span { margin-right: auto; color: var(--lz-sub); }
-.lz-foot a, .lz .lz-foot button { display: flex; align-items: center; gap: 7px; font-weight: 500; }
 .lz kbd { font: 500 12px var(--font); min-width: 22px; height: 22px; padding: 0 5px; border: 0; border-radius: 6px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
-.lz-menu { position: absolute; z-index: 4; right: 16px; bottom: 54px; width: 280px; padding: 6px; border-radius: 16px; background: var(--lz-menu); box-shadow: 0 18px 50px rgba(0,0,0,.32); }
-.lz-menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 11px; border-radius: 10px; font-size: 14px; }
-.lz-menu a:hover, .lz-menu a:focus-visible { background: var(--lz-sel); outline: 0; }
+.lz-menu { position: absolute; z-index: 4; width: 280px; padding: 8px; border-radius: 26px; background: var(--lz-menu); box-shadow: inset 0 0 0 .5px var(--lz-rim), 0 18px 50px rgba(0,0,0,.32); }
+.lz-menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; border-radius: 20px; font-size: 14.5px; }
+.lz-menu a:hover, .lz-menu a:focus-visible { background: color-mix(in srgb, var(--fg) 10%, transparent); outline: 0; }
 .lz-menu small { color: var(--lz-sub); font-size: 13px; }
 @media (min-width: 701px) and (max-height: 780px) {
   .lz-view { padding-block: 20px; }
-  .lz-bar { height: 66px; }
-  .lz-body { height: 336px; padding-bottom: 24px; }
+  .lz-bar, .lz-chips { height: 62px; border-radius: 31px; }
+  .lz .lz-chips > button { height: 44px; }
+  .lz-body { height: 342px; }
   .app-open { padding-block: 12px 10px; }
   .app-open .appicon { width: 74px; height: 74px; }
 }
-/* Móvil: sin ventana flotante. La búsqueda se queda fija arriba y las apps van en lista, como los resultados de Tecla:
+@media (min-width: 701px) and (max-width: 860px) { .apps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* Móvil: sin ventana flotante, y las categorías con su nombre, en una fila que se desliza. La búsqueda se queda fija arriba y las apps van en lista, como los resultados de Tecla:
    caben casi todas y se lee para qué sirve cada una. Un toque abre la ficha (no se descarga: son apps de Mac). */
 @media (max-width: 700px) {
   body:has(#view-inicio:not([hidden])) .nav { position: static; border-bottom: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body:has(#view-inicio:not([hidden])) .nav-links { display: none; }
   body:has(#view-inicio:not([hidden])) .nav .wrap { padding-block: 10px 4px; }
   .lz-view { display: block; min-height: calc(100svh - 60px); padding: 0; background: none; }
-  .lz { border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .lz-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; padding-top: 8px; background: var(--bg); }
-  .lz-bar { height: 52px; margin: 0 16px; padding: 0 6px 0 14px; gap: 11px; border-radius: 15px; background: light-dark(#fff, #1d1f25); box-shadow: 0 1px 3px light-dark(rgba(20,24,40,.14), transparent); }
+  .lz-chips, .lz-pane { border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lz-top { display: block; margin: 0; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; padding-top: 8px; background: var(--bg); }
+  .lz-bar { height: 52px; margin: 0 16px; padding: 0 6px 0 14px; gap: 11px; border-radius: 26px; -webkit-backdrop-filter: none; backdrop-filter: none; background: light-dark(#fff, #1d1f25); box-shadow: 0 1px 3px light-dark(rgba(20,24,40,.14), transparent); }
   .lz-lead { width: 26px; height: 26px; }
   .lz-bar input { font-size: 18px; letter-spacing: -.01em; height: 100%; }
   .lz .lz-x { width: 42px; height: 42px; }
-  .lz-chips { padding: 10px 16px; scroll-padding-inline: 16px; }
-  .lz .lz-chips button { padding: 7px 13px; border-radius: 11px; background: light-dark(#e7e9ef, #1d1f25); font-size: 14.5px; }
-  .lz .lz-chips button[aria-pressed="true"] { background: var(--fg); }
+  .lz-chips { height: auto; gap: 8px; padding: 10px 16px; scroll-padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  .lz-chips svg, .lz .lz-chips .lz-more { display: none; }
+  .lz-rest, .lz-more[aria-expanded="true"] + .lz-rest { display: contents; }
+  .lz-chips > button span { position: static; width: auto; height: auto; clip-path: none; }
+  .lz .lz-chips button { display: block; width: auto; height: auto; padding: 7px 14px; border-radius: 99px; background: light-dark(#e7e9ef, #1d1f25); color: var(--fg); font-size: 14.5px; font-weight: 400; }
+  .lz .lz-chips button[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 600; }
   .lz-body { height: auto; overflow: visible; padding: 2px 8px 24px; -webkit-mask-image: none; mask-image: none; }
   .lz-sb { display: none; }
   .apps { grid-template-columns: 1fr; gap: 0; }
@@ -345,7 +365,8 @@ a:hover .arrow.down { transform: translateY(2px); }
   .app-txt { min-width: 0; }
   .app-name { font-size: 17px; line-height: 1.25; letter-spacing: -.01em; }
   .app-kind { font-size: 14.5px; min-height: 0; }
-  .app-dl, .lz-about, .lz-foot, .lz-menu { display: none !important; }
+  .app-dl, .lz-about, .lz-menu, .lz-row .do { display: none !important; }
+  .lz-row.on small { display: block; }
   .lz-row { align-items: flex-start; display: grid; grid-template-columns: 40px 1fr; gap: 1px 12px; padding: 9px 10px; }
   .lz-row .appicon { width: 40px; height: 40px; grid-row: 1 / 3; }
   .lz-row b { white-space: normal; line-height: 1.3; }
@@ -354,7 +375,7 @@ a:hover .arrow.down { transform: translateY(2px); }
 }
 @media (hover: none) {
   .app.on, .lz-row.on, .app:hover, .lz-row:hover { background: none; }
-  .app:active, .lz-row:active { background: var(--lz-sel); }
+  .app:active, .lz-row:active { background: var(--lz-hov); }
   .app-dl { display: none; }
 }
 
@@ -894,7 +915,7 @@ if (/[?&]embed=1/.test(location.search)) {
 <main class="view lz-view" id="view-inicio">
   <h1 class="lz-title">Herramientas Gooveris para macOS</h1>
   <!-- El buscador de Tecla con todas las apps. Las tarjetas son también el catálogo: las leen despegue/scripts/manifest.py
-       (nombre, tipo, descripción, versión, zip) y los build.sh (fecha). Su orden es el de la cuadrícula: 5 por fila. -->
+       (nombre, tipo, descripción, versión, zip) y los build.sh (fecha). Su orden es el de la cuadrícula: 6 por fila. -->
   <section class="lz" aria-label="Buscador de apps">
     <div class="lz-top">
       <div class="lz-bar">
@@ -902,8 +923,21 @@ if (/[?&]embed=1/.test(location.search)) {
         <input id="filter" type="search" placeholder="Buscar herramientas" aria-label="Buscar herramientas" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
         <button type="button" class="lz-x" id="lz-clear" aria-label="Borrar la búsqueda" hidden><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </div>
-      <div class="lz-chips" id="lz-chips" role="group" aria-label="Categorías"><button type="button" tabindex="-1" data-cat="todo" aria-pressed="true">Todo</button><button type="button" tabindex="-1" data-cat="dia" aria-pressed="false">Día a día</button><button type="button" tabindex="-1" data-cat="reu" aria-pressed="false">Reuniones</button><button type="button" tabindex="-1" data-cat="av" aria-pressed="false">Audio y vídeo</button><button type="button" tabindex="-1" data-cat="doc" aria-pressed="false">Documentos</button><button type="button" tabindex="-1" data-cat="mac" aria-pressed="false">Cuidar el Mac</button><button type="button" tabindex="-1" data-cat="dev" aria-pressed="false">Desarrollo</button><button type="button" tabindex="-1" data-cat="novedades" aria-pressed="false">Novedades</button></div>
+      <div class="lz-chips" id="lz-chips" role="group" aria-label="Categorías">
+        <button type="button" tabindex="-1" data-cat="todo" aria-pressed="true" title="Todo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.9" cy="10.9" r="6.9"/><path d="m16 16 4.4 4.4"/></svg><span>Todo</span></button>
+        <button type="button" tabindex="-1" data-cat="dia" aria-pressed="false" title="Día a día"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.900"/><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600L18 18M6 18l1.400-1.400M16.600 7.400L18 6"/></svg><span>Día a día</span></button>
+        <button type="button" tabindex="-1" data-cat="reu" aria-pressed="false" title="Reuniones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500A2 2 0 0 1 6 4.500h8a2 2 0 0 1 2 2v4.500a2 2 0 0 1-2 2H9l-3 2.600V13a2 2 0 0 1-2-2z"/><path d="M19 9.500a1.900 1.900 0 0 1 1.500 1.900v4.100a2 2 0 0 1-2 2v2.300l-2.800-2.300H12"/></svg><span>Reuniones</span></button>
+        <button type="button" tabindex="-1" class="lz-more" id="lz-more" aria-expanded="false" aria-controls="lz-rest" aria-label="Más categorías" title="Más"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 12h.01M12 12h.01M18.4 12h.01" stroke-width="3.3"/></svg></button>
+        <div class="lz-rest" id="lz-rest">
+          <button type="button" tabindex="-1" data-cat="av" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M10.300 9.200v5.600l4.700-2.800z"/></svg><span>Audio y vídeo</span></button>
+          <button type="button" tabindex="-1" data-cat="doc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.500a2 2 0 0 1 2-2h5.500L18 8v10.500a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M13.300 3.700V8.200H17.800M9 12.500h6M9 16h4"/></svg><span>Documentos</span></button>
+          <button type="button" tabindex="-1" data-cat="mac" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 5l1.700 4.800 4.800 1.700-4.800 1.700-1.700 4.800-1.700-4.800L4 11.500l4.800-1.700z"/><path d="M18 3.800v3.600M16.200 5.600h3.600M18.300 16.400v3M16.800 17.900h3"/></svg><span>Cuidar el Mac</span></button>
+          <button type="button" tabindex="-1" data-cat="dev" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7.500L4 12l4.500 4.500M15.500 7.500L20 12l-4.500 4.500M13.300 5.500l-2.600 13"/></svg><span>Desarrollo</span></button>
+          <button type="button" tabindex="-1" data-cat="novedades" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.300 1.500H5.200zM10 20.500h4"/></svg><span>Novedades</span></button>
+        </div>
+      </div>
     </div>
+    <div class="lz-pane">
     <div class="lz-scroll">
     <div class="lz-body" id="lz-body">
       <div class="apps" id="apps">
@@ -974,7 +1008,8 @@ if (/[?&]embed=1/.test(location.search)) {
     <div class="lz-sb" id="lz-sb" aria-hidden="true"><i></i></div>
     </div>
     <p class="lz-about" id="lz-about"></p>
-    <div class="lz-foot"><span id="lz-count" role="status"></span><a id="lz-open" href="#tecla">Abrir <kbd>↵</kbd></a><button type="button" id="lz-acts" aria-expanded="false" aria-controls="lz-menu">Acciones <span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></button></div>
+    </div>
+    <p class="lz-title" id="lz-count" role="status"></p>
     <div class="lz-menu" id="lz-menu" hidden></div>
   </section>
 </main>
@@ -2662,7 +2697,7 @@ if (/[?&]embed=1/.test(location.search)) {
     // Lo último, en la categoría «Novedades» del buscador del inicio.
     document.getElementById("changelog-recent").innerHTML = CHANGES.slice(0, 16).map(function (c) {
       var dt = clDate(c.d);
-      return '<a class="lz-row" href="#novedades" data-name="' + c.app + '">' + clIcon(c.app) + "<b>" + c.t + "</b><small>" + CL_APPS[c.app] + " · " + dt.getDate() + " " + MONTHS[dt.getMonth()] + '</small><span hidden>' + c.x + "</span></a>";
+      return '<a class="lz-row" href="#novedades" data-name="' + c.app + '">' + clIcon(c.app) + "<b>" + c.t + "</b><small>" + CL_APPS[c.app] + " · " + dt.getDate() + " " + MONTHS[dt.getMonth()] + '</small><span class="do">Ver <kbd>↵</kbd></span><span hidden>' + c.x + "</span></a>";
     }).join("");
   })();
 
@@ -2672,7 +2707,8 @@ if (/[?&]embed=1/.test(location.search)) {
   // Sale de las tarjetas (#apps) y de CHANGES: aquí solo se filtra, se ordena y se mueve la selección.
   (function launcher() {
     var $ = function (id) { return document.getElementById(id); };
-    var view = $("view-inicio"), input = $("filter"), body = $("lz-body"), grid = $("apps"), news = $("changelog-recent"), none = $("empty"), menu = $("lz-menu"), acts = $("lz-acts");
+    var view = $("view-inicio"), input = $("filter"), body = $("lz-body"), grid = $("apps"), news = $("changelog-recent"), none = $("empty"), menu = $("lz-menu"), chips = $("lz-chips"), more = $("lz-more");
+    var DOTS = more.innerHTML;
     var touch = window.matchMedia("(hover: none)");
     var MARK = '<svg viewBox="0 0 24 24"><g fill="none" stroke-width="7.5" stroke-linecap="round" opacity=".94"><path d="M3.75 4.1L11.25 12" stroke="#7b59ee"/><path d="M11.25 12L3.75 19.9" stroke="#17b596"/></g><rect x="14.2" y="14.6" width="9.4" height="9" rx="3" fill="#f29a2b"/></svg>';
     var cat = "todo", items = [], sel = -1, hover = -1; // sel = -1: nada marcado
@@ -2711,44 +2747,55 @@ if (/[?&]embed=1/.test(location.search)) {
       if (!isNews) items.forEach(function (a) { grid.appendChild(a.el); });
       grid.hidden = isNews || !items.length; news.hidden = !isNews || !items.length; none.hidden = items.length > 0;
       $("lz-clear").hidden = !input.value;
-      var chip = document.querySelector('#lz-chips [aria-pressed="true"]');
-      none.querySelector("p").textContent = "Nada con «" + input.value.trim() + "»" + (cat === "todo" ? "" : " en " + chip.textContent);
+      var chip = chips.querySelector('[data-cat="' + cat + '"]');
+      none.querySelector("p").textContent = "Nada con «" + input.value.trim() + "»" + (cat === "todo" ? "" : " en " + chip.textContent.trim());
       // Sin escribir no hay nada marcado; al escribir, el primero (el que abrirá ↵).
-      sel = words.length && items.length ? 0 : -1; hover = -1; body.scrollTop = 0; closeMenu(); mark(); flashBar(1600);
+      sel = words.length && items.length ? 0 : -1; hover = -1; body.scrollTop = 0; closeMenu(); toggleRest(false); mark(); flashBar(1600);
     }
     function mark() {
       apps.concat(rows).forEach(function (x) { x.el.classList.remove("on"); });
       if (items[sel]) items[sel].el.classList.add("on");
       var a = appAt(sel), shown = items[hover >= 0 ? hover : sel], about = $("lz-about"), lead = $("lz-lead");
       // El icono del resultado que abrirá ↵, como en Tecla (con sus propios id: los SVG no pueden compartirlos).
-      lead.innerHTML = input.value.trim() && a ? a.el.querySelector(".appicon").innerHTML.replace(/id="/g, 'id="lead-').replace(/url\(#/g, "url(#lead-") : MARK;
+      lead.innerHTML = input.value.trim() && a ? a.el.querySelector(".appicon").innerHTML.replace(/id="/g, 'id="lead-').replace(/url\(#/g, "url(#lead-") : cat === "todo" ? MARK : chips.querySelector('[data-cat="' + cat + '"] svg').outerHTML;
+      lead.classList.toggle("cat", cat !== "todo" && !input.value.trim());
       about.innerHTML = shown ? "<span><b></b> <i style=\"font-style:normal\"></i></span>" : items.length ? "<span>Apps nativas para Mac, hechas en Gooveris para el equipo. Escribe qué necesitas hacer: firmar, grabar, transcribir, limpiar…</span>" : "";
       if (shown) {
         about.querySelector("b").textContent = (shown.app ? shown.app.name : shown.name + " " + shown.ver.replace("v", "")) + ".";
         about.querySelector("i").textContent = shown.app ? shown.text : shown.desc;
       }
-      $("lz-open").hidden = acts.hidden = !a;
-      if (a) $("lz-open").href = items[sel].app ? "#novedades" : "#" + a.id;
       var n = items.length, many = cat === "novedades" ? ["novedad", "novedades"] : ["app", "apps"];
       $("lz-count").textContent = n + " " + many[n === 1 ? 0 : 1] + (a && cat !== "novedades" ? " · " + a.name + ", actualizada el " + a.date.replace(/^.*: /, "") : "");
     }
     function setCat(c) {
       cat = c;
-      var row = $("lz-chips");
-      row.querySelectorAll("button").forEach(function (b) {
+      chips.querySelectorAll("[data-cat]").forEach(function (b) {
         var on = b.dataset.cat === c;
         b.setAttribute("aria-pressed", String(on));
-        if (on) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+        if (on) chips.scrollTo({ left: b.offsetLeft - chips.offsetLeft - (chips.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
       });
+      // La elegida en «···» ocupa su sitio, con su icono, y da nombre a la búsqueda.
+      var b = chips.querySelector('[data-cat="' + c + '"]'), rest = b.parentNode === $("lz-rest"), name = b.textContent.trim();
+      more.innerHTML = rest ? b.querySelector("svg").outerHTML : DOTS;
+      more.setAttribute("aria-pressed", String(rest)); more.title = rest ? name : "Más";
+      more.setAttribute("aria-label", rest ? name + ", más categorías" : "Más categorías");
+      input.placeholder = c === "todo" ? "Buscar herramientas" : name;
       render();
     }
     function focus() { if (!touch.matches) input.focus({ preventScroll: true }); }
     function reset() { input.value = ""; setCat("todo"); focus(); }
-    function closeMenu() { menu.hidden = true; acts.setAttribute("aria-expanded", "false"); }
+    function closeMenu() { menu.hidden = true; }
+    function toggleRest(on) { more.setAttribute("aria-expanded", String(on)); }
+    function restOpen() { return more.getAttribute("aria-expanded") === "true"; }
     function openMenu() {
       var a = appAt(sel); if (!a) return;
       menu.innerHTML = '<a href="#' + a.id + '">Abrir la ficha de ' + a.name + '</a><a href="' + a.zip + '" download>Descargar<small>' + a.ver + '</small></a>';
-      menu.hidden = false; acts.setAttribute("aria-expanded", "true"); menu.querySelector("a").focus();
+      menu.hidden = false;
+      // Sale de la app elegida, sin pasarse de los bordes.
+      var r = items[sel].el.getBoundingClientRect(), o = menu.offsetParent.getBoundingClientRect(), h = menu.offsetHeight;
+      menu.style.left = Math.max(0, Math.min(o.width - menu.offsetWidth, r.left - o.left + (r.width - menu.offsetWidth) / 2)) + "px";
+      menu.style.top = (r.bottom + h > window.innerHeight ? r.top - h : r.bottom - 8) - o.top + "px";
+      menu.querySelector("a").focus();
     }
     function cols() { return cat === "novedades" ? 1 : getComputedStyle(grid).gridTemplateColumns.split(" ").length; }
     function move(d) {
@@ -2795,11 +2842,12 @@ if (/[?&]embed=1/.test(location.search)) {
     input.addEventListener("input", render);
     $("lz-clear").addEventListener("click", function () { input.value = ""; render(); input.focus(); });
     none.querySelector("button").addEventListener("click", reset);
-    $("lz-chips").addEventListener("click", function (e) {
+    chips.addEventListener("mousedown", function (e) { e.preventDefault(); }); // el cursor se queda en la búsqueda
+    chips.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
+      if (b === more) { closeMenu(); toggleRest(!restOpen()); return; }
       setCat(b.dataset.cat); focus();
     });
-    acts.addEventListener("click", function () { if (menu.hidden) openMenu(); else closeMenu(); });
     menu.addEventListener("click", closeMenu);
     body.addEventListener("mouseover", function (e) {
       var el = e.target.closest(".app, .lz-row"), i = -1;
@@ -2807,7 +2855,7 @@ if (/[?&]embed=1/.test(location.search)) {
       if (i !== hover && !touch.matches) { hover = i; mark(); }
     });
     body.addEventListener("mouseleave", function () { if (hover >= 0) { hover = -1; mark(); } });
-    document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target) && !acts.contains(e.target)) closeMenu(); });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); if (!chips.contains(e.target)) toggleRest(false); });
     document.addEventListener("keydown", function (e) {
       if (view.hidden || !pop.hidden || e.isComposing) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (menu.hidden) openMenu(); else { closeMenu(); focus(); } return; }
@@ -2819,11 +2867,11 @@ if (/[?&]embed=1/.test(location.search)) {
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       var inside = document.activeElement === input, atEnd = input.selectionStart === input.value.length;
-      if (e.key === "Escape") { e.preventDefault(); reset(); return; }
+      if (e.key === "Escape") { e.preventDefault(); if (restOpen()) toggleRest(false); else reset(); return; }
       if (!inside && document.activeElement !== document.body) return;
       // ⇥ y ⇧⇥ pasan de categoría, como en Tecla. ⇧⇥ en «Todo» sale a la cabecera, para no encerrar el teclado.
       if (e.key === "Tab") {
-        var cats = [].map.call(document.querySelectorAll("#lz-chips button"), function (b) { return b.dataset.cat; }), c = cats.indexOf(cat);
+        var cats = [].map.call(chips.querySelectorAll("[data-cat]"), function (b) { return b.dataset.cat; }), c = cats.indexOf(cat);
         if (e.shiftKey && c === 0) return;
         e.preventDefault(); setCat(cats[(c + (e.shiftKey ? -1 : 1)) % cats.length]); focus();
       }
@@ -2832,7 +2880,7 @@ if (/[?&]embed=1/.test(location.search)) {
       // ← y → mueven la selección; con texto escrito, solo con el cursor al final.
       else if (e.key === "ArrowRight" && atEnd) { e.preventDefault(); move(1); }
       else if (e.key === "ArrowLeft" && sel >= 0 && (!input.value || (atEnd && sel > 0))) { e.preventDefault(); move(-1); }
-      else if (e.key === "Enter" && items[sel]) { e.preventDefault(); location.hash = $("lz-open").getAttribute("href"); }
+      else if (e.key === "Enter" && items[sel]) { e.preventDefault(); location.hash = items[sel].app ? "novedades" : items[sel].id; }
       else if (!inside && e.key.length === 1 && e.key !== " ") input.focus();
     });
     render();
