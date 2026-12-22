@@ -245,7 +245,7 @@ a:hover .arrow.down { transform: translateY(2px); }
 
 /* ------- Inicio: el buscador de Tecla con todas las apps ------- */
 .lz-view {
-  --lz-panel: light-dark(rgba(238,240,246,.66), rgba(44,46,60,.7)); --lz-rim: light-dark(rgba(255,255,255,.85), rgba(255,255,255,.18)); --lz-chip: light-dark(#fff, rgba(255,255,255,.1)); --lz-menu: light-dark(#fbfbfd, #363845);
+  --lz-panel: light-dark(rgba(238,240,246,.66), rgba(42,42,44,.7)); --lz-rim: light-dark(rgba(255,255,255,.85), rgba(255,255,255,.18)); --lz-chip: light-dark(#fff, rgba(255,255,255,.1)); --lz-menu: light-dark(#fbfbfd, #363638);
   --lz-sel: light-dark(#fff, rgba(255,255,255,.17)); --lz-hov: color-mix(in srgb, var(--fg) 6%, transparent); --lz-sub: color-mix(in srgb, var(--fg) 68%, transparent);
   display: flex; align-items: center; justify-content: center; min-height: calc(100svh - 57px); padding: 40px 24px;
   background:
@@ -621,7 +621,7 @@ html.embed .p-hero { padding-top: 48px; }
 .tk-sound[aria-pressed="true"] .sw::after { transform: translateX(16px); background: #fff; }
 
 /* La demo: un Tecla de verdad, hecho en HTML. En islas: la búsqueda, los filtros y el contenido, cada uno en su cristal */
-.tk-demo { --glass: light-dark(rgba(241,242,246,.8), rgba(44,46,60,.78)); --rim: light-dark(rgba(255,255,255,.85), rgba(255,255,255,.2)); --sel: light-dark(#fff, rgba(255,255,255,.17));
+.tk-demo { --glass: light-dark(rgba(241,242,246,.8), rgba(42,42,44,.78)); --rim: light-dark(rgba(255,255,255,.85), rgba(255,255,255,.2)); --sel: light-dark(#fff, rgba(255,255,255,.17));
   --ink2: color-mix(in srgb, var(--fg) 74%, transparent); position: relative; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
 .tk-demo .bar, .tk-demo .flt, .tk-demo .pane { background: var(--glass); -webkit-backdrop-filter: blur(34px) saturate(170%); backdrop-filter: blur(34px) saturate(170%);
   box-shadow: inset 0 0 0 1px var(--rim), 0 24px 60px -18px rgba(8, 6, 30, .5); }
@@ -637,7 +637,7 @@ html.embed .p-hero { padding-top: 48px; }
 .tk-demo .flt button[aria-pressed="true"] { background: var(--sel); color: var(--fg); }
 .tk-demo .flt :focus-visible, .tk-demo .fmenu :focus-visible { outline: 2px solid var(--tk-acc); outline-offset: 1px; }
 .tk-demo svg.fi { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
-.tk-demo .fmenu { position: absolute; z-index: 3; right: 0; top: 72px; width: 236px; padding: 8px; border-radius: 24px; background: light-dark(#fbfbfd, #363845); box-shadow: inset 0 0 0 .5px var(--rim), 0 18px 44px rgba(8, 6, 30, .38); }
+.tk-demo .fmenu { position: absolute; z-index: 3; right: 0; top: 72px; width: 236px; padding: 8px; border-radius: 24px; background: light-dark(#fbfbfd, #363638); box-shadow: inset 0 0 0 .5px var(--rim), 0 18px 44px rgba(8, 6, 30, .38); }
 .tk-demo .fmenu button { display: flex; align-items: center; gap: 12px; width: 100%; height: 38px; padding: 0 14px; border-radius: 19px; font-size: 14px; font-weight: 500; text-align: left; }
 .tk-demo .fmenu button:hover, .tk-demo .fmenu button[aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .tk-demo .fmenu svg.fi { width: 18px; height: 18px; color: var(--ink2); }
@@ -941,7 +941,7 @@ if (/[?&]embed=1/.test(location.search)) {
     <div class="lz-scroll">
     <div class="lz-body" id="lz-body">
       <div class="apps" id="apps">
-        <article class="app" data-name="tecla" data-date="2026-12-22" data-cats="dia" data-search="tecla lanzador cristal islas categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
+        <article class="app" data-name="tecla" data-date="2026-12-22" data-cats="dia" data-search="tecla lanzador cristal islas avisos notificaciones categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
           <a class="app-open" href="#tecla"><span class="appicon" data-mock="icon-tecla"></span><div class="app-txt"><h2 class="app-name">Tecla</h2><span class="app-kind">Lanzador y productividad</span></div></a>
           <a class="app-dl" href="Tecla.zip" download aria-label="Descargar Tecla" title="Descargar Tecla"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="app-more" hidden><span class="ver">v0.2</span><p class="app-desc">Todo el Mac a una tecla: apps, archivos, calculadora, divisas, eventos, videollamadas, IA, música, portapapeles y capturas, en español.</p><p class="app-date">Última actualización: 22 dic. 2026</p></div>
@@ -1724,7 +1724,7 @@ if (/[?&]embed=1/.test(location.search)) {
         <div class="tk-kb" data-in style="--d:2" aria-hidden="true"></div>
         <div>
           <ul class="tk-sc" data-in style="--d:3">
-            <li><button type="button" data-k="ControlLeft AltLeft Space"><span class="ks"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Espacio</kbd></span><span>Abrir o cerrar Tecla</span></button></li>
+            <li><button type="button" data-k="ControlLeft AltLeft Space"><span class="ks"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Espacio</kbd></span><span>Abrir, volver al principio o cerrar</span></button></li>
             <li><button type="button" data-k="Enter"><span class="ks"><kbd>↵</kbd></span><span>La acción principal</span></button></li>
             <li><button type="button" data-k="MetaLeft KeyK"><span class="ks"><kbd>⌘</kbd><kbd>K</kbd></span><span>Todas las acciones del resultado</span></button></li>
             <li><button type="button" data-k="MetaLeft Enter"><span class="ks"><kbd>⌘</kbd><kbd>↵</kbd></span><span>La secundaria: copiar, abrir en Finder…</span></button></li>
@@ -1770,7 +1770,7 @@ if (/[?&]embed=1/.test(location.search)) {
         <div class="tk-sq" data-in style="--d:3"><h3>Mantener despierto</h3><p>Que el Mac no se duerma, sin límite o un rato.</p><span class="cmd">despierto 90</span></div>
         <div class="tk-sq" data-in style="--d:4"><h3>Temporizador</h3><p>Cuenta atrás con sonido y alerta al terminar.</p><span class="cmd">temporizador 25 té</span></div>
         <div class="tk-sq" data-in><h3>Emoji y GIFs</h3><p>Emojis en español y GIFs animados de GIPHY.</p><span class="cmd">gif aplausos</span></div>
-        <div class="tk-sq" data-in style="--d:1"><h3>Notificaciones del Dock</h3><p>El icono de la barra avisa si una app del Dock tiene algo.</p><span class="cmd">barra de menús</span></div>
+        <div class="tk-sq" data-in style="--d:1"><h3>Notificaciones del Dock</h3><p>Avisa el icono de la barra, y el buscador enseña qué apps.</p><span class="cmd">barra de menús</span></div>
         <div class="tk-sq" data-in style="--d:2"><h3>Brillo</h3><p>También el de los monitores externos.</p><span class="cmd">brillo 60</span></div>
         <div class="tk-sq" data-in style="--d:3"><h3>Wi‑Fi y Bluetooth</h3><p>Redes cercanas, AirPods con su batería y el sonido.</p><span class="cmd">wifi · airpods</span></div>
         <div class="tk-sq big" data-in><h3>Ventanas</h3><p>Mitades, cuartos y tercios, con atajos o arrastrando a los bordes.</p>
@@ -2348,6 +2348,16 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-22", app: "tecla", type: "mejora", t: "El mismo menú en el reproductor, y más corto",
+      x: "El botón derecho en lo que suena abre el menú de acciones de siempre, junto al reproductor, también con Spotify y Música. Tiene menos opciones: un solo «Editar información…» y un solo «Buscar portada…», donde eliges entre las de Apple, Deezer y Google, pegas una imagen o la pones en todo el disco o la carpeta. Un clic fuera de cualquier menú de acciones lo cierra." },
+    { d: "2026-12-22", app: "tecla", type: "arreglo", t: "Marcadores sin repetir",
+      x: "Si borras un navegador, sus marcadores dejan de salir en Tecla, aunque sus datos sigan en el Mac. Y si guardas la misma página en varios navegadores, sale una sola vez, la de tu navegador predeterminado." },
+    { d: "2026-12-22", app: "tecla", type: "novedad", t: "Las apps con avisos, al abrir el buscador",
+      x: "Las apps del Dock que tienen avisos salen al final de la fila de iconos, con su globo rojo, y las de siempre no se mueven. Si son más de cuatro, ves tres y «N más», que las enseña todas. Al buscar una app con avisos, también lleva su globo. Se activa con «Colorear el icono cuando haya avisos del Dock», en Ajustes → Barra de menús." },
+    { d: "2026-12-22", app: "tecla", type: "mejora", t: "El atajo te devuelve al principio",
+      x: "Con Tecla abierta en Música, en el portapapeles o en cualquier otro apartado, el atajo de abrirla ya no la cierra: vuelve a la búsqueda principal, lista para escribir. Púlsalo otra vez y se cierra." },
+    { d: "2026-12-22", app: "tecla", type: "mejora", t: "Modo oscuro en gris neutro",
+      x: "El cristal oscuro tiraba a azul. Ahora es un gris neutro y el color lo pone tu fondo de pantalla, en las dos ventanas del buscador y en el menú «···»." },
     { d: "2026-12-22", app: "tecla", type: "novedad", t: "El buscador, en islas",
       x: "La ventana de Tecla se separa en piezas de cristal: la búsqueda, los filtros, el contenido y el reproductor. Los filtros son iconos: Todo, tus dos primeras categorías y el resto en «···»; el orden lo pones en Ajustes → Apariencia. Es la forma de serie, también al actualizar. Si prefieres la ventana de una pieza, con la fila de categorías, elige «Unificada» en esa misma página: las dos miden lo mismo." },
     { d: "2026-12-22", app: "tecla", type: "mejora", t: "Más limpio: adiós al pie y a los títulos",
@@ -2969,7 +2979,7 @@ if (/[?&]embed=1/.test(location.search)) {
       ? { panel: "#eff0f5", ink: "#1b1b1e", sub: "rgba(27,27,30,.66)", ter: "rgba(27,27,30,.45)", line: "rgba(0,0,0,.08)",
           chip: "#fff", chipOn: "#444446", chipOnInk: "#fff", sel: "#fff", pill: "rgba(0,0,0,.08)", cap: "rgba(0,0,0,.24)", track: "rgba(0,0,0,.07)",
           card: "rgba(255,255,255,.7)", rim: "rgba(0,0,0,.09)" }
-      : { panel: "#2c2e3c", ink: "#f4f4f6", sub: "rgba(244,244,246,.68)", ter: "rgba(244,244,246,.48)", line: "rgba(255,255,255,.1)",
+      : { panel: "#2a2a2c", ink: "#f4f4f6", sub: "rgba(244,244,246,.68)", ter: "rgba(244,244,246,.48)", line: "rgba(255,255,255,.1)",
           chip: "rgba(255,255,255,.1)", chipOn: "#e4e4e7", chipOnInk: "#17171a", sel: "rgba(255,255,255,.17)", pill: "rgba(255,255,255,.12)", cap: "rgba(255,255,255,.28)", track: "rgba(255,255,255,.1)",
           card: "rgba(255,255,255,.07)", rim: "rgba(255,255,255,.18)" };
   }
