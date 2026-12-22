@@ -599,48 +599,60 @@ html.embed .p-hero { padding-top: 48px; }
 .tk-sound[aria-pressed="true"] .sw { background: var(--tk-key); }
 .tk-sound[aria-pressed="true"] .sw::after { transform: translateX(16px); background: #fff; }
 
-/* La demo: un Tecla de verdad, hecho en HTML */
-.tk-demo { --sel: color-mix(in srgb, var(--tk-acc) 26%, transparent); background: color-mix(in srgb, var(--bg) 78%, transparent); border-radius: 26px; overflow: hidden; position: relative;
-  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%);
-  box-shadow: 0 50px 100px -30px rgba(8, 6, 30, .6), 0 0 0 1px rgba(255,255,255,.16); font-size: 14px; }
-.tk-demo .bar { display: flex; align-items: center; gap: 14px; padding: 18px 22px 14px; }
-.tk-demo .lead-ic { width: 30px; height: 30px; flex: none; display: grid; place-items: center; }
-.tk-demo input { flex: 1; min-width: 0; font: inherit; font-size: clamp(21px, 2vw, 26px); letter-spacing: -0.01em; background: none; border: 0; outline: 0; color: var(--fg); padding: 0; }
-.tk-demo input::placeholder { color: color-mix(in srgb, var(--fg) 40%, transparent); }
-.tk-demo .chips { display: flex; gap: 7px; padding: 4px 18px 10px; overflow: hidden; mask-image: linear-gradient(90deg, #000 80%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); }
-.tk-demo .chips span { flex: none; font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--muted); }
-.tk-demo .chips span.on { background: var(--fg); color: var(--bg); }
-.tk-demo .res { height: 410px; overflow: hidden; padding: 2px 10px 54px; position: relative;
-  /* La lista pasa por debajo del pie y se apaga, como en Tecla */
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 76px), rgba(0,0,0,.1)); mask-image: linear-gradient(#000 calc(100% - 76px), rgba(0,0,0,.1)); }
-.tk-demo .sec { font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px 6px; }
-.tk-demo .icons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
-.tk-demo .dc { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 4px 9px; border-radius: 15px; cursor: pointer; min-width: 0; }
-.tk-demo .dc .t { font-size: 12px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tk-demo .dr { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 11px; cursor: pointer; min-width: 0; }
-.tk-demo .dr .t { white-space: nowrap; font-size: 14.5px; }
-.tk-demo .dr .s { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
-.tk-demo .dr .k { color: var(--muted); font-size: 12.5px; white-space: nowrap; margin-left: auto; padding-left: 8px; }
+/* La demo: un Tecla de verdad, hecho en HTML. En islas: la búsqueda, los filtros y el contenido, cada uno en su cristal */
+.tk-demo { --glass: light-dark(rgba(241,242,246,.8), rgba(44,46,60,.78)); --rim: light-dark(rgba(255,255,255,.85), rgba(255,255,255,.2)); --sel: light-dark(#fff, rgba(255,255,255,.17));
+  --ink2: color-mix(in srgb, var(--fg) 74%, transparent); position: relative; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; }
+.tk-demo .bar, .tk-demo .flt, .tk-demo .pane { background: var(--glass); -webkit-backdrop-filter: blur(34px) saturate(170%); backdrop-filter: blur(34px) saturate(170%);
+  box-shadow: inset 0 0 0 1px var(--rim), 0 24px 60px -18px rgba(8, 6, 30, .5); }
+.tk-demo .bar { flex: 1; min-width: 0; height: 62px; border-radius: 31px; display: flex; align-items: center; gap: 12px; padding: 0 22px 0 20px; }
+.tk-demo .lead-ic { width: 27px; height: 27px; flex: none; display: grid; place-items: center; }
+.tk-demo .lead-ic .appicon { width: 27px; height: 27px; }
+.tk-demo input { flex: 1; min-width: 0; font: inherit; font-size: clamp(19px, 2vw, 24px); letter-spacing: -0.015em; background: none; border: 0; outline: 0; color: var(--fg); padding: 0; }
+.tk-demo input::placeholder { color: color-mix(in srgb, var(--fg) 60%, transparent); opacity: 1; }
+.tk-demo button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.tk-demo .flt { flex: none; height: 62px; border-radius: 31px; display: flex; align-items: center; gap: 2px; padding: 0 9px; }
+.tk-demo .flt button { width: 46px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: var(--ink2); }
+.tk-demo .flt button:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--fg); }
+.tk-demo .flt button[aria-pressed="true"] { background: var(--sel); color: var(--fg); }
+.tk-demo .flt :focus-visible, .tk-demo .fmenu :focus-visible { outline: 2px solid var(--tk-acc); outline-offset: 1px; }
+.tk-demo svg.fi { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.tk-demo .fmenu { position: absolute; z-index: 3; right: 0; top: 72px; width: 236px; padding: 8px; border-radius: 24px; background: light-dark(#fbfbfd, #363845); box-shadow: inset 0 0 0 .5px var(--rim), 0 18px 44px rgba(8, 6, 30, .38); }
+.tk-demo .fmenu button { display: flex; align-items: center; gap: 12px; width: 100%; height: 38px; padding: 0 14px; border-radius: 19px; font-size: 14px; font-weight: 500; text-align: left; }
+.tk-demo .fmenu button:hover, .tk-demo .fmenu button[aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.tk-demo .fmenu svg.fi { width: 18px; height: 18px; color: var(--ink2); }
+.tk-demo .pane { flex: 0 0 100%; height: 492px; border-radius: 30px; overflow: hidden; }
+.tk-demo .res { height: 100%; overflow: hidden; padding: 0 12px 12px; position: relative; }
+/* Los títulos ordenan lo que se busca; sin escribir, los grupos se separan solo con aire */
+.tk-demo .sec { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); line-height: 14px; padding: 14px 12px 6px; }
+.tk-demo .sec:first-child { padding-top: 17px; }
+.tk-demo .gap { height: 16px; }
+.tk-demo .gap:first-child { height: 14px; }
+.tk-demo .icons + .gap { height: 12px; }
+.tk-demo .icons { display: grid; grid-template-columns: repeat(7, minmax(0, 102px)); justify-content: space-between; }
+.tk-demo .dc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; height: 102px; padding: 2px 4px 0; border-radius: 22px; cursor: pointer; min-width: 0; }
+.tk-demo .dc .t { font-size: 12px; font-weight: 500; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk-demo .dr { display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 12px; border-radius: 22px; cursor: pointer; min-width: 0; }
+.tk-demo .dr .t { white-space: nowrap; font-size: 14.5px; font-weight: 500; }
+.tk-demo .dr .s { color: var(--ink2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.tk-demo .dr .k { display: flex; align-items: center; gap: 3px; flex: none; margin-left: auto; padding-left: 8px; }
+.tk-demo .dr .al { font-size: 11.5px; font-weight: 500; line-height: 18px; padding: 0 7px; border-radius: 5px; color: var(--ink2); background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.tk-demo .dr kbd { font: 500 11px/19px inherit; font-family: inherit; min-width: 19px; height: 19px; padding: 0 4px; text-align: center; border: 0; border-radius: 5px; background: none; color: var(--ink2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 24%, transparent); }
+/* Lo que hará ↵ va en la fila elegida, en el sitio del alias y el atajo */
+.tk-demo .dr .do { display: none; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.tk-demo .dr.on .do { display: flex; }
+.tk-demo .dr.on .al, .tk-demo .dr.on .hk { display: none; }
+.tk-demo .dr .hk { display: flex; gap: 3px; }
 .tk-demo .dr.big .t { font-size: 17px; font-weight: 600; }
 .tk-demo .on { background: var(--sel); }
 .tk-demo .dc:hover:not(.on), .tk-demo .dr:hover:not(.on) { background: color-mix(in srgb, var(--fg) 5%, transparent); }
 .tk-ic { --c: #8e8e93; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--c); color: #fff; font-weight: 700; font-size: 12px; line-height: 1;
   box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3); }
-.tk-ic.lg { width: 50px; height: 50px; border-radius: 12px; font-size: 21px; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3), 0 2px 4px rgba(0,0,0,.2); }
-.tk-ic.folder { background: #5ab0f6; border-radius: 4px 4px 6px 6px; }
-.tk-demo .foot2 { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); pointer-events: none; }
-.tk-demo .foot2 > span { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 11px; white-space: nowrap;
-  background: color-mix(in srgb, color-mix(in srgb, var(--fg) 9%, var(--bg)) 96%, transparent); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--fg) 13%, transparent), 0 3px 10px rgba(0,0,0,.14); }
-.tk-demo .foot2 .cur { display: block; line-height: 32px; color: var(--fg); font-weight: 500; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 55%; }
-.tk-demo .foot2 .cur:empty { visibility: hidden; }
-.tk-demo .foot2 .act { color: var(--fg); font-weight: 500; }
-.tk-demo .foot2 kbd { font: 500 11px/19px inherit; font-family: inherit; min-width: 19px; padding: 0 4px; text-align: center; border-radius: 5px; background: none; color: var(--muted);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent); }
-.tk-demo .foot2 .hk i { width: 1px; height: 14px; margin: 0 5px; background: color-mix(in srgb, var(--fg) 15%, transparent); }
-.tk-demo .toast { position: absolute; left: 50%; bottom: 62px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 13.5px; font-weight: 500;
+.tk-ic.lg { width: 52px; height: 52px; border-radius: 12px; font-size: 21px; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.3), 0 2px 4px rgba(0,0,0,.2); }
+.tk-ic.folder { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M1 6.5a2.5 2.5 0 0 1 2.500-2.500h5.700a2.500 2.500 0 0 1 1.800.8L12.500 6.500H22.500a2.500 2.500 0 0 1 2.500 2.500V15H1z' fill='%233d95e6'/%3E%3Crect x='1' y='8.500' width='24' height='14' rx='2.500' fill='%2364b7f8'/%3E%3C/svg%3E") center / 100% no-repeat; border-radius: 0; box-shadow: none; }
+.tk-demo .toast { position: absolute; left: 50%; bottom: 22px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 13.5px; font-weight: 500;
   padding: 9px 16px; border-radius: 999px; transition: opacity .2s, transform .25s cubic-bezier(.2,.7,.2,1); white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
 .tk-demo .toast.show { opacity: 1; transform: translate(-50%, 0); }
-.tk-demo .caret { display: inline-block; width: 2px; }
 
 /* Cifras */
 .tk-figs { padding: 72px 0 40px; }
@@ -696,14 +708,17 @@ html.embed .p-hero { padding-top: 48px; }
 .tk-sc kbd { font-family: var(--font); font-size: 13px; min-width: 26px; height: 26px; border-bottom-width: 1px; background: var(--surface-2); border-color: transparent; }
 .tk-keys .hint { margin-top: 22px; font-size: 15px; color: var(--muted); }
 
-/* A tu manera: un campo de color */
-.tk-own { margin-top: clamp(110px, 12vw, 170px); background: color-mix(in srgb, var(--tk-acc) 14%, var(--bg)); padding: clamp(72px, 8vw, 120px) 0; transition: background .4s; }
+/* A tu manera: las dos ventanas del buscador */
+.tk-own { margin-top: clamp(110px, 12vw, 170px); background: color-mix(in srgb, var(--tk-acc) 14%, var(--bg)); padding: clamp(72px, 8vw, 120px) 0; }
 .tk-own .cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .tk-own .shot2 > div { filter: drop-shadow(0 30px 50px var(--shadow)); }
-.tk-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.tk-swatches button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--c); cursor: pointer; transition: transform .15s; position: relative; }
-.tk-swatches button:hover { transform: scale(1.1); }
-.tk-swatches button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: #fff; }
+.tk-own .styles { position: relative; }
+.tk-own .styles .mock { display: block; transition: opacity .35s, transform .45s cubic-bezier(.2,.7,.2,1); }
+.tk-own .styles .mock + .mock { position: absolute; inset: 0; }
+.tk-own .styles .mock.off { opacity: 0; transform: scale(.98); pointer-events: none; }
+.tk-seg { display: inline-flex; gap: 2px; margin-top: 30px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.tk-seg button { font: inherit; font-size: 16px; font-weight: 500; color: var(--fg); background: none; border: 0; border-radius: 999px; height: 44px; padding: 0 24px; cursor: pointer; transition: background .2s, color .2s; }
+.tk-seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 600; }
 .tk-own ul { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 14px; }
 .tk-own li { font-size: 16px; line-height: 1.5; }
 .tk-own li b { font-weight: 600; }
@@ -791,11 +806,15 @@ html.embed .tk-hero { padding-top: 40px; }
   .tk .tk-w { padding-inline: 20px; }
   .tk-desk { width: 100%; border-radius: 0; }
   .tk-menubar .mb-l span:nth-child(n+4) { display: none; }
-  .tk-demo .res { height: 372px; }
+  .tk-demo .bar { height: 54px; padding-inline: 16px; }
+  .tk-demo .flt { height: 54px; padding: 0 6px; }
+  .tk-demo .flt button { width: 38px; height: 42px; }
+  .tk-demo .flt button:nth-child(2):not([aria-pressed="true"]), .tk-demo .flt button:nth-child(3):not([aria-pressed="true"]) { display: none; }
+  .tk-demo .fmenu { top: 64px; }
+  .tk-demo .pane { height: 420px; }
   .tk-demo .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tk-demo .icons .dc:nth-child(n+5) { display: none; }
   .tk-demo .dr .s { display: none; }
-  .tk-demo .foot2 .hk { display: none; }
   .tk-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .tk-sq { padding: 14px; border-radius: 16px; }
   .tk-sq p { font-size: 12.5px; }
@@ -888,7 +907,7 @@ if (/[?&]embed=1/.test(location.search)) {
     <div class="lz-scroll">
     <div class="lz-body" id="lz-body">
       <div class="apps" id="apps">
-        <article class="app" data-name="tecla" data-date="2026-12-22" data-cats="dia" data-search="tecla lanzador cristal categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
+        <article class="app" data-name="tecla" data-date="2026-12-22" data-cats="dia" data-search="tecla lanzador cristal islas categorias buscar calculadora portapapeles eventos videollamadas ia voz dictado capturas grabar pantalla video gif musica reproductor canciones winamp listas inteligentes playlists recordatorios periodicos tareas sync spotify reasignar teclas colores sonidos teclado mecanico mechvibes nk cream holy panda tealios biscuit 2fa totp autenticador codigos etiquetas tags id3 editar musica whatsapp slack mensajes espacios de trabajo workspaces ventanas ocr texto pantalla gifs favoritos energia bateria mantener despierto accesibilidad portada llamar claude code vscode enlaces rapidos varias webs" style="--accent: var(--tecla)">
           <a class="app-open" href="#tecla"><span class="appicon" data-mock="icon-tecla"></span><div class="app-txt"><h2 class="app-name">Tecla</h2><span class="app-kind">Lanzador y productividad</span></div></a>
           <a class="app-dl" href="Tecla.zip" download aria-label="Descargar Tecla" title="Descargar Tecla"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.5v8M4.5 7.3L8 10.8l3.5-3.5M3.5 13.5h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="app-more" hidden><span class="ver">v0.2</span><p class="app-desc">Todo el Mac a una tecla: apps, archivos, calculadora, divisas, eventos, videollamadas, IA, música, portapapeles y capturas, en español.</p><p class="app-date">Última actualización: 22 dic. 2026</p></div>
@@ -1513,15 +1532,15 @@ if (/[?&]embed=1/.test(location.search)) {
             <span class="lead-ic" aria-hidden="true"></span>
             <input type="text" spellcheck="false" autocomplete="off" aria-label="Buscar en la demostración de Tecla" placeholder="Buscar en Tecla">
           </div>
-          <div class="chips" aria-hidden="true"><span class="on">Todo</span><span>Apps</span><span>Comandos</span><span>Carpetas</span><span>Marcadores</span><span>Enlaces</span><span>Música</span><span>Portapapeles</span><span>Emojis</span></div>
-          <div class="res" aria-live="polite"></div>
-          <div class="foot2"><span class="cur"></span><span class="hk"><span class="act">Abrir</span> <kbd>↵</kbd><i></i>Acciones <kbd>⌘</kbd><kbd>K</kbd></span></div>
+          <div class="flt" role="group" aria-label="Categorías"></div>
+          <div class="fmenu" hidden></div>
+          <div class="pane"><div class="res" aria-live="polite"></div></div>
           <div class="toast" role="status"></div>
         </div>
       </div>
     </div>
     <div class="tk-w tk-tries">
-      <p>Es la app de verdad, en pequeño: escribe en el panel o toca un ejemplo.</p>
+      <p>Es la app de verdad, en pequeño: escribe, cambia de categoría o toca un ejemplo.</p>
       <div class="row">
         <button class="tk-try" type="button" data-q="100 usd en eur"><b>divisas</b>100 usd en eur</button>
         <button class="tk-try" type="button" data-q="evento Reunión con Ana mañana 10:00 meet"><b>evento</b>Reunión con Ana mañana 10:00</button>
@@ -1554,13 +1573,13 @@ if (/[?&]embed=1/.test(location.search)) {
         <div class="tk-steps">
           <article class="tk-step" data-shot="0">
             <h3>Se ve como las apps de macOS.</h3>
-            <p>Deja ver lo que hay detrás y queda bien en claro y en oscuro. Al abrir, lo que más usas en iconos grandes; debajo, el resto.</p>
+            <p>Piezas sueltas de cristal que dejan ver lo que hay detrás, en claro y en oscuro. Al abrir, lo que más usas en iconos grandes; debajo, el resto.</p>
             <ul>
-              <li><b>Once categorías</b>: Todo, Apps, Comandos, Carpetas, Marcadores, Enlaces, Terminal, Ajustes, Música, Portapapeles y Emojis. <kbd>⇥</kbd> pasa a la siguiente.</li>
-              <li><b>En cada una, lo más usado arriba</b> y el resto agrupado: Ventanas, Sistema, Música…</li>
-              <li><b>Las flechas</b> recorren iconos y lista; el pie dice qué hay elegido y qué hará ↵.</li>
+              <li><b>Once categorías</b>: Todo, Apps, Comandos, Carpetas, Marcadores, Enlaces, Ajustes, Música, Portapapeles, Emojis y GIFs. <kbd>⇥</kbd> pasa a la siguiente.</li>
+              <li><b>Las tuyas, a mano</b>: ponlas en el orden que quieras. Las dos primeras tienen su icono y el resto va en «···».</li>
+              <li><b>Las flechas</b> recorren iconos y lista, y la fila elegida dice qué hará ↵.</li>
             </ul>
-            <div class="inline-shot"><span class="mock" data-mock="comandos" role="img" aria-label="La categoría Comandos de Tecla: lo más usado en iconos y debajo los comandos de Ventanas y Sistema"></span></div>
+            <div class="inline-shot"><span class="mock" data-mock="comandos" role="img" aria-label="La categoría Comandos de Tecla, con la búsqueda, los filtros y el contenido en piezas sueltas de cristal: lo más usado en iconos y debajo el resto de comandos"></span></div>
           </article>
           <article class="tk-step" data-shot="1">
             <h3>Lo encuentra todo, sin ratón.</h3>
@@ -1690,17 +1709,9 @@ if (/[?&]embed=1/.test(location.search)) {
   <section class="tk-own" aria-labelledby="tk-own-h">
     <div class="tk-w cols">
       <div>
-        <h2 class="tk-h" id="tk-own-h" data-in>Tu color, tus atajos.</h2>
-        <p class="tk-sub" data-in style="--d:1">Claro, oscuro o el del sistema, en tres tamaños. Lo elegido, en gris neutro o con tu color: pruébalo aquí y mira cómo cambia la página.</p>
-        <div class="tk-swatches" role="group" aria-label="Color de acento" data-in style="--d:2">
-          <button type="button" style="--c:#8e8e93" data-c="#8e8e93" aria-label="Gris neutro" aria-pressed="false"></button>
-          <button type="button" style="--c:#7b59ee" data-c="#7b59ee" aria-label="Violeta" aria-pressed="true"></button>
-          <button type="button" style="--c:#16b596" data-c="#16b596" aria-label="Turquesa" aria-pressed="false"></button>
-          <button type="button" style="--c:#0a84ff" data-c="#0a84ff" aria-label="Azul" aria-pressed="false"></button>
-          <button type="button" style="--c:#e5383b" data-c="#e5383b" aria-label="Rojo" aria-pressed="false"></button>
-          <button type="button" style="--c:#ff375f" data-c="#ff375f" aria-label="Rosa" aria-pressed="false"></button>
-          <button type="button" style="--c:#f29a2b" data-c="#f29a2b" aria-label="Naranja" aria-pressed="false"></button>
-        </div>
+        <h2 class="tk-h" id="tk-own-h" data-in>Tu ventana, tus atajos.</h2>
+        <p class="tk-sub" data-in style="--d:1">El buscador, en islas o de una pieza. En claro, en oscuro o como esté el sistema, con el cristal más o menos opaco. Compara las dos.</p>
+        <div class="tk-seg" role="group" aria-label="Ventana del buscador" data-in style="--d:2"><button type="button" data-style="islas" aria-pressed="true">Islas</button><button type="button" data-style="unificada" aria-pressed="false">Unificada</button></div>
         <ul data-in style="--d:3">
           <li><b>Alias y atajos globales</b> para cualquier app, comando o enlace.</li>
           <li><b>Reasignar teclas</b>: F13, Ayuda o Insert pasan a ser otra tecla o lanzan lo que quieras.</li>
@@ -1708,7 +1719,7 @@ if (/[?&]embed=1/.test(location.search)) {
           <li><b>Configuración compartida</b>: un archivo en Drive que mantiene igual a todo el equipo.</li>
         </ul>
       </div>
-      <div class="shot2" data-in style="--d:2"><div><span class="mock" data-mock="settings" role="img" aria-label="Ajustes de Tecla, Apariencia: claro u oscuro, color de acento, tamaño de la interfaz y resultados destacados"></span></div></div>
+      <div class="shot2" data-in style="--d:2"><div class="styles"><span class="mock" data-mock="home" data-style="islas" role="img" aria-label="La ventana en islas: la búsqueda, los filtros y los resultados, en tres piezas de cristal"></span><span class="mock off" data-mock="unificada" data-style="unificada" role="img" aria-label="La ventana unificada: todo en una pieza, con las categorías en una fila" aria-hidden="true"></span></div></div>
     </div>
   </section>
 
@@ -2302,6 +2313,10 @@ if (/[?&]embed=1/.test(location.search)) {
   // Una entrada por cambio, de la más reciente a la más antigua. Tipos: nueva (app nueva), novedad, mejora, arreglo.
   // Al publicar algo nuevo, se añade arriba; la vista completa y el resumen del inicio salen de aquí.
   var CHANGES = [
+    { d: "2026-12-22", app: "tecla", type: "novedad", t: "El buscador, en islas",
+      x: "La ventana de Tecla se separa en piezas de cristal: la búsqueda, los filtros, el contenido y el reproductor. Los filtros son iconos: Todo, tus dos primeras categorías y el resto en «···»; el orden lo pones en Ajustes → Apariencia. Es la forma de serie, también al actualizar. Si prefieres la ventana de una pieza, con la fila de categorías, elige «Unificada» en esa misma página: las dos miden lo mismo." },
+    { d: "2026-12-22", app: "tecla", type: "mejora", t: "Más limpio: adiós al pie y a los títulos",
+      x: "El pie desaparece y lo que hará ↵ se lee en la fila elegida; en las demás, su alias y su atajo en lugar del tipo. Los títulos de grupo solo salen al buscar. Lo elegido se marca en blanco y el cristal deja ver más lo de detrás; el color de acento se va de Ajustes. Con el botón derecho en cualquier resultado se abre el menú de acciones (⌘K)." },
     { d: "2026-12-22", app: "tecla", type: "mejora", t: "Un pie más limpio y las acciones a mano",
       x: "El pie de Tecla ya no es una franja: son dos cápsulas que flotan sobre la lista, que se ve pasar por debajo y se apaga. A la izquierda, dónde estás; a la derecha, la acción principal y «Acciones ⌘K». El menú de acciones sale de ese botón, se filtra escribiendo, agrupa las acciones y deja las que borran al final, en rojo. En Colores, los formatos se copian desde «Copiar como…» (⇧⌘C). Las cápsulas están en todas las pantallas, también en el test de velocidad, la salida de los comandos y el formulario de enlaces." },
     { d: "2026-12-22", app: "tecla", type: "arreglo", t: "El menú de acciones se cierra al cambiar de categoría",
@@ -2903,14 +2918,14 @@ if (/[?&]embed=1/.test(location.search)) {
   // Se dibuja ya en claro u oscuro (no pasa por toLight): todo va dentro de keep().
   function tpal() {
     return LIGHT
-      ? { panel: "#f4f4f7", panelO: 0.94, ink: "#1d1d1f", sub: "rgba(29,29,31,.6)", ter: "rgba(29,29,31,.42)", line: "rgba(0,0,0,.08)",
-          chip: "rgba(0,0,0,.05)", chipOn: "rgba(28,28,34,.84)", chipOnInk: "#fff", sel: "rgba(0,0,0,.09)", pill: "rgba(0,0,0,.07)",
-          card: "rgba(255,255,255,.7)", rim: "rgba(0,0,0,.12)" }
-      : { panel: "#25262b", panelO: 0.92, ink: "#f5f5f7", sub: "rgba(245,245,247,.64)", ter: "rgba(245,245,247,.42)", line: "rgba(255,255,255,.10)",
-          chip: "rgba(255,255,255,.08)", chipOn: "rgba(255,255,255,.88)", chipOnInk: "#1d1d1f", sel: "rgba(255,255,255,.14)", pill: "rgba(255,255,255,.10)",
-          card: "rgba(255,255,255,.06)", rim: "rgba(255,255,255,.13)" };
+      ? { panel: "#eff0f5", ink: "#1b1b1e", sub: "rgba(27,27,30,.66)", ter: "rgba(27,27,30,.45)", line: "rgba(0,0,0,.08)",
+          chip: "#fff", chipOn: "#444446", chipOnInk: "#fff", sel: "#fff", pill: "rgba(0,0,0,.08)", cap: "rgba(0,0,0,.24)", track: "rgba(0,0,0,.07)",
+          card: "rgba(255,255,255,.7)", rim: "rgba(0,0,0,.09)" }
+      : { panel: "#2c2e3c", ink: "#f4f4f6", sub: "rgba(244,244,246,.68)", ter: "rgba(244,244,246,.48)", line: "rgba(255,255,255,.1)",
+          chip: "rgba(255,255,255,.1)", chipOn: "#e4e4e7", chipOnInk: "#17171a", sel: "rgba(255,255,255,.17)", pill: "rgba(255,255,255,.12)", cap: "rgba(255,255,255,.28)", track: "rgba(255,255,255,.1)",
+          card: "rgba(255,255,255,.07)", rim: "rgba(255,255,255,.18)" };
   }
-  var CHIPS = ["Todo", "Apps", "Comandos", "Carpetas", "Marcadores", "Enlaces", "Terminal", "Ajustes", "Música", "Portapapeles", "Emojis"];
+  var CHIPS = ["Todo", "Apps", "Comandos", "Carpetas", "Marcadores", "Enlaces", "Ajustes", "Música", "Portapapeles", "Emojis"];
   // Aclara un color hacia el blanco (para el brillo de arriba de los iconos).
   function lighten(hex, t) {
     var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -2928,15 +2943,6 @@ if (/[?&]embed=1/.test(location.search)) {
     if (r.due) s += '<circle cx="' + (x + size - 2) + '" cy="' + (y + 2) + '" r="' + Math.max(5, size * 0.17) + '" fill="#ff9f0a"/>' +
       '<text x="' + (x + size - 2) + '" y="' + (y + 2 + size * 0.07) + '" font-size="' + Math.max(8, size * 0.2) + '" font-weight="800" fill="#fff" text-anchor="middle">!</text>';
     return s;
-  }
-  // Símbolos de la cabecera, dibujados a mano.
-  function hsym(name, cx, cy, c) {
-    if (name === "search") return '<circle cx="' + (cx - 2) + '" cy="' + (cy - 2) + '" r="7.5" fill="none" stroke="' + c + '" stroke-width="2.2"/><path d="M' + (cx + 3.5) + ' ' + (cy + 3.5) + ' L' + (cx + 9) + ' ' + (cy + 9) + '" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"/>';
-    if (name === "grid") return [[-6, -6], [1, -6], [-6, 1], [1, 1]].map(function (p) { return '<rect x="' + (cx + p[0]) + '" y="' + (cy + p[1]) + '" width="5" height="5" rx="1.4" fill="none" stroke="' + c + '" stroke-width="1.5"/>'; }).join("");
-    if (name === "list") return [-5, 0, 5].map(function (d) { return '<circle cx="' + (cx - 6) + '" cy="' + (cy + d) + '" r="1.2" fill="' + c + '"/><path d="M' + (cx - 2.5) + ' ' + (cy + d) + ' H' + (cx + 7) + '" stroke="' + c + '" stroke-width="1.5" stroke-linecap="round"/>'; }).join("");
-    if (name === "gear") return '<circle cx="' + cx + '" cy="' + cy + '" r="6.4" fill="none" stroke="' + c + '" stroke-width="2.6" stroke-dasharray="2.4 2.62"/><circle cx="' + cx + '" cy="' + cy + '" r="4.6" fill="none" stroke="' + c + '" stroke-width="1.5"/><circle cx="' + cx + '" cy="' + cy + '" r="1.6" fill="none" stroke="' + c + '" stroke-width="1.3"/>';
-    if (name === "more") return [-6, 0, 6].map(function (d) { return '<circle cx="' + (cx + d) + '" cy="' + cy + '" r="1.6" fill="' + c + '"/>'; }).join("");
-    return "";
   }
   // Los símbolos de la barra lateral de Música (cola, favoritos, álbumes, artistas, listas, recientes).
   function msym(name, cx, cy, c, on) {
@@ -3005,7 +3011,7 @@ if (/[?&]embed=1/.test(location.search)) {
     s += '<text x="' + x + '" y="' + (y + 95) + '" font-size="13" fill="' + P.sub + '">' + esc(n.d) + '</text>';
     s += '<text x="' + x + '" y="' + (y + 116) + '" font-size="10.5" fill="' + P.sub + '">1:24</text><text x="' + right + '" y="' + (y + 116) + '" font-size="10.5" text-anchor="end" fill="' + P.sub + '">−2:18</text>';
     var px = x + 30, pw = right - 34 - px;
-    s += '<rect x="' + px + '" y="' + (y + 110.5) + '" width="' + pw + '" height="3" rx="1.5" fill="' + P.sel + '"/><rect x="' + px + '" y="' + (y + 110.5) + '" width="' + (pw * 0.38) + '" height="3" rx="1.5" fill="url(#qpr)"/>';
+    s += '<rect x="' + px + '" y="' + (y + 110.5) + '" width="' + pw + '" height="3" rx="1.5" fill="' + P.track + '"/><rect x="' + px + '" y="' + (y + 110.5) + '" width="' + (pw * 0.38) + '" height="3" rx="1.5" fill="url(#qpr)"/>';
     // El violeta y el turquesa de Tecla, como en la barra del reproductor.
     var grad = function (id, x1, x2) { defs[id] = '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="0" x2="' + x2 + '" y2="0"><stop offset="0" stop-color="#8c6cf5"/><stop offset="1" stop-color="#1fc7a8"/></linearGradient>'; };
     grad("qpr", px, px + pw * 0.38); grad("qsp", right - 90, right - 2);
@@ -3021,126 +3027,138 @@ if (/[?&]embed=1/.test(location.search)) {
     s += '<text x="' + (gx + 10) + '" y="' + y + '" font-size="10.5" font-weight="600" letter-spacing=".8" fill="' + P.sub + '">' + esc(q.title.toUpperCase()) + '</text>';
     y += 10;
     q.next.forEach(function (c, i) {
-      s += cover(c, gx + 10, y + 7, 24, 5, "cv" + (i + 1), defs);
-      s += '<text x="' + (gx + 45) + '" y="' + (y + 24) + '" font-size="14" font-weight="500" fill="' + P.ink + '">' + esc(c.t) + '<tspan dx="10" font-size="13" font-weight="400" fill="' + P.sub + '">' + esc(c.a + " · " + c.d) + '</tspan></text>';
-      s += '<text x="' + (gx + gw - 12) + '" y="' + (y + 24) + '" font-size="12" text-anchor="end" fill="' + P.sub + '">' + c.k + '</text>';
-      y += 38;
+      s += cover(c, gx + 12, y + 9, 26, 5, "cv" + (i + 1), defs);
+      s += '<text x="' + (gx + 49) + '" y="' + (y + 27) + '" font-size="14.5" font-weight="500" fill="' + P.ink + '">' + esc(c.t) + '<tspan dx="10" font-size="13" font-weight="400" fill="' + P.sub + '">' + esc(c.a + " · " + c.d) + '</tspan></text>';
+      s += '<text x="' + (gx + gw - 12) + '" y="' + (y + 27) + '" font-size="12" text-anchor="end" fill="' + P.sub + '">' + c.k + '</text>';
+      y += 44;
     });
     return s;
   }
 
-  function launcher(spec) {
-    var P = tpal(), W = 760, H = spec.h || 540, defs = {}, s = "", chip = spec.category || "Todo";
-    // Sobre el escritorio, el panel deja ver lo de detrás (el fondo difuminado lo pinta glassDesk).
-    if (spec.glass) P.panelO = LIGHT ? 0.7 : 0.62;
-    var item = pickItem(spec);
-    s += '<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="24" fill="' + P.panel + '" fill-opacity="' + P.panelO + '" stroke="' + P.rim + '"/>';
-    // Cabecera: el icono del resultado que abrirá ↵ (o la lupa), el texto y los botones.
-    if (spec.query && item) s += ticon(item, 22, 22, 30, defs);
-    else s += hsym("search", 37, 38, P.ter);
-    if (spec.query) s += '<text x="66" y="47" font-size="26" fill="' + P.ink + '">' + esc(spec.query) + '<tspan fill="' + P.ink + '" font-weight="200">|</tspan></text>';
-    else s += '<text x="64" y="47" font-size="26" fill="' + P.ter + '"><tspan fill="' + P.ink + '" font-weight="200">|</tspan>' + esc(spec.placeholder || (chip === "Todo" ? "Buscar en Tecla" : chip)) + '</text>';
-    var bx = W - 30;
-    if (item && !spec.noActions) { s += hsym("more", bx, 38, P.sub); bx -= 34; }
-    s += hsym("gear", bx, 38, P.sub); bx -= 34;
-    s += hsym(spec.list ? "list" : "grid", bx, 38, P.sub);
-    s += '<line x1="16" y1="76.5" x2="' + (W - 16) + '" y2="76.5" stroke="' + P.line + '"/>';
-    // Categorías
-    // Las que no caben se desvanecen con una máscara (sin pintar encima: el panel es translúcido).
-    s += '<defs><linearGradient id="chipfade" gradientUnits="userSpaceOnUse" x1="' + (W - 120) + '" y1="0" x2="' + (W - 26) + '" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
-         '<mask id="chipmask"><rect x="0" y="76" width="' + W + '" height="44" fill="url(#chipfade)"/></mask></defs><g mask="url(#chipmask)">';
-    var cx = 22;
-    (spec.chips || CHIPS).forEach(function (c) {
-      var cw = w(c, 13.5) + 20, on = c === chip;
-      s += '<rect x="' + cx + '" y="84" width="' + cw + '" height="27" rx="9" fill="' + (on ? P.chipOn : P.chip) + '"/>' +
-           '<text x="' + (cx + cw / 2) + '" y="102" font-size="13.5" font-weight="500" text-anchor="middle" fill="' + (on ? P.chipOnInk : P.sub) + '">' + c + '</text>';
-      cx += cw + 8;
+  // Los iconos de los filtros de Tecla, en una rejilla de 24 con el mismo trazo (los usa también la demo de su página).
+  var FILTERS = window.TK_FILTERS = {
+    "Todo": '<circle cx="10.9" cy="10.9" r="6.9"/><path d="m16 16 4.4 4.4"/>',
+    "Apps": '<rect x="3.9" y="3.9" width="6.6" height="6.6" rx="1.8"/><rect x="13.5" y="3.9" width="6.6" height="6.6" rx="1.8"/><rect x="3.9" y="13.5" width="6.6" height="6.6" rx="1.8"/><rect x="13.5" y="13.5" width="6.6" height="6.6" rx="1.8"/>',
+    "Comandos": '<rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.8"/><path d="m7.4 9.4 2.8 2.6-2.8 2.6M12.6 14.7h4"/>',
+    "Carpetas": '<path d="M3.5 17.7V6.5a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.5.7l1.3 1.6h6.6a2 2 0 0 1 2 2v8.9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>',
+    "Enlaces": '<path d="M10.2 13.8a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.3 1.3"/><path d="M13.8 10.2a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.3-1.3"/>',
+    "Ajustes": '<rect x="3.2" y="6.4" width="17.6" height="11.2" rx="5.6"/><circle cx="15.2" cy="12" r="2.7"/>',
+    "Música": '<circle cx="6.7" cy="17.6" r="2.7"/><circle cx="17.3" cy="15.7" r="2.7"/><path d="M9.4 17.6V6.6L20 4.5v11.2M9.4 10.2 20 8.1"/>',
+    "Portapapeles": '<path d="M15.6 5.1h1.6a2 2 0 0 1 2 2v11.8a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2V7.1a2 2 0 0 1 2-2h1.6"/><rect x="8.4" y="3.1" width="7.2" height="4" rx="1.3"/><path d="M8.6 12h6.8M8.6 16h4.4"/>',
+    "Más": '<path d="M5.6 12h.01M12 12h.01M18.4 12h.01" stroke-width="3.3"/>'
+  };
+  function fsym(name, cx, cy, size, c) {
+    return '<g transform="translate(' + (cx - size / 2) + ',' + (cy - size / 2) + ') scale(' + (size / 24) + ')" fill="none" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + FILTERS[name] + '</g>';
+  }
+  // Una pieza de la ventana: en islas hay varias; en la unificada, una sola.
+  function piece(P, x, y, pw, ph, r) {
+    return '<rect x="' + (x + 0.5) + '" y="' + (y + 0.5) + '" width="' + (pw - 1) + '" height="' + (ph - 1) + '" rx="' + (r - 0.5) + '" fill="' + P.panel + '" stroke="' + P.rim + '"/>';
+  }
+  // Teclas sueltas, con filo, que acaban en `right`. Devuelve también dónde empiezan.
+  function caps(P, right, cy, list) {
+    var s = "", x = right;
+    list.slice().reverse().forEach(function (k) {
+      var kw = Math.max(19, w(k, 11) + 8);
+      x -= kw;
+      s += '<rect x="' + (x + 0.5) + '" y="' + (cy - 9) + '" width="' + (kw - 1) + '" height="18" rx="5" fill="none" stroke="' + P.cap + '"/>' +
+        '<text x="' + (x + kw / 2) + '" y="' + (cy + 4) + '" font-size="11" font-weight="500" text-anchor="middle" fill="' + P.sub + '">' + esc(k) + '</text>';
+      x -= 3;
     });
-    s += '</g>';
-    var y = 124, idx = 0, bottom = H - 40, want = spec.selected || 0;
-    // Música: barra lateral (icono y nombre debajo) y la cola a la derecha.
-    var gx = 16, gw = W - 32;
+    return { svg: s, x: x + 3 };
+  }
+  // Lo que hará ↵, a la derecha de lo elegido.
+  function doIt(P, right, cy, label) {
+    var k = caps(P, right, cy, ["↵"]);
+    return k.svg + '<text x="' + (k.x - 7) + '" y="' + (cy + 4.5) + '" font-size="13" font-weight="600" text-anchor="end" fill="' + P.ink + '">' + esc(label) + '</text>';
+  }
+
+  // La ventana del buscador, con las medidas de la app: en islas (de serie) o, con `unified`, de una pieza.
+  function launcher(spec) {
+    var P = tpal(), U = spec.unified, W = U ? 800 : 780, H = spec.h || 564, defs = {}, s = "", chip = spec.category || "Todo", item = pickItem(spec);
+    var head = U ? 72 : 62, top = U ? 0 : 72, right = U ? W - 24 : W - 24, mid = head / 2, fw = W;
+    if (U) s += piece(P, 0, 0, W, H, 24);
+    else {
+      // Los filtros: «Todo» y las dos primeras categorías activas; el resto, en «···» (o la elegida, en su sitio).
+      var shown = ["Todo", "Apps", "Comandos"], fl = shown.concat(shown.indexOf(chip) < 0 ? chip : "Más");
+      fw = W - 10 - 208;
+      s += piece(P, 0, 0, fw, head, head / 2) + piece(P, W - 208, 0, 208, head, head / 2) + piece(P, 0, top, W, H - top, 30);
+      fl.forEach(function (f, i) {
+        var x = W - 208 + 9 + i * 48, on = f === chip;
+        if (on) s += '<rect x="' + x + '" y="9" width="46" height="44" rx="22" fill="' + P.sel + '"/>';
+        s += fsym(f, x + 23, mid, 21, on ? P.ink : P.sub);
+      });
+    }
+    // Cabecera: el icono del resultado que abrirá ↵ (o la marca de Tecla, o el dibujo de la categoría) y el texto.
+    var fs = U ? 28 : 24, hx = U ? 23 : 20;
+    if (spec.query && item) s += ticon(item, hx, mid - 13, 27, defs);
+    else if (chip === "Todo") s += appMark(hx + 1, mid - 13, 25);
+    else s += fsym(chip, hx + 13, mid, 25, P.ter);
+    var caret = '<tspan fill="' + P.ink + '" font-weight="200">|</tspan>';
+    s += '<text x="' + (hx + 37) + '" y="' + (mid + fs * 0.35) + '" font-size="' + fs + '" letter-spacing="-.3" fill="' + (spec.query ? P.ink : P.sub) + '">' +
+      (spec.query ? esc(spec.query) + caret : caret + esc(chip === "Todo" ? "Buscar en Tecla" : chip)) + '</text>';
+    if (spec.queue) s += doIt(P, fw - 16, mid, spec.action);
+    if (U) {
+      // La fila de categorías: las que no caben se desvanecen con una máscara.
+      s += '<line x1="20" y1="' + (head + 0.5) + '" x2="' + (W - 20) + '" y2="' + (head + 0.5) + '" stroke="' + P.line + '"/>';
+      s += '<defs><linearGradient id="chipfade" gradientUnits="userSpaceOnUse" x1="' + (W - 120) + '" y1="0" x2="' + (W - 26) + '" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+           '<mask id="chipmask"><rect x="0" y="76" width="' + W + '" height="44" fill="url(#chipfade)"/></mask></defs><g mask="url(#chipmask)">';
+      var cx = 24;
+      CHIPS.forEach(function (c) {
+        var cw = w(c, 14) + 22, on = c === chip;
+        s += '<rect x="' + cx + '" y="85" width="' + cw + '" height="27" rx="9" fill="' + (on ? P.chipOn : P.chip) + '"/>' +
+             '<text x="' + (cx + cw / 2) + '" y="103" font-size="14" font-weight="' + (on ? 600 : 400) + '" text-anchor="middle" fill="' + (on ? P.chipOnInk : P.ink) + '">' + c + '</text>';
+        cx += cw + 9;
+      });
+      s += '</g>';
+    }
+    var pad = U ? 14 : 12, cell = U ? 96 : 102, big = U ? 46 : 52, rh = U ? 40 : 44, ic = U ? 24 : 26, tx = pad + 12 + ic + 11;
+    var y = U ? 112 : top, idx = 0, want = spec.selected || 0, gx = pad, gw = W - pad * 2;
+    // Música: la barra lateral, centrada en vertical (icono y nombre debajo), y la cola a la derecha.
     if (spec.tabs) {
-      var sbw = 84, top = y + 10, avail = bottom - 86 - top - 8, th = Math.min(64, Math.floor(avail / spec.tabs.length)), ty = top + Math.max(0, (avail - spec.tabs.length * th) / 2);
+      var th = 64, ty = y + (H - y - spec.tabs.length * th + 4) / 2;
       spec.tabs.forEach(function (t, i) {
         var on = i === spec.tab, c = on ? P.ink : P.sub;
-        if (on) s += '<rect x="10" y="' + ty + '" width="' + sbw + '" height="' + (th - 4) + '" rx="12" fill="' + P.sel + '"/>';
-        s += msym(t[1], 10 + sbw / 2, ty + 21, c, on);
-        s += '<text x="' + (10 + sbw / 2) + '" y="' + (ty + 47) + '" font-size="11" font-weight="600" text-anchor="middle" fill="' + c + '">' + esc(t[0]) + '</text>';
+        if (on) s += '<rect x="10" y="' + ty + '" width="84" height="60" rx="11" fill="' + P.sel + '"/>';
+        s += msym(t[1], 52, ty + 21, c, on);
+        s += '<text x="52" y="' + (ty + 47) + '" font-size="11" font-weight="600" text-anchor="middle" fill="' + c + '">' + esc(t[0]) + '</text>';
         ty += th;
       });
-      gx = 10 + sbw + 6; gw = W - gx - 10; y += 8;
+      gx = 112; gw = W - gx - pad; y += 10;
     }
     if (spec.queue) s += queueView(spec.queue, P, gx, gw, y, defs);
     (spec.sections || []).forEach(function (sec, si) {
-      if (y + 30 > bottom) return;
-      if (si > 0 && !spec.sections[si - 1].icons) y += 8;
-      s += '<text x="26" y="' + (y + 15) + '" font-size="12" font-weight="600" fill="' + P.sub + '">' + esc(sec.title) + '</text>';
-      y += 24;
+      // Los títulos ordenan lo que se busca; sin escribir, los grupos se separan solo con aire.
+      if (spec.query) {
+        y += si ? 34 : 37;
+        s += '<text x="' + (pad + 12) + '" y="' + (y - 9) + '" font-size="10.5" font-weight="600" letter-spacing=".9" fill="' + P.sub + '">' + esc(sec.title.toUpperCase()) + '</text>';
+      } else y += !si ? (U ? 12 : 14) : spec.sections[si - 1].icons ? 12 : 16;
       if (sec.icons) {
-        var cw = (W - 32) / 7;
         sec.icons.forEach(function (r, i) {
-          var x0 = 16 + i * cw;
-          if (idx === want) s += '<rect x="' + (x0 + 3) + '" y="' + y + '" width="' + (cw - 6) + '" height="94" rx="16" fill="' + P.sel + '"/>';
-          s += ticon(r, x0 + cw / 2 - 26, y + 9, 52, defs);
-          s += '<text x="' + (x0 + cw / 2) + '" y="' + (y + 81) + '" font-size="12.5" text-anchor="middle" fill="' + P.ink + '">' + esc(clip(r.t, cw - 8, 12.5)) + '</text>';
+          var x0 = pad + i * (W - pad * 2 - cell) / 6;
+          if (idx === want) s += '<rect x="' + x0 + '" y="' + y + '" width="' + cell + '" height="' + cell + '" rx="' + (U ? 16 : 22) + '" fill="' + P.sel + '"/>';
+          s += ticon(r, x0 + (cell - big) / 2, y + (U ? 15 : 17), big, defs);
+          s += '<text x="' + (x0 + cell / 2) + '" y="' + (y + big + (U ? 33 : 35)) + '" font-size="12" font-weight="500" text-anchor="middle" fill="' + P.ink + '">' + esc(clip(r.t, cell + 6, 12)) + '</text>';
           idx++;
         });
-        y += 106;
+        y += cell;
         return;
       }
       sec.rows.forEach(function (r) {
-        if (y + 40 > bottom) { idx++; return; }
-        var sel = idx === want;
-        if (sel) s += '<rect x="10" y="' + y + '" width="' + (W - 20) + '" height="40" rx="10" fill="' + P.sel + '"/>';
-        s += ticon(r, 22, y + 7, 26, defs);
-        s += '<text x="60" y="' + (y + 25) + '" font-size="14" fill="' + P.ink + '">' + esc(r.t) +
-             (r.s ? '<tspan dx="9" font-size="12.5" fill="' + P.ter + '">' + esc(r.s) + '</tspan>' : '') + '</text>';
-        var right = W - 24;
-        if (r.k) { s += '<text x="' + right + '" y="' + (y + 25) + '" font-size="12" text-anchor="end" fill="' + P.sub + '">' + esc(r.k) + '</text>'; right -= w(r.k, 12) + 10; }
-        if (sel && r.keys) { var k = pill(P, right, y + 11, r.keys.join("")); s += k.svg; right = k.x; }
-        if (sel && r.alias) { var a = pill(P, right, y + 11, r.alias); s += a.svg; }
-        y += 42; idx++;
+        var sel = idx === want, m = y + rh / 2, rx = right;
+        if (sel) s += '<rect x="' + pad + '" y="' + y + '" width="' + (W - pad * 2) + '" height="' + rh + '" rx="' + (U ? 11 : 22) + '" fill="' + P.sel + '"/>';
+        s += ticon(r, pad + 12, m - ic / 2, ic, defs);
+        s += '<text x="' + tx + '" y="' + (m + 5) + '" font-size="14.5" font-weight="500" fill="' + P.ink + '">' + esc(r.t) +
+             (r.s ? '<tspan dx="11" font-size="13" font-weight="400" fill="' + P.sub + '">' + esc(r.s) + '</tspan>' : '') + '</text>';
+        if (sel) s += doIt(P, rx, m, spec.action || "Abrir");
+        else {
+          if (r.keys) { var k = caps(P, rx, m, r.keys); s += k.svg; rx = k.x - 6; }
+          if (r.alias) s += pill(P, rx, m - 9, r.alias).svg;
+        }
+        y += rh; idx++;
       });
-      y += 4;
     });
-    // Pie: dos cápsulas que flotan sobre la lista, que se apaga por debajo (como en Tecla).
-    defs.ftfade = '<linearGradient id="ftfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P.panel + '" stop-opacity="0"/><stop offset=".55" stop-color="' + P.panel + '" stop-opacity=".75"/><stop offset="1" stop-color="' + P.panel + '" stop-opacity=".93"/></linearGradient>';
-    // Con las esquinas de abajo del panel (rx 24), por dentro de su filo.
-    s += '<path d="M1 ' + (H - 78) + 'H' + (W - 1) + 'V' + (H - 24.5) + 'a23.5 23.5 0 0 1 -23.5 23.5H24.5a23.5 23.5 0 0 1 -23.5 -23.5z" fill="url(#ftfade)"/>';
-    s += footCaps(P, W, H, item && item.t, spec.action || "Abrir");
     var d = Object.keys(defs).map(function (k) { return defs[k]; }).join("");
     return svg(W, H, keep('<defs>' + d + '</defs>' + s));
-  }
-
-  // Las dos cápsulas del pie de Tecla: a la izquierda, dónde estás; a la derecha, la acción y «Acciones».
-  function footCaps(P, W, H, left, action) {
-    var s = "";
-    var capFill = LIGHT ? "rgba(255,255,255,.96)" : "rgba(51,51,51,.96)", ph = 32, py = H - 12 - ph, fy = py + 21;
-    function capsule(x, wd) { return '<rect x="' + x + '" y="' + py + '" width="' + wd + '" height="' + ph + '" rx="11" fill="' + capFill + '" stroke="' + P.rim + '" stroke-width=".5"/>'; }
-    function keys(x, list) {   // teclas sueltas, con filo; devuelve el ancho
-      var out = "", cx = x;
-      list.forEach(function (k) {
-        var kw = Math.max(19, w(k, 11) + 8);
-        out += '<rect x="' + cx + '" y="' + (py + 6.5) + '" width="' + kw + '" height="19" rx="5" fill="none" stroke="' + P.ter + '"/>' +
-          '<text x="' + (cx + kw / 2) + '" y="' + (py + 20) + '" font-size="11" font-weight="500" text-anchor="middle" fill="' + P.sub + '">' + esc(k) + '</text>';
-        cx += kw + 3;
-      });
-      return { svg: out, w: cx - x - 3 };
-    }
-    if (left) {
-      var lt = clip(left, 300, 12.5), lw = w(lt, 12.5) + 26;
-      s += capsule(12, lw) + '<text x="25" y="' + fy + '" font-size="12.5" font-weight="500" fill="' + P.ink + '">' + esc(lt) + '</text>';
-    }
-    var a1 = action, k1 = keys(0, ["↵"]), k2 = keys(0, ["⌘", "K"]);
-    var rw = 13 + w(a1, 12.5) + 7 + k1.w + 21 + w("Acciones", 12.5) + 7 + k2.w + 13, rx0 = W - 12 - rw, cx = rx0 + 13;
-    s += capsule(rx0, rw);
-    s += '<text x="' + cx + '" y="' + fy + '" font-size="12.5" font-weight="500" fill="' + P.ink + '">' + esc(a1) + '</text>';
-    cx += w(a1, 12.5) + 7; s += keys(cx, ["↵"]).svg; cx += k1.w + 10;
-    s += '<line x1="' + cx + '" y1="' + (py + 9) + '" x2="' + cx + '" y2="' + (py + 23) + '" stroke="' + P.line + '"/>'; cx += 11;
-    s += '<text x="' + cx + '" y="' + fy + '" font-size="12.5" fill="' + P.sub + '">Acciones</text>';
-    cx += w("Acciones", 12.5) + 7; s += keys(cx, ["⌘", "K"]).svg;
-    return s;
   }
 
   function svg(W, H, body, extra) {
@@ -3165,7 +3183,8 @@ if (/[?&]embed=1/.test(location.search)) {
         { c: "#0a84ff", g: "文", t: "Traducir", s: "Con el traductor de macOS", alias: "tr", k: "Comando" },
         { folder: 1, t: "Descargas", s: "~/Downloads", k: "Carpeta" },
         { c: "#ff2d55", g: "♪", gs: 12, t: "Cambiar la salida de sonido", s: "AirPods, altavoces, pantalla…", k: "Comando" },
-        { c: "#af52de", g: "✦", t: "Preguntar a la IA", s: "Claude · o con el texto seleccionado", alias: "ia", k: "Comando" }] }] },
+        { c: "#af52de", g: "✦", t: "Preguntar a la IA", s: "Claude · o con el texto seleccionado", alias: "ia", k: "Comando" },
+        { c: "#5e5ce6", g: "◧", gs: 12, t: "Mitad izquierda", s: "Ventana activa", keys: ["⌃", "⌥", "←"], k: "Comando" }] }] },
     // Una categoría: lo más usado de ella arriba y el resto agrupado.
     comandos: { category: "Comandos", selected: 0, sections: [
       { title: "Frecuentes", icons: [
@@ -3182,7 +3201,8 @@ if (/[?&]embed=1/.test(location.search)) {
         { c: "#0a84ff", g: "⊡", gs: 12, t: "Centrar", k: "Comando" }] },
       { title: "Sistema", rows: [
         { c: "#8e8e93", g: "⏻", gs: 12, t: "Bloquear pantalla", k: "Comando" },
-        { c: "#ff453a", g: "⌫", gs: 12, t: "Vaciar la papelera", k: "Comando" }] }] },
+        { c: "#ff453a", g: "⌫", gs: 12, t: "Vaciar la papelera", k: "Comando" },
+        { c: "#5e5ce6", g: "☾", gs: 12, t: "No molestar", s: "Activa o desactiva la concentración", k: "Comando" }] }] },
     // Escribiendo: el mejor resultado en iconos y el resto por tipo.
     root: { query: "pa", selected: 0, sections: [
       { title: "Mejor resultado", icons: [
@@ -3197,21 +3217,20 @@ if (/[?&]embed=1/.test(location.search)) {
       { title: "Ajustes del Sistema", rows: [{ c: "#8e8e93", g: "⚙", gs: 12, t: "Pantalla de bloqueo", s: "Ajustes del Sistema", k: "Ajuste" }] },
       { title: "Marcadores", rows: [{ c: "#34a853", g: "G", t: "Panel de Google Workspace", s: "admin.google.com", k: "Chrome" }] },
       { title: "Proyectos", rows: [{ folder: 1, t: "pasatiempos", s: "~/Projects · ↵ VS Code, ⌘↵ Finder", k: "Proyecto" }] }] },
-    evento: { h: 410, query: "evento Reunión con Ana mañana 10:00 1h meet", action: "Crear evento", sections: [
+    evento: { h: 338, query: "evento Reunión con Ana mañana 10:00 meet", action: "Crear evento", sections: [
       { title: "Nuevo evento", rows: [{ c: "#ff3b30", g: "7", t: "Reunión con Ana", s: "mañana, sáb 7 nov · 10:00–11:00 · Google Meet", k: "Evento" }] },
       { title: "Acciones (⌘K)", rows: [
         { c: "#30b0c7", g: "↗", t: "Crear y copiar enlace", s: "El Meet queda guardado en el evento", keys: ["⌘", "↵"], k: "" },
         { c: "#5856d6", g: "@", t: "Crear y enviar invitación por email", s: "Fecha, hora y enlace", keys: ["⌘", "E"], k: "" },
         { c: "#34c759", g: "▶", gs: 9, t: "Crear y abrir la videollamada", keys: ["⇧", "⌘", "↵"], k: "" }] }] },
-    videollamada: { h: 450, query: "videollamada", action: "Abrir Google Meet", sections: [{ title: "Nueva videollamada", rows: [
+    videollamada: { h: 342, query: "videollamada", action: "Abrir Google Meet", sections: [{ title: "Nueva videollamada", rows: [
       { c: "#0f9d58", g: "▶", gs: 9, t: "Google Meet", s: "Reunión nueva con tu cuenta de Google", k: "Videollamada" },
       { c: "#1a73e8", g: "▶", gs: 9, t: "Jitsi Meet", s: "meet.jit.si/Tecla-Faro-Menta-Lince-482", k: "Videollamada" },
       { c: "#0b5cff", g: "Z", t: "Zoom", s: "Tu sala personal", k: "Videollamada" },
       { c: "#7350f2", g: "W", t: "Whereby", s: "Tu sala personal", k: "Videollamada" },
       { c: "#5059c9", g: "T", t: "Microsoft Teams", s: "Tu sala personal", k: "Videollamada" }] }] },
     // En cola, como sale de serie. Portadas dibujadas, no las de los discos.
-    musica: { category: "Música", action: "Pausar", h: 660,
-      chips: ["Todo", "Música", "Apps", "Comandos", "Carpetas", "Marcadores", "Enlaces", "Ajustes", "Portapapeles", "Emojis"],
+    musica: { category: "Música", action: "Pausar", h: 646,
       tabs: [["En cola", "queue"], ["Favoritos", "heart"], ["Recientes", "clock"], ["Álbumes", "albums"], ["Artistas", "mic"], ["Listas", "lists"]], tab: 0,
       queue: { title: "A continuación · 4.812 canciones",
         now: { t: "Ciudad Desierta", a: "La Caja de Pandora", d: "A nuestra vida otro sentido", c1: "#f8cf5a", c2: "#e0752d", art: "city" },
@@ -3225,13 +3244,13 @@ if (/[?&]embed=1/.test(location.search)) {
           { t: "19 días y 500 noches", a: "Joaquín Sabina", d: "19 días y 500 noches", c1: "#2b2d52", c2: "#b0344a", art: "night", k: "4:33" },
           { t: "Here Comes the Sun", a: "The Beatles", d: "Abbey Road", c1: "#f2a73b", c2: "#fbe3a1", art: "rings", k: "3:05" },
           { t: "Entre dos aguas", a: "Paco de Lucía", d: "Fuente y caudal", c1: "#d98a4e", c2: "#7a2f1c", art: "sea", k: "5:59" }] } },
-    divisas: { h: 330, query: "100 usd en eur", action: "Copiar", sections: [
+    divisas: { h: 244, query: "100 usd en eur", action: "Copiar", sections: [
       { title: "Conversión", rows: [{ c: "#34c759", g: "€", t: "89,57 €", s: "100 USD · 1 USD = 0,8957 EUR (BCE)", k: "Copiar con ↵" }] },
       { title: "Buscar en la web", rows: [{ c: "#0a84ff", g: "⌕", gs: 12, t: "Buscar «100 usd en eur»", s: "DuckDuckGo", k: "Web" }] }] },
-    hora: { h: 330, query: "15:00 madrid en nueva york", action: "Copiar", sections: [
+    hora: { h: 244, query: "15:00 madrid en nueva york", action: "Copiar", sections: [
       { title: "Conversión", rows: [{ c: "#34c759", g: "◷", gs: 12, t: "09:00 (vie 6)", s: "15:00 en Madrid → Nueva York", k: "Copiar con ↵" }] },
       { title: "Calculadora", rows: [{ c: "#ff9500", g: "=", gs: 13, t: "6,6667", s: "(2+3)*4/3", k: "Copiar con ↵" }] }] },
-    ia: { query: "ia", action: "Corregir con Claude", sections: [{ title: "IA · Claude", rows: [
+    ia: { h: 430, query: "ia", action: "Corregir con Claude", sections: [{ title: "IA · Claude", rows: [
       { c: "#af52de", g: "✓", t: "Corregir", s: "«Hola equipo, mañana tenemos la revisión de…»", k: "Claude" },
       { c: "#af52de", g: "✦", t: "Mejorar la redacción", s: "«Hola equipo, mañana tenemos la revisión de…»", k: "Claude" },
       { c: "#af52de", g: "↘", t: "Hacerlo más corto", s: "«Hola equipo, mañana tenemos la revisión de…»", k: "Claude" },
@@ -3239,7 +3258,7 @@ if (/[?&]embed=1/.test(location.search)) {
       { c: "#af52de", g: "↩", t: "Responder a este correo", s: "«Hola equipo, mañana tenemos la revisión de…»", k: "Claude" },
       { c: "#af52de", g: "≡", t: "Resumir", s: "«Hola equipo, mañana tenemos la revisión de…»", k: "Claude" },
       { c: "#af52de", g: "A", t: "Traducir al inglés", s: "«Hola equipo, mañana tenemos la revisión de…»", k: "Claude" }] }] },
-    whois: { query: "whois example.com", action: "Copiar", sections: [{ title: "WHOIS de example.com", rows: [
+    whois: { h: 474, query: "whois example.com", action: "Copiar", sections: [{ title: "WHOIS de example.com", rows: [
       { c: "#ff9500", g: "▦", gs: 10, t: "Internet Assigned Numbers Authority", s: "Registrador", k: "Copiar con ↵" },
       { c: "#ff9500", g: "+", gs: 13, t: "14 de agosto de 1995", s: "Creado", k: "Copiar con ↵" },
       { c: "#ff9500", g: "↻", t: "14 de agosto de 2026", s: "Actualizado", k: "Copiar con ↵" },
@@ -3253,7 +3272,7 @@ if (/[?&]embed=1/.test(location.search)) {
   // ---------- Test de velocidad de Tecla (la pantalla de «velocidad») ----------
   // Se dibuja ya en claro u oscuro, como el lanzador (todo dentro de keep()).
   function speedMock() {
-    var P = tpal(), W = 760, H = 540, s = "", DOWN = "#0a84ff", UP = "#6a4bf0", PING = "#f2a516", OK = "#30c55a";
+    var P = tpal(), W = 760, H = 524, s = "", DOWN = "#0a84ff", UP = "#6a4bf0", PING = "#f2a516", OK = "#30c55a";
     function T(x, y, t, size, fill, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + fill + '" ' + (extra || "") + '>' + esc(t) + '</text>'; }
     function pt(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
     function arc(cx, cy, r, a0, a1) {
@@ -3265,7 +3284,7 @@ if (/[?&]embed=1/.test(location.search)) {
     function card(x, y, cw, title, value, peak, color, seed) {
       var o = '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="286" rx="16" fill="' + P.card + '" stroke="' + P.line + '"/>';
       var cx = x + cw / 2, cy = y + 104, r = 70, f = frac(value), end = 150 + 240 * f;
-      o += '<path d="' + arc(cx, cy, r, 150, 390) + '" fill="none" stroke="' + P.chip + '" stroke-width="11" stroke-linecap="round"/>';
+      o += '<path d="' + arc(cx, cy, r, 150, 390) + '" fill="none" stroke="' + P.track + '" stroke-width="11" stroke-linecap="round"/>';
       o += '<path d="' + arc(cx, cy, r, 150, end) + '" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>';
       TICKS.forEach(function (t, i) {
         var a = 150 + 240 * i / (TICKS.length - 1), q = pt(cx, cy, r + 22, a), m0 = pt(cx, cy, r + 9, a), m1 = pt(cx, cy, r + 14, a);
@@ -3305,21 +3324,21 @@ if (/[?&]embed=1/.test(location.search)) {
       var o = "";
       list.forEach(function (c, i) {
         var cw = w(c, 11) + 16, on = i < ok;
-        o += '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="21" rx="7" fill="' + (on ? "rgba(10,132,255,.17)" : P.chip) + '"/>' +
+        o += '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="21" rx="7" fill="' + (on ? "rgba(10,132,255,.17)" : P.track) + '"/>' +
           T(x + cw / 2, y + 14.5, c, 11, on ? DOWN : P.ter, 'text-anchor="middle" font-weight="600"' + (on ? "" : ' text-decoration="line-through"'));
         x += cw + 5;
       });
       return o;
     }
-    s += '<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="24" fill="' + P.panel + '" fill-opacity="' + P.panelO + '" stroke="' + P.rim + '"/>';
-    // Cabecera: volver y el nombre del modo.
-    s += '<rect x="22" y="23" width="30" height="30" rx="8" fill="' + P.chip + '"/><path d="M40 31 L33 38 L40 45" fill="none" stroke="' + P.ink + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<rect x="62" y="25" width="134" height="26" rx="13" fill="rgba(123,89,238,.22)"/>' + T(129, 42.5, "Test de velocidad", 12.5, P.ink, 'text-anchor="middle" font-weight="600"');
-    s += '<line x1="16" y1="76.5" x2="' + (W - 16) + '" y2="76.5" stroke="' + P.line + '"/>';
+    s += piece(P, 0, 0, W, 62, 31) + piece(P, 0, 72, W, H - 72, 30);
+    // Cabecera: volver, el nombre del modo y lo que hará ↵.
+    s += '<rect x="20" y="17" width="27" height="27" rx="7" fill="' + P.pill + '"/><path d="M36 25 L30 30.500 L36 36" fill="none" stroke="' + P.ink + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<rect x="57" y="18" width="128" height="25" rx="12.500" fill="' + P.pill + '"/>' + T(121, 35, "Test de velocidad", 12.5, P.ink, 'text-anchor="middle" font-weight="600"');
+    s += doIt(P, W - 20, 31, "Repetir el test");
     s += card(20, 94, 232, "Bajada", 612, 648, DOWN, 1) + card(264, 94, 232, "Subida", 548, 571, UP, 4);
     s += tile(20, 394, 113, "Ping", "9 ms", PING) + tile(141, 394, 113, "Fluctuación", "1,2 ms", PING) +
          tile(262, 394, 113, "Con carga", "24 ms", OK) + tile(383, 394, 113, "Pérdida", "0 %", OK);
-    s += '<line x1="510.5" y1="92" x2="510.5" y2="' + (H - 54) + '" stroke="' + P.line + '"/>';
+    s += '<line x1="510.5" y1="94" x2="510.5" y2="' + (H - 22) + '" stroke="' + P.line + '"/>';
     // Columna derecha.
     var x = 528, y = 104, sec = function (t, yy) { return T(x, yy, t, 10.5, P.ter, 'font-weight="600" letter-spacing=".8"'); };
     s += sec("ESTADO", y);
@@ -3334,7 +3353,6 @@ if (/[?&]embed=1/.test(location.search)) {
       var yy = y + 20 + i * 52;
       s += T(x, yy, q[0], 11.5, P.sub, 'font-weight="500"') + chips(x, yy + 8, q[1], q[2]);
     });
-    s += footCaps(P, W, H, "Test de velocidad", "Repetir el test");
     return svg(W, H, keep(s));
   }
 
@@ -3418,74 +3436,6 @@ if (/[?&]embed=1/.test(location.search)) {
   function lights(x, y, small) {
     var r = small ? 5 : 6, gap = small ? 15 : 20;
     return ["#ff5f57", "#febc2e", "#28c840"].map(function (c, i) { return '<circle cx="' + (x + i * gap) + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>'; }).join("");
-  }
-
-  // ---------- Ajustes (Apariencia) ----------
-  function settings() {
-    var W = 900, H = 560, s = "";
-    s += '<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="12" fill="#1f2025" stroke="rgba(255,255,255,0.12)"/>';
-    s += '<path d="M12 0.5 H240 V' + (H - 0.5) + ' H12 A11.5 11.5 0 0 1 0.5 ' + (H - 12) + ' V12 A11.5 11.5 0 0 1 12 0.5 Z" fill="#2b2c32"/>';
-    s += lights(20, 20);
-    s += '<rect x="12" y="40" width="216" height="26" rx="7" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)"/><text x="26" y="57" font-size="12.5" fill="#7d818c">⌕  Buscar</text>';
-    var items = [["", [["General", "#8e8e93", "⚙"], ["Apariencia", "#5e5ce6", "✎"]]], ["Búsqueda", [["Búsqueda", "#0a84ff", "⌕"], ["Alias y atajos", "#ff9500", "⌘"], ["Enlaces y comandos", "#30b0c7", "↗"]]],
-      ["Funciones", [["Barra de menús", "#5ac8fa", "▭"], ["Snippets", "#30b0c7", "❝"], ["Capturas", "#ff2d55", "◎"], ["Portapapeles", "#ffcc00", "▤"], ["Calendario", "#ff3b30", "7"], ["Videollamadas", "#1f9e6b", "▶"], ["IA", "#8b5cf6", "✦"]]]];
-    var y = 84;
-    items.forEach(function (g) {
-      if (g[0]) { s += '<text x="18" y="' + (y + 12) + '" font-size="11" font-weight="600" fill="#7d818c">' + g[0] + '</text>'; y += 20; }
-      g[1].forEach(function (it) {
-        if (it[0] === "Apariencia") s += '<rect x="10" y="' + (y - 2) + '" width="220" height="30" rx="7" fill="rgba(255,255,255,0.12)"/>';
-        s += '<rect x="20" y="' + (y + 3) + '" width="20" height="20" rx="5" fill="' + it[1] + '"/><text x="30" y="' + (y + 17) + '" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">' + it[2] + '</text>' +
-             '<text x="50" y="' + (y + 18) + '" font-size="13" fill="#e6e8ee">' + it[0] + '</text>';
-        y += 30;
-      });
-      y += 8;
-    });
-    // Contenido: Apariencia, como en Tecla (claro u oscuro, color de acento, tamaño y resultados destacados).
-    var cx = 264, cw = 612;
-    function card(y, h) { return '<rect x="' + cx + '" y="' + y + '" width="' + cw + '" height="' + h + '" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)"/>'; }
-    function sep(y) { return '<line x1="' + (cx + 16) + '" y1="' + y + '" x2="' + (cx + cw - 16) + '" y2="' + y + '" stroke="rgba(255,255,255,0.07)"/>'; }
-    function toggle(x, y, on) {
-      return keep('<rect x="' + x + '" y="' + y + '" width="34" height="20" rx="10" fill="' + (on ? "#34c759" : (LIGHT ? "rgba(0,0,0,.12)" : "rgba(255,255,255,.16)")) + '"/>') +
-        '<circle cx="' + (x + (on ? 24 : 10)) + '" cy="' + (y + 10) + '" r="8" fill="#ffffff"/>';
-    }
-    s += card(40, 66);
-    s += '<rect x="' + (cx + 16) + '" y="55" width="36" height="36" rx="9" fill="#5e5ce6"/><text x="' + (cx + 34) + '" y="79" font-size="17" fill="#fff" text-anchor="middle">✎</text>';
-    s += '<text x="' + (cx + 64) + '" y="68" font-size="13.5" font-weight="700" fill="#eceef3">Apariencia</text><text x="' + (cx + 64) + '" y="86" font-size="12" fill="#9aa0ad">Claro u oscuro, color de acento, tamaño y resultados destacados.</text>';
-    // Apariencia, acento y tamaño
-    s += card(118, 162);
-    s += '<text x="' + (cx + 16) + '" y="146" font-size="13" fill="#e6e8ee">Apariencia</text>';
-    var segX = cx + cw - 16 - 240;
-    s += '<rect x="' + segX + '" y="129" width="240" height="24" rx="6" fill="rgba(255,255,255,0.07)"/><rect x="' + (segX + 2) + '" y="131" width="78" height="20" rx="5" fill="rgba(255,255,255,0.2)"/>';
-    ["Automática", "Clara", "Oscura"].forEach(function (t, i) { s += '<text x="' + (segX + 41 + i * 80) + '" y="145" font-size="12" fill="#e6e8ee" text-anchor="middle">' + t + '</text>'; });
-    s += sep(164.5);
-    s += '<text x="' + (cx + 16) + '" y="188" font-size="13" fill="#e6e8ee">Color de acento</text><text x="' + (cx + 16) + '" y="205" font-size="11.5" fill="#9aa0ad">Gris neutro</text>';
-    var sw = ["#8e8e93", "#6a45e6", "#e5383b", "#34c759", "#30b0c7", "#0a84ff", "#5e5ce6", "#bf5af2", "#ff375f"], sx = cx + cw - 16 - sw.length * 26 - 26;
-    s += keep(sw.map(function (c, i) {
-      var x = sx + i * 26 + 10;
-      return '<circle cx="' + x + '" cy="193" r="10" fill="' + c + '"/>' +
-        (i === 0 ? '<circle cx="' + x + '" cy="193" r="3.5" fill="#fff"/>' : '');
-    }).join("") + '<circle cx="' + (sx + sw.length * 26 + 10) + '" cy="193" r="9" fill="none" stroke="' + (LIGHT ? "rgba(0,0,0,.25)" : "rgba(255,255,255,.3)") + '" stroke-width="1.4" stroke-dasharray="2.5 2"/>' +
-      '<text x="' + (sx + sw.length * 26 + 10) + '" y="197.5" font-size="12" text-anchor="middle" fill="' + (LIGHT ? "#6e6e73" : "#9aa0ad") + '">+</text>');
-    s += sep(222.5);
-    s += '<text x="' + (cx + 16) + '" y="246" font-size="13" fill="#e6e8ee">Tamaño de la interfaz</text><text x="' + (cx + 16) + '" y="263" font-size="11.5" fill="#9aa0ad">Texto, iconos y ancho de la ventana</text>';
-    [11, 13, 15].forEach(function (f, i) {
-      var x = cx + cw - 16 - (3 - i) * 44;
-      if (i === 1) s += '<rect x="' + x + '" y="236" width="40" height="28" rx="7" fill="rgba(255,255,255,0.14)"/>';
-      s += '<text x="' + (x + 20) + '" y="' + (255 + (f - 13) / 3) + '" font-size="' + f + '" font-weight="600" fill="#e6e8ee" text-anchor="middle">Aa</text>';
-    });
-    s += '<text x="' + (cx + 4) + '" y="298" font-size="11.5" fill="#7d818c">El color de acento marca lo elegido; con «Gris neutro», la selección es un gris suave.</text>';
-    // Resultados
-    s += '<text x="' + (cx + 4) + '" y="330" font-size="13" font-weight="700" fill="#eceef3">Resultados</text>';
-    s += card(342, 56);
-    s += '<text x="' + (cx + 16) + '" y="366" font-size="13" fill="#e6e8ee">Resultados destacados</text><text x="' + (cx + 16) + '" y="383" font-size="11.5" fill="#9aa0ad">La primera fila en iconos grandes</text>';
-    s += toggle(cx + cw - 16 - 34, 360, true);
-    s += '<text x="' + (cx + 4) + '" y="416" font-size="11.5" fill="#7d818c">Desactivado, todo sale en lista. También se cambia con el botón junto al buscador.</text>';
-    // Ventana
-    s += '<text x="' + (cx + 4) + '" y="448" font-size="13" font-weight="700" fill="#eceef3">Ventana</text>';
-    s += card(460, 46);
-    s += '<text x="' + (cx + 16) + '" y="488" font-size="13" fill="#e6e8ee">Difuminar el fondo</text>';
-    s += toggle(cx + cw - 16 - 34, 473, false);
-    return svg(W, H, s);
   }
 
   // ---------- Foco ----------
@@ -4937,32 +4887,6 @@ if (/[?&]embed=1/.test(location.search)) {
     return svg(W, H, desk(W, H) + '<g filter="url(#nsh)">' + inner.replace("<svg ", '<svg x="' + x + '" y="' + y + '" width="' + iw + '" height="' + ih + '" ') + '</g>');
   }
 
-  // Tecla de cristal sobre el escritorio: detrás, una ventana; bajo el panel, todo difuminado y más saturado,
-  // como el material de macOS. La sombra va primero y el fondo difuminado la tapa dentro del panel.
-  function glassDesk(spec, W, H) {
-    var iw = 760, ih = spec.h || 540, x = (W - iw) / 2, y = 30 + (H - 30 - ih) * 0.4;
-    var wx = W * 0.6, wy = 84, ww = 330, wh = 420;
-    var win = LIGHT
-      ? { body: "#ffffff", bar: "#ececef", line: "#d3d6dd", ink: "#3a3d45", acc: "#2f6bff" }
-      : { body: "#1e1f23", bar: "#2a2b30", line: "#3a3c43", ink: "#c9ccd3", acc: "#5b8cff" };
-    var back = '<rect x="' + wx + '" y="' + wy + '" width="' + ww + '" height="' + wh + '" rx="12" fill="' + win.body + '" filter="url(#nsh)"/>' +
-      '<path d="M' + wx + ' ' + (wy + 12) + ' a12 12 0 0 1 12 -12 h' + (ww - 24) + ' a12 12 0 0 1 12 12 v18 h-' + ww + ' Z" fill="' + win.bar + '"/>' +
-      lights(wx + 16, wy + 15, true) +
-      '<rect x="' + (wx + 24) + '" y="' + (wy + 54) + '" width="170" height="14" rx="4" fill="' + win.ink + '"/>' +
-      '<rect x="' + (wx + 24) + '" y="' + (wy + 84) + '" width="120" height="70" rx="8" fill="' + win.acc + '" opacity=".85"/>' +
-      '<rect x="' + (wx + 156) + '" y="' + (wy + 84) + '" width="150" height="70" rx="8" fill="#ff9f0a" opacity=".85"/>';
-    for (var i = 0; i < 9; i++) back += '<rect x="' + (wx + 24) + '" y="' + (wy + 178 + i * 24) + '" width="' + [260, 230, 280, 200, 250, 270, 180, 240, 210][i] + '" height="8" rx="4" fill="' + win.line + '"/>';
-    var scene = desk(W, H) + keep(back);
-    var s = scene +
-      keep('<defs><clipPath id="glclip"><rect x="' + x + '" y="' + y + '" width="' + iw + '" height="' + ih + '" rx="24"/></clipPath>' +
-        '<filter id="glblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="26"/><feColorMatrix type="saturate" values="1.7"/></filter>' +
-        '<filter id="glsh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="20"/></filter></defs>' +
-        '<rect x="' + (x + 10) + '" y="' + (y + 22) + '" width="' + (iw - 20) + '" height="' + (ih - 10) + '" rx="28" fill="#000" opacity=".38" filter="url(#glsh)"/>' +
-        '<g clip-path="url(#glclip)"><g filter="url(#glblur)">' + scene.replace(/ id="[^"]+"/g, "").replace(/<!--\/?k-->/g, "") + '</g></g>');
-    var inner = launcher(Object.assign({}, spec, { glass: true }));
-    return svg(W, H, s + inner.replace("<svg ", '<svg x="' + x + '" y="' + y + '" width="' + iw + '" height="' + ih + '" '));
-  }
-
   // ---------- Fondo ----------
   // Los paisajes son dibujos propios: las fotos que enseña la app tienen dueño y no van en esta página.
   var fnN = 0;
@@ -5305,10 +5229,9 @@ if (/[?&]embed=1/.test(location.search)) {
     var name = el.getAttribute("data-mock");
     var out = "";
     if (data[name]) { out = launcher(data[name]); if (el.parentNode && el.parentNode.classList) el.parentNode.classList.add("shot-tecla"); }
-    else if (name === "root-desk") out = glassDesk(data.home, 1000, 680);
+    else if (name === "unificada") out = launcher(Object.assign({}, data.home, { unified: true }));
     else if (name === "editor") out = editor();
     else if (name === "velocidad") out = speedMock();
-    else if (name === "settings") out = settings();
     else if (name === "foco") out = foco();
     else if (name === "foco-desk") out = focoDesk();
     else if (name === "balda") out = baldaShelf();
@@ -5344,7 +5267,7 @@ if (/[?&]embed=1/.test(location.search)) {
     else if (name === "wave-mic" || name === "wave-voz") out = focoWave(name === "wave-voz");
     else if (name.indexOf("icon-") === 0) out = icons[name.slice(5)];
     // Tecla, Foco y su editor y ajustes tienen versión clara; Balda vive en el notch (siempre negro).
-    if (LIGHT && (data[name] || /^(root-desk|editor|settings|foco|foco-desk)$/.test(name))) out = toLight(out);
+    if (LIGHT && /^(editor|foco|foco-desk)$/.test(name)) out = toLight(out);
     el.innerHTML = out;
   }
   var lightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
@@ -5367,7 +5290,7 @@ if (/[?&]embed=1/.test(location.search)) {
 </script>
 <script>
 // Página de Tecla: la demo que se puede usar, el sonido de teclado mecánico, la historia con el panel fijo,
-// el teclado de atajos, el color de acento y las entradas al hacer scroll.
+// el teclado de atajos, las dos ventanas y las entradas al hacer scroll.
 (function () {
   var root = document.getElementById("view-tecla");
   if (!root) return;
@@ -5408,7 +5331,7 @@ if (/[?&]embed=1/.test(location.search)) {
   soundBtn.addEventListener("click", function () { setSound(!soundOn); if (soundOn) setTimeout(function () { click("Space"); }, 250); });
 
   // ---------- La demo ----------
-  var demo = $(".tk-demo"), input = $("input", demo), res = $(".res", demo), cur = $(".cur", demo), act = $(".act", demo), toast = $(".toast", demo), leadIc = $(".lead-ic", demo);
+  var demo = $(".tk-demo"), input = $("input", demo), res = $(".res", demo), flt = $(".flt", demo), fmenu = $(".fmenu", demo), toast = $(".toast", demo), leadIc = $(".lead-ic", demo);
   function I(t, c, g, k, kw, extra) { return Object.assign({ t: t, c: c, g: g, k: k, kw: kw || "" }, extra || {}); }
   var CATALOG = [
     I("Visual Studio Code", "#2f80ed", "{ }", "Aplicación", "code editor"), I("Safari", "#0a84ff", "◎", "Aplicación", "navegador web"),
@@ -5427,11 +5350,18 @@ if (/[?&]embed=1/.test(location.search)) {
     I("Traducir", "#0a84ff", "文", "Comando", "traductor idioma"), I("Buscar emoji", "#f5b400", "☺", "Comando", "emoticono"),
     I("Ajustes de Tecla", "#8e8e93", "⚙", "Comando", "preferencias"), I("Pantallas", "#8e8e93", "▭", "Ajuste", "monitor resolucion"),
     I("Pantalla de bloqueo", "#8e8e93", "⏻", "Ajuste", "bloqueo"), I("Bluetooth", "#0a84ff", "ᛒ", "Ajuste", "inalambrico"),
-    I("Papeles", null, "", "Carpeta", "documentos", { folder: 1 }), I("Proyectos", null, "", "Carpeta", "projects", { folder: 1 })
+    I("Papeles", null, "", "Carpeta", "documentos", { folder: 1 }), I("Proyectos", null, "", "Carpeta", "projects", { folder: 1, s: "~/Projects" }),
+    I("Descargas", null, "", "Carpeta", "downloads", { folder: 1, s: "~/Downloads" }), I("Escritorio", null, "", "Carpeta", "desktop", { folder: 1, s: "~/Desktop" })
   ];
+  var MORE = {
+    "Enlaces": [I("El tiempo", "#3474f0", "☼", "Enlace", "", { s: "aemet.es", al: "tiempo" }), I("Cómo llegar", "#34c759", "↱", "Enlace", "", { s: "Mapas · con argumentos", al: "ir" }), I("Buscar en YouTube", "#ff3b30", "▶", "Enlace", "", { s: "youtube.com", al: "yt" }), I("Webs de la mañana", "#ff9500", "☕", "Enlace", "", { s: "Abre cuatro a la vez" })],
+    "Música": [I("Mediterráneo", "#0077b6", "♪", "Canción", "", { s: "Joan Manuel Serrat", act: "Reproducir" }), I("Me gustas tú", "#f0503c", "♪", "Canción", "", { s: "Manu Chao", act: "Reproducir" }), I("Echo de menos", "#3f8f5a", "♪", "Canción", "", { s: "Kiko Veneno", act: "Reproducir" }), I("Entre dos aguas", "#b3602f", "♪", "Canción", "", { s: "Paco de Lucía", act: "Reproducir" })],
+    "Portapapeles": [I("Reunión movida al jueves", "#ff9500", "▤", "Copiado", "", { s: "Mail · ahora", act: "Pegar" }), I("#f29a2b", "#f29a2b", " ", "Copiado", "", { s: "Color · hace 1 minuto", act: "Pegar" }), I("Calle del Pez, 14", "#ff9500", "▤", "Copiado", "", { s: "Mapas · hace 3 minutos", act: "Pegar" }), I("https://example.com", "#0a84ff", "↗", "Copiado", "", { s: "Safari · hace 8 minutos", act: "Pegar" })]
+  };
+  var ALIAS = { "Traducir": "tr", "Preguntar a la IA": "ia", "Buscar emoji": "emoji" }, HOTKEY = { "Mitad izquierda": "⌃⌥←", "Maximizar": "⌃⌥↵", "Capturar zona": "⇧⌘2", "Portapapeles": "⌥⇧C" };
   var byTitle = {}; CATALOG.forEach(function (it) { byTitle[it.t] = it; });
-  var HOME_TOP = ["Visual Studio Code", "Modo oscuro", "Capturar zona", "Portapapeles", "Calendario", "Claude"].map(function (t) { return byTitle[t]; });
-  var HOME_RECENT = ["Nueva videollamada", "Traducir", "Mitad izquierda", "Proyectos"].map(function (t) { return byTitle[t]; });
+  var HOME_TOP = ["Visual Studio Code", "Modo oscuro", "Capturar zona", "Portapapeles", "Calendario", "Claude", "Música"].map(function (t) { return byTitle[t]; });
+  var HOME_RECENT = ["Nueva videollamada", "Traducir", "Mitad izquierda", "Proyectos", "Preguntar a la IA", "Notas", "Temporizador", "Descargas"].map(function (t) { return byTitle[t]; });
 
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function score(q, it) {
@@ -5520,6 +5450,29 @@ if (/[?&]embed=1/.test(location.search)) {
     return out;
   }
 
+  // Los filtros: «Todo» y las dos primeras categorías; las demás, en «···» (la elegida ocupa su sitio).
+  var FIRST = ["Todo", "Apps", "Comandos"], REST = ["Carpetas", "Enlaces", "Ajustes", "Música", "Portapapeles"], KIND = { "Apps": "Aplicación", "Comandos": "Comando", "Carpetas": "Carpeta", "Ajustes": "Ajuste" };
+  var cat = "Todo", TITLE = { "Ajustes": "Ajustes del Sistema" };
+  function fi(n) { return '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true">' + window.TK_FILTERS[n] + "</svg>"; }
+  function fbtn(n, text) { var t = TITLE[n] || n; return '<button type="button" data-cat="' + n + '" aria-pressed="' + (n === cat) + '"' + (text ? "" : ' aria-label="' + t + '" title="' + t + '"') + ">" + fi(n) + (text ? "<span>" + t + "</span>" : "") + "</button>"; }
+  function filters() {
+    var other = REST.indexOf(cat) >= 0;
+    flt.innerHTML = FIRST.map(function (n) { return fbtn(n); }).join("") + '<button type="button" data-more aria-expanded="false" aria-pressed="' + other + '" aria-label="' + (other ? (TITLE[cat] || cat) + ", más categorías" : "Más categorías") + '" title="' + (other ? TITLE[cat] || cat : "Más") + '">' + fi(other ? cat : "Más") + "</button>";
+    fmenu.innerHTML = (window.innerWidth <= 620 ? FIRST.slice(1) : []).concat(REST).map(function (n) { return fbtn(n, 1); }).join("");
+    fmenu.hidden = true;
+    input.placeholder = cat === "Todo" ? "Buscar en Tecla" : TITLE[cat] || cat;
+  }
+  function setCat(n) { cat = n; filters(); render(input.value); }
+  function toggleMenu(on) { fmenu.hidden = !on; $("[data-more]", flt).setAttribute("aria-expanded", String(on)); }
+  demo.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]");
+    if (b) { setCat(b.getAttribute("data-cat")); if (window.matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); return; }
+    if (e.target.closest("[data-more]")) { toggleMenu(fmenu.hidden); return; }
+    if (!fmenu.hidden) toggleMenu(false);
+  });
+  demo.addEventListener("keydown", function (e) { if (e.key === "Escape" && !fmenu.hidden) { e.stopPropagation(); toggleMenu(false); $("[data-more]", flt).focus(); } });
+  document.addEventListener("click", function (e) { if (!fmenu.hidden && !demo.contains(e.target)) toggleMenu(false); });
+
   var sections = [], flat = [], sel = 0;
   function icon(it, big) {
     if (it.folder) return '<span class="tk-ic folder' + (big ? " lg" : "") + '"></span>';
@@ -5527,22 +5480,33 @@ if (/[?&]embed=1/.test(location.search)) {
   }
   function compute(q) {
     var t = norm(q.trim());
+    if (cat !== "Todo") {
+      var all = MORE[cat] || CATALOG.filter(function (it) { return it.k === KIND[cat]; });
+      if (t) return [{ title: TITLE[cat] || cat, items: all.map(function (it) { return [score(t, it), it]; }).filter(function (p) { return p[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (p) { return p[1]; }) }];
+      return MORE[cat] || all.length < 7 ? [{ title: cat, items: all }] : [{ title: "Frecuentes", grid: 1, items: all.slice(0, 7) }, { title: "Todo", items: all.slice(7) }];
+    }
     if (!t) return [{ title: "Frecuentes", grid: 1, items: HOME_TOP }, { title: "Recientes", items: HOME_RECENT }];
     var out = special(q.trim());
     var found = CATALOG.map(function (it) { return [score(t, it), it]; }).filter(function (p) { return p[0] > 0; })
       .sort(function (a, b) { return b[0] - a[0]; }).map(function (p) { return p[1]; });
-    if (!out.length && found.length >= 3) { out.push({ title: "Mejor resultado", grid: 1, items: found.slice(0, 6) }); found = found.slice(6); }
+    if (!out.length && found.length >= 3) { out.push({ title: "Mejor resultado", grid: 1, items: found.slice(0, 7) }); found = found.slice(7); }
     var groups = {};
     found.forEach(function (it) { var g = { "Aplicación": "Aplicaciones", "Comando": "Comandos", "Ajuste": "Ajustes del Sistema", "Carpeta": "Carpetas" }[it.k]; (groups[g] = groups[g] || []).push(it); });
     Object.keys(groups).forEach(function (g) { out.push({ title: g, items: groups[g] }); });
     out.push({ title: "Buscar en la web", items: [I("Buscar «" + q.trim() + "»", "#0a84ff", "⌕", "Web", "", { s: "DuckDuckGo", act: "Buscar", done: "Se abriría la búsqueda en tu navegador" })] });
     return out;
   }
+  // A la derecha de cada fila: su alias y su atajo.
+  function right(it) {
+    var al = it.al || ALIAS[it.t], hk = HOTKEY[it.t] || (/^[⌘⇧⌥⌃]/.test(it.k) ? it.k : "");
+    return (al ? '<span class="al">' + esc(al) + "</span>" : "") + (hk ? '<span class="hk">' + hk.split("").map(function (c) { return "<kbd>" + c + "</kbd>"; }).join("") + "</span>" : "");
+  }
   function render(q) {
     sections = compute(q); flat = []; sel = 0;
     var h = "";
     sections.forEach(function (s) {
-      h += '<div class="sec">' + esc(s.title) + "</div>";
+      if (!s.items.length) { h += '<p class="s" style="padding:24px 12px">Nada con ese nombre.</p>'; return; }
+      h += q.trim() ? '<div class="sec">' + esc(s.title) + "</div>" : '<div class="gap"></div>';
       if (s.grid) {
         h += '<div class="icons">';
         s.items.forEach(function (it) { h += '<div class="dc" data-i="' + flat.length + '">' + icon(it, true) + '<span class="t">' + esc(it.t) + "</span></div>"; flat.push(it); });
@@ -5550,7 +5514,7 @@ if (/[?&]embed=1/.test(location.search)) {
       } else {
         s.items.forEach(function (it) {
           h += '<div class="dr' + (it.big ? " big" : "") + '" data-i="' + flat.length + '">' + icon(it) + '<span class="t">' + esc(it.t) + "</span>" +
-            (it.s ? '<span class="s">' + esc(it.s) + "</span>" : '<span class="s"></span>') + '<span class="k">' + esc(it.k) + "</span></div>";
+            (it.s ? '<span class="s">' + esc(it.s) + "</span>" : '<span class="s"></span>') + '<span class="k">' + right(it) + '<span class="do">' + esc(it.act || (it.k === "Comando" ? "Ejecutar" : "Abrir")) + " <kbd>↵</kbd></span></span></div>";
           flat.push(it);
         });
       }
@@ -5558,12 +5522,12 @@ if (/[?&]embed=1/.test(location.search)) {
     res.innerHTML = h;
     paint();
   }
+  // La marca de Tecla: el › violeta y turquesa y la tecla naranja.
+  var MARK = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M4 4.4 11 12" stroke="#7b59ee"/><path d="M11 12 4 19.6" stroke="#16b596"/><rect x="14.2" y="14.6" width="9.4" height="9" rx="3" fill="#f29a2b"/></svg>';
   function paint() {
     $$("[data-i]", res).forEach(function (el) { el.classList.toggle("on", +el.getAttribute("data-i") === sel); });
     var it = flat[sel];
-    cur.textContent = it ? it.t + (it.k && it.k.indexOf("↵") < 0 && it.k !== "⌘↵" && it.k !== "⌘E" ? " · " + it.k : "") : "";
-    act.textContent = it ? (it.act || "Abrir") : "Abrir";
-    leadIc.innerHTML = input.value.trim() && it ? icon(it) : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="color:var(--muted)"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>';
+    leadIc.innerHTML = input.value.trim() && it ? icon(it) : cat === "Todo" ? MARK : fi(cat);
     var el = $('[data-i="' + sel + '"]', res);
     if (el) { var top = el.offsetTop, bottom = top + el.offsetHeight; if (bottom > res.scrollTop + res.clientHeight) res.scrollTop = bottom - res.clientHeight + 8; else if (top < res.scrollTop + 30) res.scrollTop = Math.max(0, top - 30); }
   }
@@ -5577,7 +5541,8 @@ if (/[?&]embed=1/.test(location.search)) {
   function move(dir) {
     // Las filas de iconos: ←→ dentro de la fila; ↑↓ entre filas y lista.
     var rows = [], start = 0;
-    sections.forEach(function (s) { var w = s.grid ? (window.innerWidth <= 620 ? 4 : 6) : 1; for (var i = 0; i < s.items.length; i += w) { var r = []; for (var j = i; j < Math.min(i + w, s.items.length); j++) r.push(start + j); rows.push(r); } start += s.items.length; });
+    sections.forEach(function (s) { var w = s.grid ? (window.innerWidth <= 620 ? 4 : 7) : 1; for (var i = 0; i < s.items.length; i += w) { var r = []; for (var j = i; j < Math.min(i + w, s.items.length); j++) r.push(start + j); rows.push(r); } start += s.items.length; });
+    if (!rows.length) return;
     var ri = rows.findIndex(function (r) { return r.indexOf(sel) >= 0; }), ci = rows[ri].indexOf(sel);
     if (dir === "left" || dir === "right") { if (rows[ri].length > 1) sel = rows[ri][Math.max(0, Math.min(rows[ri].length - 1, ci + (dir === "right" ? 1 : -1)))]; }
     else { var nr = rows[Math.max(0, Math.min(rows.length - 1, ri + (dir === "down" ? 1 : -1)))]; sel = nr[Math.min(ci, nr.length - 1)]; }
@@ -5588,7 +5553,7 @@ if (/[?&]embed=1/.test(location.search)) {
     var map = { ArrowDown: "down", ArrowUp: "up", ArrowLeft: "left", ArrowRight: "right" };
     if (map[e.key] && (e.key === "ArrowUp" || e.key === "ArrowDown" || isGridSel())) { e.preventDefault(); move(map[e.key]); click("KeyJ"); return; }
     if (e.key === "Enter") { e.preventDefault(); run(); click("Enter"); return; }
-    if (e.key === "Escape") { input.value = ""; render(""); }
+    if (e.key === "Escape") { input.value = ""; setCat("Todo"); }
     click(e.key === " " ? "Space" : e.key === "Backspace" ? "Backspace" : e.code || "KeyF");
   });
   function isGridSel() { var el = $('[data-i="' + sel + '"]', res); return el && el.classList.contains("dc"); }
@@ -5613,11 +5578,11 @@ if (/[?&]embed=1/.test(location.search)) {
     if (!visible) { autoTimer = setTimeout(loop, 800); return; }
     typeOut(script[si++ % script.length], function () { if (!auto) return; input.value = ""; render(""); autoTimer = setTimeout(loop, 900); });
   }
-  render("");
+  filters(); render("");
   if (!reduce) autoTimer = setTimeout(loop, 1600);
   $$(".tk-try").forEach(function (b) {
     b.addEventListener("click", function () {
-      stopAuto();
+      stopAuto(); setCat("Todo");
       var q = b.getAttribute("data-q"), i = 0;
       input.focus({ preventScroll: true });
       if (reduce) { input.value = q; render(q); return; }
@@ -5694,11 +5659,12 @@ if (/[?&]embed=1/.test(location.search)) {
   }
   if (clock) { tick(); setInterval(tick, 20000); }
 
-  // ---------- Color de acento ----------
-  $$(".tk-swatches button").forEach(function (b) {
+  // ---------- Las dos ventanas ----------
+  var styleBtns = $$(".tk-seg button");
+  styleBtns.forEach(function (b) {
     b.addEventListener("click", function () {
-      $$(".tk-swatches button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      root.style.setProperty("--tk-acc", b.getAttribute("data-c"));
+      styleBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $$(".styles .mock").forEach(function (m) { var on = m.getAttribute("data-style") === b.getAttribute("data-style"); m.classList.toggle("off", !on); m.setAttribute("aria-hidden", String(!on)); });
     });
   });
 
