@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T15:23:57+00:00",
+ "generated": "2026-12-22T15:44:21+00:00",
  "apps": [
   {
    "id": "tecla",
@@ -9,8 +9,8 @@
    "version": "0.2",
    "date": "2026-12-22",
    "zip": "Tecla.zip",
-   "zipSize": 13257949,
-   "zipSha256": "9ac3cb742aa37707302d477066b36d909e347d59a385b905be3cfd2de8099633",
+   "zipSize": 13275059,
+   "zipSha256": "c69684918867c2a9cfb7a3c257fb0b5c950831306dee67dc25e70803a58c9d06",
    "icon": "icons/tecla.png",
    "accent": "#9d84f7",
    "accentLight": "#6a45e6",
@@ -21,8 +21,8 @@
    "exe": "Tecla",
    "build": "1",
    "minOS": "15.0",
-   "exeSha256": "e2b14a28424d697762dfdf00295b8c20b97c91fdf7798e3e1bebe458fc058162",
-   "built": 1797952807
+   "exeSha256": "a13bf333091e1c5059db4f7279ef6b27776a49bb53cf5f511f941967b179087c",
+   "built": 1797954181
   },
   {
    "id": "foco",
